@@ -1,23 +1,23 @@
 import Image from "next/image";
+import Link from "next/link";
+import { buttonStyles } from "@/components/ui/Button";
+import { siteColors } from "@/data/colors";
 
 const steps = [
   {
     number: "01",
-    title: "Meet Your Host",
-    description:
-      "Arrive at a welcoming kitchen, get introduced to your local host, and explore the spices and fresh ingredients for your menu.",
+    title: "Meet Your Local Host",
+    description: "Discover spices for Sri Lankan rice and curry.",
   },
   {
     number: "02",
-    title: "Cook Sri Lankan Dishes",
-    description:
-      "Follow along step by step in a hands-on, small-group session—grating coconut, balancing spices, and cooking classic dishes from scratch.",
+    title: "Cook Traditional Sri Lankan Dishes",
+    description: "Make vegetable curries and coconut sambol.",
   },
   {
     number: "03",
-    title: "Share the Meal",
-    description:
-      "Sit down together at the table to enjoy the full Sri Lankan spread you prepared.",
+    title: "Enjoy the Meal You Made",
+    description: "Share lunch or dinner with papadam and dessert.",
   },
 ];
 
@@ -25,58 +25,69 @@ export function ExperienceSection() {
   return (
     <section
       aria-labelledby="experience-heading"
-      className="bg-[#f7f8f6]"
+      className="flex items-center bg-white pt-20"
+      id="how-it-works"
     >
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
-        <div className="relative mx-auto aspect-[4/3] w-full max-w-lg overflow-hidden rounded-3xl bg-white">
-          <Image
-            alt="Traditional Sri Lankan rice and curry spread prepared in clay pots"
-            className="object-cover"
-            fill
-            sizes="(min-width: 1024px) 460px, 100vw"
-            src="/images/home/rise_curry_2.png"
-          />
-        </div>
-
-        <div>
-          <p className="text-sm font-semibold uppercase tracking-[0.16em] text-accent">
-            How It Works
+      <div className="mx-auto grid w-full max-w-7xl grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-4 py-4 sm:gap-4 sm:px-6 sm:py-6 lg:grid-cols-[1.05fr_0.95fr] lg:gap-x-8">
+        <div className="col-start-1 row-start-1">
+          <p
+            className="text-sm font-semibold uppercase tracking-[0.16em]"
+            style={{ color: siteColors.accent }}
+          >
+            HOW IT WORKS
           </p>
           <h2
-            className="mt-2 text-3xl font-semibold tracking-tight text-brand sm:text-4xl"
+            className="mt-2 text-2xl font-semibold tracking-tight text-brand sm:text-4xl"
             id="experience-heading"
           >
-            What You’ll Experience
+            What to Expect at Your Sri Lankan Cooking Class
           </h2>
-          <p className="mt-3 text-base leading-7 text-muted">
-            Hands-on, small-group classes lasting 2.5 to 3 hours—welcoming to
-            cooks of all experience levels.
+          <p className="mt-2 text-sm leading-6 text-muted sm:text-base">
+            Cook with a local host. Hands-on classes for groups of two or more.
           </p>
+        </div>
 
-          <ol className="mt-8 space-y-5">
+        <div className="col-span-2 col-start-1 row-start-2 lg:col-span-1">
+          <ol className="space-y-2">
             {steps.map((step) => (
               <li
-                className="flex gap-4 rounded-2xl bg-white p-5"
+                className="flex gap-3 rounded-2xl bg-[#f7f8f6] p-2.5 sm:p-3"
                 key={step.number}
               >
                 <span
                   aria-hidden="true"
-                  className="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-brand/10 text-sm font-bold text-brand"
+                  className="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-brand/10 text-xs font-bold text-brand sm:size-9 sm:text-sm"
                 >
                   {step.number}
                 </span>
                 <div>
-                  <h3 className="text-lg font-semibold text-brand">
+                  <h3 className="text-sm font-semibold text-brand sm:text-base">
                     {step.title}
                   </h3>
-                  <p className="mt-1 text-sm leading-6 text-muted">
+                  <p className="mt-0.5 text-sm leading-5 text-muted">
                     {step.description}
                   </p>
                 </div>
               </li>
             ))}
           </ol>
+
+          <Link
+            className={`${buttonStyles} mt-3 bg-brand text-center text-white hover:bg-[#294231] sm:mt-4`}
+            href="/classes#timetable"
+          >
+            View Lunch &amp; Dinner Class Times
+          </Link>
         </div>
+
+        <Image
+          alt="Sri Lankan rice and curry served on a banana leaf"
+          className="col-start-2 row-start-1 h-auto w-[clamp(4.25rem,22vw,9rem)] sm:w-[min(24vw,15rem)] lg:row-end-3 lg:-mr-4 lg:w-full lg:max-w-[540px] lg:justify-self-end"
+          height={764}
+          sizes="(min-width: 1280px) 540px, (min-width: 1024px) 44vw, (min-width: 640px) 24vw, max(68px, 22vw)"
+          src="/images/home/rise_curry_2.png"
+          width={1248}
+        />
       </div>
     </section>
   );

@@ -239,21 +239,37 @@ export function HeroOrbit({ dishes }: { dishes: HomeDish[] }) {
             className="text-sm font-semibold uppercase tracking-[0.18em]"
             style={{ color: siteColors.accent }}
           >
-            Hands-on Sri Lankan Kitchen
+            COOK LIKE A LOCAL
           </p>
           <h1
             className="mt-4 max-w-xl text-4xl font-semibold leading-[1.12] tracking-tight sm:text-5xl lg:text-[3.35rem]"
             style={{ color: siteColors.brand }}
           >
-            Cook Like a Local in Sri Lanka.
+            Hands-On Cooking Classes in Sri Lanka
           </h1>
           <p className="mt-5 max-w-lg text-base leading-7 text-foreground/80 sm:text-lg sm:leading-8">
-            Learn to cook Sri Lankan favorites with a local host, then sit down
-            and enjoy the meal you made.
+            Learn to make traditional Sri Lankan rice and curry with a local
+            host. Cook with fresh local ingredients, then sit down and enjoy the
+            lunch or dinner you helped prepare.
           </p>
 
-         
-          
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Link
+              className={`${buttonStyles} bg-brand text-white hover:bg-[#294231]`}
+              href="/classes#timetable"
+            >
+              View Class Times
+            </Link>
+            <Link
+              className={`${buttonStyles} border border-brand/25 bg-white text-brand hover:bg-brand/5`}
+              href="/classes#what-youll-cook"
+            >
+              See What You’ll Cook
+            </Link>
+          </div>
+          <p className="mt-3 text-sm leading-6 text-muted">
+            Daily lunch and dinner classes · Groups of 2 or more
+          </p>
         </div>
 
         {/* Mobile / Tablet Visual (concentric and kept cleanly inside viewport) */}

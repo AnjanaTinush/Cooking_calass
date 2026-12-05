@@ -237,7 +237,7 @@ export function TimetableBooking() {
   }
 
   return (
-    <div className="space-y-12" id="timetable">
+    <div className="scroll-mt-24 space-y-12" id="timetable">
       {/* SECTION 2: CHOOSE YOUR DATE AND CLASS */}
       <section aria-labelledby="choose-date-class-heading">
         <div className="mb-6">
@@ -357,13 +357,18 @@ export function TimetableBooking() {
 
           {/* Daily Session Cards */}
           <div>
-            <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
-              <h3 className="text-lg font-semibold text-brand sm:text-xl">
-                {formattedSelectedDate}
-              </h3>
-              <span className="text-xs font-medium uppercase tracking-[0.12em] text-accent">
-                Daily sessions
-              </span>
+            <div className="mb-4">
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <h3 className="text-lg font-semibold text-brand sm:text-xl">
+                  {formattedSelectedDate}
+                </h3>
+                <span className="text-xs font-medium uppercase tracking-[0.12em] text-accent">
+                  Daily sessions
+                </span>
+              </div>
+              <p className="mt-1 text-sm text-muted">
+                Cooking demonstration · 2–3 hours
+              </p>
             </div>
 
             <div

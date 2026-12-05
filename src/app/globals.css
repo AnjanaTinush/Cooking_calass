@@ -29,6 +29,32 @@ body {
   font-family: var(--font-poppins), Arial, Helvetica, sans-serif;
 }
 
+.home-sections > section + section {
+  min-height: calc(100svh - 5rem);
+}
+
+.home-sections > #how-it-works {
+  min-height: 100dvh;
+  scroll-margin-top: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Next.js can keep the previous page mounted with display: none. */
+  html:has(.home-sections:not([style*="display: none"])) {
+    scroll-snap-type: y proximity;
+  }
+
+  .home-sections > section {
+    scroll-margin-top: 5rem;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+
+  body > footer {
+    scroll-snap-align: end;
+  }
+}
+
 a {
   text-underline-offset: 0.2em;
 }

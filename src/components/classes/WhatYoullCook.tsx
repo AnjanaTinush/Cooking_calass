@@ -4,7 +4,11 @@ import { WHAT_YOULL_COOK } from "@/data/timetable";
 
 export function WhatYoullCook() {
   return (
-    <section aria-labelledby="what-youll-cook-heading">
+    <section
+      aria-labelledby="what-youll-cook-heading"
+      className="scroll-mt-24"
+      id="what-youll-cook"
+    >
       <div className="mb-8">
         <p
           className="text-sm font-semibold uppercase tracking-[0.16em]"
