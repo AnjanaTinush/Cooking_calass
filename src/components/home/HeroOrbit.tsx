@@ -7,7 +7,7 @@ import { buttonStyles } from "@/components/ui/Button";
 import { siteColors } from "@/data/colors";
 import type { HomeDish } from "@/data/dishes";
 
-const ORBIT_RADIUS_PERCENT = 47;
+const ORBIT_RADIUS_PERCENT = 50;
 const AUTOPLAY_INTERVAL_MS = 3000;
 
 export function HeroOrbit({ dishes }: { dishes: HomeDish[] }) {
@@ -111,35 +111,35 @@ export function HeroOrbit({ dishes }: { dishes: HomeDish[] }) {
     <section
       ref={sectionRef}
       aria-label="Sri Lankan cooking class introduction"
-      className="relative flex items-center overflow-hidden lg:min-h-[640px]"
+      className="relative flex items-center overflow-hidden lg:min-h-[600px]"
       style={{ backgroundColor: siteColors.background }}
     >
-      {/* Desktop right-side soft curved backdrop filling top-right and bottom-right corners */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute right-[-470px] top-1/2 hidden h-[920px] w-[920px] -translate-y-1/2 rounded-full lg:block xl:right-[-470px] xl:h-[1000px] xl:w-[1000px]"
-        style={{ backgroundColor: `${siteColors.brand}0f` }}
-      />
-
-      {/* Desktop right-side half-circle orbit anchored to the screen edge */}
+      {/* Desktop concentric right-side stage: backdrop, dotted orbit, thumbnails, and large dish share the exact same center */}
       <div className="pointer-events-none hidden lg:block">
-        <div className="absolute right-[-180px] top-1/2 aspect-square w-[640px] -translate-y-1/2 xl:right-[-140px] xl:w-[720px]">
-          {/* Large dashed half-circle orbit (left arc only, masked before right corners) */}
+        <div className="absolute right-[-200px] top-1/2 aspect-square w-[760px] -translate-y-1/2 xl:right-[-180px] xl:w-[820px]">
+          {/* Concentric soft curved backdrop filling top-right and bottom-right corners */}
           <div
             aria-hidden="true"
-            className="absolute inset-[3%] rounded-full border-2 border-dashed"
+            className="absolute inset-[9%] rounded-full"
+            style={{ backgroundColor: `${siteColors.brand}0f` }}
+          />
+
+          {/* Concentric dashed orbit (left arc only, masked before right side) */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 rounded-full border-2 border-dashed"
             style={{
               borderColor: `${siteColors.brand}40`,
               WebkitMaskImage:
-                "linear-gradient(to right, black 0%, black 38%, transparent 56%)",
+                "linear-gradient(to right, black 0%, black 38%, transparent 54%)",
               maskImage:
-                "linear-gradient(to right, black 0%, black 38%, transparent 56%)",
+                "linear-gradient(to right, black 0%, black 38%, transparent 54%)",
             }}
           />
 
-          {/* Large circular food photo (no border or shadow) */}
+          {/* Concentric large circular food photo */}
           <div
-            className="absolute left-[42%] top-1/2 aspect-square w-[60%] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-full"
+            className="absolute left-1/2 top-1/2 aspect-square w-[46%] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-full"
             style={{
               backgroundColor: siteColors.surface,
             }}
@@ -311,12 +311,12 @@ export function HeroOrbit({ dishes }: { dishes: HomeDish[] }) {
           </div>
         </div>
 
-        {/* Mobile / Tablet Visual (kept cleanly inside viewport) */}
+        {/* Mobile / Tablet Visual (concentric and kept cleanly inside viewport) */}
         <div className="relative flex items-center justify-center lg:hidden">
           <div className="relative aspect-square w-[300px] max-w-full sm:w-[390px]">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-[3%] rounded-full border-2 border-dashed"
+              className="pointer-events-none absolute inset-0 rounded-full border-2 border-dashed"
               style={{
                 borderColor: `${siteColors.brand}40`,
                 WebkitMaskImage:
@@ -327,7 +327,13 @@ export function HeroOrbit({ dishes }: { dishes: HomeDish[] }) {
             />
 
             <div
-              className="absolute left-[54%] top-1/2 aspect-square w-[66%] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-full"
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-[10%] rounded-full"
+              style={{ backgroundColor: `${siteColors.brand}0f` }}
+            />
+
+            <div
+              className="absolute left-1/2 top-1/2 aspect-square w-[54%] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-full"
               style={{
                 backgroundColor: siteColors.surface,
               }}
