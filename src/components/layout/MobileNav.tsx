@@ -1,28 +1,45 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const links = [
-  { href: "/classes", label: "Classes" },
+  { href: "/", label: "Home" },
   { href: "/about", label: "About" },
+  { href: "/classes#timetable", label: "Timetable" },
   { href: "/contact", label: "Contact" },
 ];
 
 export function MobileNav() {
   const [isOpen, setIsOpen] = useState(false);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!isOpen) return;
+
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setIsOpen(false);
+        buttonRef.current?.focus();
+      }
+    }
+
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, [isOpen]);
 
   return (
     <div className="md:hidden">
       <button
+        ref={buttonRef}
         aria-controls="mobile-navigation"
         aria-expanded={isOpen}
         aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
-        className="inline-flex size-11 items-center justify-center rounded-full border border-brand/20 text-brand"
+        className="inline-flex size-11 items-center justify-center rounded-full border border-brand/20 text-brand transition hover:bg-brand/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
         onClick={() => setIsOpen((open) => !open)}
         type="button"
       >
-        <span aria-hidden="true" className="text-xl">
+        <span aria-hidden="true" className="text-xl leading-none">
           {isOpen ? "×" : "☰"}
         </span>
       </button>
@@ -36,7 +53,7 @@ export function MobileNav() {
             {links.map((link) => (
               <li key={link.href}>
                 <Link
-                  className="block rounded-lg px-3 py-3 font-medium text-foreground hover:bg-brand/5"
+                  className="block rounded-lg px-3 py-3 font-medium text-foreground transition hover:bg-brand/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
                   href={link.href}
                   onClick={() => setIsOpen(false)}
                 >
@@ -46,11 +63,11 @@ export function MobileNav() {
             ))}
             <li>
               <Link
-                className="mt-2 block rounded-full bg-brand px-4 py-3 text-center font-semibold text-white"
-                href="/reserve"
+                className="mt-2 block min-h-11 rounded-full bg-brand px-4 py-3 text-center font-semibold text-white transition hover:bg-[#294231] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                href="/classes#timetable"
                 onClick={() => setIsOpen(false)}
               >
-                Reserve a spot
+                Reserve a Class
               </Link>
             </li>
           </ul>

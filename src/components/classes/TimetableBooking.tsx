@@ -1,0 +1,675 @@
+"use client";
+
+import Link from "next/link";
+import { useRef, useState, useSyncExternalStore, type FormEvent } from "react";
+import { Button, buttonStyles } from "@/components/ui/Button";
+import { Field, Input, Textarea } from "@/components/ui/FormFields";
+import { siteColors } from "@/data/colors";
+import {
+  addDaysToDateKey,
+  DAILY_SESSIONS,
+  formatColomboDateLabel,
+  formatDateKey,
+  formatMonthYearLabel,
+  getColomboNowParts,
+  isSessionDisabledForDate,
+  type SessionId,
+} from "@/data/timetable";
+
+const WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+
+function buildCalendarCells(year: number, month: number) {
+  const firstDay = new Date(Date.UTC(year, month - 1, 1));
+  const daysInMonth = new Date(Date.UTC(year, month, 0)).getUTCDate();
+  // Convert JS Sunday=0..Saturday=6 to Monday=0..Sunday=6
+  const startOffset = (firstDay.getUTCDay() + 6) % 7;
+
+  const cells: Array<{ day: number; dateKey: string } | null> = [];
+  for (let i = 0; i < startOffset; i++) {
+    cells.push(null);
+  }
+  for (let day = 1; day <= daysInMonth; day++) {
+    cells.push({ day, dateKey: formatDateKey(year, month, day) });
+  }
+  return cells;
+}
+
+const emptySubscribe = () => () => {};
+
+export function TimetableBooking() {
+  const isClient = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false,
+  );
+  const colomboNow = isClient ? getColomboNowParts() : null;
+
+  const defaultSelection = (() => {
+    if (!colomboNow) {
+      return {
+        year: 2026,
+        month: 12,
+        dateKey: "",
+        sessionId: "lunch" as SessionId,
+      };
+    }
+
+    const lunchDisabled = isSessionDisabledForDate(
+      colomboNow.dateKey,
+      DAILY_SESSIONS[0],
+      colomboNow,
+    );
+    const dinnerDisabled = isSessionDisabledForDate(
+      colomboNow.dateKey,
+      DAILY_SESSIONS[1],
+      colomboNow,
+    );
+
+    if (lunchDisabled && dinnerDisabled) {
+      const tomorrowKey = addDaysToDateKey(colomboNow.dateKey, 1);
+      const [ty, tm] = tomorrowKey.split("-").map(Number);
+      return {
+        year: ty,
+        month: tm,
+        dateKey: tomorrowKey,
+        sessionId: "lunch" as SessionId,
+      };
+    }
+
+    return {
+      year: colomboNow.year,
+      month: colomboNow.month,
+      dateKey: colomboNow.dateKey,
+      sessionId: (lunchDisabled ? "dinner" : "lunch") as SessionId,
+    };
+  })();
+
+  const [userView, setUserView] = useState<{
+    year: number;
+    month: number;
+  } | null>(null);
+  const [userDateKey, setUserDateKey] = useState<string | null>(null);
+  const [userSessionId, setUserSessionId] = useState<SessionId | null>(null);
+  const [guests, setGuests] = useState<number>(2);
+
+  const viewYear = userView?.year ?? defaultSelection.year;
+  const viewMonth = userView?.month ?? defaultSelection.month;
+  const selectedDateKey = userDateKey ?? defaultSelection.dateKey;
+  const selectedSessionId = userSessionId ?? defaultSelection.sessionId;
+
+  // Booking form state
+  const [isFormOpen, setIsFormOpen] = useState<boolean>(false);
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
+  const [dietaryNotes, setDietaryNotes] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
+  const [submittedRequest, setSubmittedRequest] = useState<{
+    dateLabel: string;
+    sessionName: string;
+    sessionTime: string;
+    guests: number;
+    name: string;
+  } | null>(null);
+
+  const formSectionRef = useRef<HTMLDivElement>(null);
+
+  const selectedSession =
+    DAILY_SESSIONS.find((s) => s.id === selectedSessionId) ?? DAILY_SESSIONS[0];
+
+  const isSelectedSessionDisabled =
+    colomboNow && selectedDateKey
+      ? isSessionDisabledForDate(selectedDateKey, selectedSession, colomboNow)
+      : false;
+
+  const formattedSelectedDate = selectedDateKey
+    ? formatColomboDateLabel(selectedDateKey)
+    : "Select a date";
+
+  const calendarCells = buildCalendarCells(viewYear, viewMonth);
+
+  const canGoPrevMonth = colomboNow
+    ? viewYear > colomboNow.year ||
+      (viewYear === colomboNow.year && viewMonth > colomboNow.month)
+    : false;
+
+  function handlePrevMonth() {
+    if (!canGoPrevMonth) return;
+    if (viewMonth === 1) {
+      setUserView({ year: viewYear - 1, month: 12 });
+    } else {
+      setUserView({ year: viewYear, month: viewMonth - 1 });
+    }
+  }
+
+  function handleNextMonth() {
+    if (viewMonth === 12) {
+      setUserView({ year: viewYear + 1, month: 1 });
+    } else {
+      setUserView({ year: viewYear, month: viewMonth + 1 });
+    }
+  }
+
+  function handleSelectDate(dateKey: string) {
+    if (!colomboNow || dateKey < colomboNow.dateKey) return;
+    setUserDateKey(dateKey);
+    setErrorMessage("");
+    setSubmittedRequest(null);
+
+    const currentDisabled = isSessionDisabledForDate(
+      dateKey,
+      selectedSession,
+      colomboNow,
+    );
+    if (currentDisabled) {
+      const firstAvailable = DAILY_SESSIONS.find(
+        (s) => !isSessionDisabledForDate(dateKey, s, colomboNow),
+      );
+      if (firstAvailable) {
+        setUserSessionId(firstAvailable.id);
+      }
+    }
+  }
+
+  function handleGuestChange(nextValue: number) {
+    if (Number.isNaN(nextValue) || nextValue < 2) {
+      setGuests(2);
+    } else {
+      setGuests(Math.floor(nextValue));
+    }
+  }
+
+  function handleOpenBookingForm() {
+    setIsFormOpen(true);
+    setErrorMessage("");
+    window.setTimeout(() => {
+      formSectionRef.current?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+      document.getElementById("booking-name")?.focus();
+    }, 50);
+  }
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setErrorMessage("");
+
+    const latestColomboNow = getColomboNowParts();
+
+    if (!selectedDateKey || selectedDateKey < latestColomboNow.dateKey) {
+      setErrorMessage("Please select today or a future date in Sri Lanka time.");
+      return;
+    }
+
+    if (
+      isSessionDisabledForDate(selectedDateKey, selectedSession, latestColomboNow)
+    ) {
+      setErrorMessage(
+        "The selected session has already started in Sri Lanka time. Please choose another session or date.",
+      );
+      return;
+    }
+
+    if (guests < 2) {
+      setErrorMessage("A minimum of 2 guests is required for a class booking.");
+      return;
+    }
+
+    if (!name.trim() || !email.trim()) {
+      setErrorMessage("Please enter your name and email address.");
+      return;
+    }
+
+    setIsSubmitting(true);
+    // Brief feedback delay for clear loading state on manual request
+    await new Promise((resolve) => window.setTimeout(resolve, 350));
+    setIsSubmitting(false);
+
+    setSubmittedRequest({
+      dateLabel: formatColomboDateLabel(selectedDateKey),
+      sessionName: selectedSession.name,
+      sessionTime: selectedSession.timeLabel,
+      guests,
+      name: name.trim(),
+    });
+  }
+
+  return (
+    <div className="space-y-12" id="timetable">
+      {/* SECTION 2: CHOOSE YOUR DATE AND CLASS */}
+      <section aria-labelledby="choose-date-class-heading">
+        <div className="mb-6">
+          <p
+            className="text-sm font-semibold uppercase tracking-[0.16em]"
+            style={{ color: siteColors.accent }}
+          >
+            Step 1 · Schedule
+          </p>
+          <h2
+            className="mt-2 text-2xl font-semibold tracking-tight text-brand sm:text-3xl"
+            id="choose-date-class-heading"
+          >
+            Choose Your Date and Class
+          </h2>
+        </div>
+
+        <div className="grid gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:items-start">
+          {/* Compact Month Calendar */}
+          <div className="rounded-3xl bg-[#f7f8f6] p-5 sm:p-6">
+            <div className="flex items-center justify-between">
+              <h3 className="text-base font-semibold text-brand sm:text-lg">
+                {formatMonthYearLabel(viewYear, viewMonth)}
+              </h3>
+              <div className="flex items-center gap-2">
+                <button
+                  aria-label="Previous month"
+                  className="inline-flex size-10 items-center justify-center rounded-full border border-brand/20 text-brand transition hover:bg-brand/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-40"
+                  disabled={!canGoPrevMonth}
+                  onClick={handlePrevMonth}
+                  type="button"
+                >
+                  <span aria-hidden="true">←</span>
+                </button>
+                <button
+                  aria-label="Next month"
+                  className="inline-flex size-10 items-center justify-center rounded-full border border-brand/20 text-brand transition hover:bg-brand/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                  onClick={handleNextMonth}
+                  type="button"
+                >
+                  <span aria-hidden="true">→</span>
+                </button>
+              </div>
+            </div>
+
+            <div
+              aria-label="Calendar days"
+              className="mt-4 grid grid-cols-7 gap-1 text-center"
+              role="grid"
+            >
+              {WEEKDAYS.map((day) => (
+                <div
+                  className="py-2 text-xs font-semibold uppercase tracking-wider text-muted"
+                  key={day}
+                  role="columnheader"
+                >
+                  {day}
+                </div>
+              ))}
+
+              {calendarCells.map((cell, idx) => {
+                if (!cell) {
+                  return <div aria-hidden="true" key={`empty-${idx}`} />;
+                }
+
+                const isPast = colomboNow
+                  ? cell.dateKey < colomboNow.dateKey
+                  : false;
+                const isToday = colomboNow
+                  ? cell.dateKey === colomboNow.dateKey
+                  : false;
+                const isSelected = cell.dateKey === selectedDateKey;
+
+                const bothSessionsEndedToday =
+                  isToday &&
+                  colomboNow &&
+                  DAILY_SESSIONS.every((s) =>
+                    isSessionDisabledForDate(cell.dateKey, s, colomboNow),
+                  );
+
+                const isDisabled = isPast || Boolean(bothSessionsEndedToday);
+
+                return (
+                  <button
+                    aria-label={formatColomboDateLabel(cell.dateKey)}
+                    aria-pressed={isSelected}
+                    className={`relative mx-auto flex size-10 items-center justify-center rounded-full text-sm font-medium transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand sm:size-11 ${
+                      isDisabled
+                        ? "cursor-not-allowed text-muted/40 line-through"
+                        : isSelected
+                          ? "font-semibold text-white"
+                          : "text-foreground hover:bg-brand/10"
+                    }`}
+                    disabled={isDisabled}
+                    key={cell.dateKey}
+                    onClick={() => handleSelectDate(cell.dateKey)}
+                    style={
+                      isSelected && !isDisabled
+                        ? { backgroundColor: siteColors.brand }
+                        : undefined
+                    }
+                    type="button"
+                  >
+                    {cell.day}
+                    {isToday && !isSelected && (
+                      <span
+                        aria-hidden="true"
+                        className="absolute bottom-1 size-1 rounded-full"
+                        style={{ backgroundColor: siteColors.accent }}
+                      />
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Daily Session Cards */}
+          <div>
+            <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
+              <h3 className="text-lg font-semibold text-brand sm:text-xl">
+                {formattedSelectedDate}
+              </h3>
+              <span className="text-xs font-medium uppercase tracking-[0.12em] text-accent">
+                Daily sessions
+              </span>
+            </div>
+
+            <div
+              aria-label="Daily cooking class sessions"
+              className="space-y-4"
+              role="radiogroup"
+            >
+              {DAILY_SESSIONS.map((session) => {
+                const isDisabled =
+                  colomboNow && selectedDateKey
+                    ? isSessionDisabledForDate(
+                        selectedDateKey,
+                        session,
+                        colomboNow,
+                      )
+                    : false;
+                const isSelected =
+                  selectedSessionId === session.id && !isDisabled;
+
+                return (
+                  <button
+                    aria-checked={isSelected}
+                    className={`flex w-full items-start justify-between gap-4 rounded-3xl p-5 text-left transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand sm:p-6 ${
+                      isDisabled
+                        ? "cursor-not-allowed bg-[#f7f8f6] opacity-55"
+                        : isSelected
+                          ? "bg-brand/10"
+                          : "bg-[#f7f8f6] hover:bg-brand/5"
+                    }`}
+                    disabled={isDisabled}
+                    key={session.id}
+                    onClick={() => {
+                      setUserSessionId(session.id);
+                      setErrorMessage("");
+                      setSubmittedRequest(null);
+                    }}
+                    role="radio"
+                    type="button"
+                  >
+                    <div>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="text-lg font-semibold text-brand">
+                          {session.name}
+                        </span>
+                        <span className="rounded-full bg-brand/8 px-2.5 py-0.5 text-xs font-medium text-brand">
+                          {session.windowLabel}
+                        </span>
+                      </div>
+                      <p className="mt-1.5 text-base font-medium text-foreground">
+                        {session.timeLabel}
+                      </p>
+                      <p className="mt-1 text-sm text-muted">
+                        {isDisabled
+                          ? "This session has already started for today."
+                          : "Host confirms availability after you send your request."}
+                      </p>
+                    </div>
+
+                    <span
+                      aria-hidden="true"
+                      className={`mt-1 inline-flex size-7 shrink-0 items-center justify-center rounded-full border-2 text-sm font-bold transition ${
+                        isSelected
+                          ? "border-brand bg-brand text-white"
+                          : "border-brand/25 bg-transparent text-transparent"
+                      }`}
+                    >
+                      ✓
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <p className="mt-4 text-sm text-muted">
+              All times are in Sri Lanka (UTC+05:30).
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 3: COMPLETE THE BOOKING */}
+      <section
+        aria-labelledby="complete-booking-heading"
+        className="rounded-3xl bg-[#f7f8f6] p-6 sm:p-8"
+        ref={formSectionRef}
+      >
+        <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
+          {/* Compact Summary + Guest Count */}
+          <div>
+            <p
+              className="text-sm font-semibold uppercase tracking-[0.16em]"
+              style={{ color: siteColors.accent }}
+            >
+              Step 2 · Summary
+            </p>
+            <h2
+              className="mt-2 text-2xl font-semibold tracking-tight text-brand"
+              id="complete-booking-heading"
+            >
+              Complete the Booking
+            </h2>
+            <p className="mt-2 text-sm leading-6 text-muted">
+              Availability is confirmed manually by your local host after you
+              submit your request.
+            </p>
+
+            <dl className="mt-6 space-y-3 rounded-2xl bg-white p-5 text-sm">
+              <div className="flex justify-between gap-4">
+                <dt className="text-muted">Date</dt>
+                <dd className="font-semibold text-brand text-right">
+                  {formattedSelectedDate}
+                </dd>
+              </div>
+              <div className="flex justify-between gap-4">
+                <dt className="text-muted">Class</dt>
+                <dd className="font-semibold text-brand text-right">
+                  {selectedSession.name}
+                </dd>
+              </div>
+              <div className="flex justify-between gap-4">
+                <dt className="text-muted">Time (Sri Lanka)</dt>
+                <dd className="font-semibold text-brand text-right">
+                  {selectedSession.timeLabel}
+                </dd>
+              </div>
+              <div className="flex items-center justify-between gap-4 border-t border-brand/10 pt-3">
+                <dt className="font-medium text-foreground">
+                  Guests <span className="text-xs text-muted">(min. 2)</span>
+                </dt>
+                <dd className="flex items-center gap-2">
+                  <button
+                    aria-label="Decrease guest count"
+                    className="inline-flex size-9 items-center justify-center rounded-full border border-brand/25 bg-white font-semibold text-brand transition hover:bg-brand/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-40"
+                    disabled={guests <= 2}
+                    onClick={() => handleGuestChange(guests - 1)}
+                    type="button"
+                  >
+                    −
+                  </button>
+                  <input
+                    aria-label="Number of guests"
+                    className="w-12 rounded-lg border border-brand/20 bg-white py-1 text-center text-sm font-semibold text-brand focus:border-brand focus:outline-none"
+                    min={2}
+                    onChange={(e) => handleGuestChange(Number(e.target.value))}
+                    type="number"
+                    value={guests}
+                  />
+                  <button
+                    aria-label="Increase guest count"
+                    className="inline-flex size-9 items-center justify-center rounded-full border border-brand/25 bg-white font-semibold text-brand transition hover:bg-brand/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                    onClick={() => handleGuestChange(guests + 1)}
+                    type="button"
+                  >
+                    +
+                  </button>
+                </dd>
+              </div>
+            </dl>
+
+            {!isFormOpen && (
+              <div className="mt-6 flex flex-wrap items-center gap-3">
+                <Button
+                  disabled={Boolean(isSelectedSessionDisabled)}
+                  onClick={handleOpenBookingForm}
+                  type="button"
+                >
+                  Request a Booking
+                </Button>
+                <Link
+                  className={`${buttonStyles} border border-brand/20 bg-white text-brand hover:bg-brand/5`}
+                  href={`/reserve?date=${encodeURIComponent(selectedDateKey)}&session=${encodeURIComponent(selectedSession.id)}&guests=${guests}`}
+                >
+                  Open Full Page Form
+                </Link>
+              </div>
+            )}
+          </div>
+
+          {/* Booking Details Form (reuses site form styling & fields) */}
+          <div>
+            {submittedRequest ? (
+              <div
+                aria-live="polite"
+                className="rounded-2xl border border-brand/20 bg-background/80 p-6"
+                role="status"
+              >
+                <p className="text-sm font-semibold uppercase tracking-[0.14em] text-accent">
+                  Booking request received
+                </p>
+                <h3 className="mt-2 text-xl font-semibold text-brand">
+                  Thank you, {submittedRequest.name}.
+                </h3>
+                <p className="mt-2 text-sm leading-6 text-foreground/85">
+                  We’ve recorded your request for{" "}
+                  <strong>{submittedRequest.sessionName}</strong> on{" "}
+                  <strong>{submittedRequest.dateLabel}</strong> (
+                  {submittedRequest.sessionTime}, Sri Lanka time) for{" "}
+                  <strong>{submittedRequest.guests} guests</strong>. Because
+                  this starter form is not yet connected to a live booking
+                  service, please also reach out via our contact page if you
+                  need immediate confirmation.
+                </p>
+                <div className="mt-5 flex flex-wrap gap-3">
+                  <Link
+                    className={`${buttonStyles} bg-brand text-white hover:bg-[#294231]`}
+                    href="/contact"
+                  >
+                    Contact Us
+                  </Link>
+                  <Button
+                    onClick={() => setSubmittedRequest(null)}
+                    type="button"
+                    variant="secondary"
+                  >
+                    Edit Request
+                  </Button>
+                </div>
+              </div>
+            ) : (
+              <form
+                className="space-y-4 rounded-2xl bg-white p-5 sm:p-6"
+                onSubmit={handleSubmit}
+              >
+                <h3 className="text-lg font-semibold text-brand">
+                  Your Details
+                </h3>
+
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <Field id="booking-name" label="Your name">
+                    <Input
+                      autoComplete="name"
+                      id="booking-name"
+                      name="name"
+                      onChange={(e) => setName(e.target.value)}
+                      required
+                      value={name}
+                    />
+                  </Field>
+                  <Field id="booking-email" label="Email address">
+                    <Input
+                      autoComplete="email"
+                      id="booking-email"
+                      name="email"
+                      onChange={(e) => setEmail(e.target.value)}
+                      required
+                      type="email"
+                      value={email}
+                    />
+                  </Field>
+                </div>
+
+                <Field id="booking-phone" label="Phone or WhatsApp (optional)">
+                  <Input
+                    autoComplete="tel"
+                    id="booking-phone"
+                    name="phone"
+                    onChange={(e) => setPhone(e.target.value)}
+                    placeholder="+94 ..."
+                    type="tel"
+                    value={phone}
+                  />
+                </Field>
+
+                <Field
+                  id="booking-dietary"
+                  label="Dietary notes or preferences (optional)"
+                >
+                  <Textarea
+                    id="booking-dietary"
+                    name="dietary"
+                    onChange={(e) => setDietaryNotes(e.target.value)}
+                    placeholder="Allergies, vegetarian preferences, or spice level..."
+                    rows={3}
+                    value={dietaryNotes}
+                  />
+                </Field>
+
+                {errorMessage && (
+                  <p
+                    aria-live="assertive"
+                    className="text-sm font-medium text-red-700"
+                    role="alert"
+                  >
+                    {errorMessage}
+                  </p>
+                )}
+
+                <div className="flex flex-wrap items-center gap-3 pt-1">
+                  <Button
+                    disabled={isSubmitting || Boolean(isSelectedSessionDisabled)}
+                    type="submit"
+                  >
+                    {isSubmitting ? "Sending request..." : "Request a Booking"}
+                  </Button>
+                  <Link
+                    className="text-sm font-medium text-brand underline decoration-brand/30 underline-offset-4 hover:decoration-brand"
+                    href="/contact"
+                  >
+                    Prefer to contact us directly?
+                  </Link>
+                </div>
+              </form>
+            )}
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
