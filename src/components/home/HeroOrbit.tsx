@@ -111,12 +111,12 @@ export function HeroOrbit({ dishes }: { dishes: HomeDish[] }) {
     <section
       ref={sectionRef}
       aria-label="Sri Lankan cooking class introduction"
-      className="relative flex items-center overflow-hidden lg:min-h-[600px]"
+      className="relative flex min-h-screen items-center overflow-hidden pt-20"
       style={{ backgroundColor: siteColors.background }}
     >
-      {/* Desktop concentric right-side stage: backdrop, dotted orbit, thumbnails, and large dish share the exact same center */}
+      {/* Desktop concentric right-side stage: shifted right so top-right & bottom-right corners have zero white space */}
       <div className="pointer-events-none hidden lg:block">
-        <div className="absolute right-[-200px] top-1/2 aspect-square w-[760px] -translate-y-1/2 xl:right-[-180px] xl:w-[820px]">
+        <div className="absolute right-[-300px] top-1/2 aspect-square w-[900px] -translate-y-1/2 xl:right-[-280px] xl:w-[1000px]">
           {/* Concentric soft curved backdrop filling top-right and bottom-right corners */}
           <div
             aria-hidden="true"
@@ -139,7 +139,7 @@ export function HeroOrbit({ dishes }: { dishes: HomeDish[] }) {
 
           {/* Concentric large circular food photo */}
           <div
-            className="absolute left-1/2 top-1/2 aspect-square w-[46%] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-full"
+            className="absolute left-[44%] top-1/2 aspect-square w-[46%] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-full"
             style={{
               backgroundColor: siteColors.surface,
             }}
@@ -167,33 +167,29 @@ export function HeroOrbit({ dishes }: { dishes: HomeDish[] }) {
             })}
           </div>
 
-          {/* Rotating thumbnails along the visible left arc of the orbit */}
-          <div
-            className={`absolute inset-0 ${orbitTransitionClass}`}
-            style={{
-              transform: `rotate(${-step * angleStep}deg)`,
-            }}
-          >
+          {/* Thumbnails along the visible left arc (3 dishes visible at 146°, 180°, 214°) */}
+          <div className="absolute inset-0">
             {dishes.map((dish, index) => {
-              const baseAngleDeg = 180 + index * angleStep;
-              const baseAngleRad = (baseAngleDeg * Math.PI) / 180;
-              const xPercent =
-                50 + ORBIT_RADIUS_PERCENT * Math.cos(baseAngleRad);
-              const yPercent =
-                50 + ORBIT_RADIUS_PERCENT * Math.sin(baseAngleRad);
+              let delta = index - activeIndex;
+              if (delta > count / 2) delta -= count;
+              if (delta < -count / 2) delta += count;
 
-              const currentAngleDeg = 180 + (index - step) * angleStep;
-              const currentCos = Math.cos((currentAngleDeg * Math.PI) / 180);
-              const isVisibleOnLeft = currentCos <= 0.05;
-              const isActive = index === activeIndex;
+              const angleDeg = 180 + delta * 34;
+              const angleRad = (angleDeg * Math.PI) / 180;
+              const xPercent = 50 + ORBIT_RADIUS_PERCENT * Math.cos(angleRad);
+              const yPercent = 50 + ORBIT_RADIUS_PERCENT * Math.sin(angleRad);
+
+              const isVisibleOnLeft = Math.abs(delta) <= 1;
+              const isActive = delta === 0;
 
               return (
                 <div
                   key={dish.id}
-                  className="absolute"
+                  className={`absolute ${orbitTransitionClass}`}
                   style={{
                     left: `${xPercent}%`,
                     top: `${yPercent}%`,
+                    transitionProperty: "left, top, opacity, transform",
                   }}
                 >
                   <button
@@ -207,7 +203,7 @@ export function HeroOrbit({ dishes }: { dishes: HomeDish[] }) {
                     onClick={() => handleSelectDish(index)}
                     style={{
                       backgroundColor: siteColors.surface,
-                      transform: `translate(-50%, -50%) rotate(${step * angleStep}deg) ${
+                      transform: `translate(-50%, -50%) ${
                         isActive ? "scale(1.16)" : "scale(1)"
                       }`,
                     }}
@@ -250,65 +246,8 @@ export function HeroOrbit({ dishes }: { dishes: HomeDish[] }) {
             and enjoy the meal you made.
           </p>
 
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link
-              className={`${buttonStyles} text-white hover:opacity-95`}
-              href="/classes#timetable"
-              style={{ backgroundColor: siteColors.brand }}
-            >
-              View Timetable
-            </Link>
-            <a
-              className={`${buttonStyles} border border-brand/25 bg-white text-brand hover:bg-brand/5`}
-              href="#popular-foods"
-            >
-              Explore the Menu
-            </a>
-          </div>
-
-          {/* Orbit Controls & Active Dish Status */}
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <div
-              aria-label="Featured dish carousel controls"
-              className="inline-flex items-center gap-2"
-              role="group"
-            >
-              <button
-                aria-label="Previous dish"
-                className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-brand/20 bg-white px-3 text-sm font-semibold text-brand transition hover:bg-brand/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
-                onClick={handlePrev}
-                type="button"
-              >
-                <span aria-hidden="true">←</span>
-                <span className="ml-1.5 hidden sm:inline">Previous</span>
-              </button>
-              <button
-                aria-label="Next dish"
-                className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-brand/20 bg-white px-3 text-sm font-semibold text-brand transition hover:bg-brand/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
-                onClick={handleNext}
-                type="button"
-              >
-                <span className="mr-1.5 hidden sm:inline">Next</span>
-                <span aria-hidden="true">→</span>
-              </button>
-              <button
-                aria-label={
-                  isPaused ? "Play dish rotation" : "Pause dish rotation"
-                }
-                aria-pressed={isPaused}
-                className="inline-flex min-h-11 items-center justify-center rounded-full border border-brand/20 bg-white px-4 text-sm font-semibold text-brand transition hover:bg-brand/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
-                onClick={() => setIsPaused((prev) => !prev)}
-                type="button"
-              >
-                {isPaused ? "Play" : "Pause"}
-              </button>
-            </div>
-
-            <p aria-live="polite" className="text-sm font-medium text-muted">
-              Featured:{" "}
-              <span style={{ color: siteColors.brand }}>{activeDish.name}</span>
-            </p>
-          </div>
+         
+          
         </div>
 
         {/* Mobile / Tablet Visual (concentric and kept cleanly inside viewport) */}

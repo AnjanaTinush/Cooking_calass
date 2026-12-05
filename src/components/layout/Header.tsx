@@ -12,16 +12,20 @@ export const navLinks = [
 
 export function Header() {
   return (
-    <header className="sticky top-0 z-30 border-b border-brand/10 bg-background/95 backdrop-blur-sm">
-      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6">
+    <header className="fixed inset-x-0 top-0 z-50 bg-transparent">
+      <div className="mx-auto grid h-20 max-w-7xl grid-cols-[1fr_auto] items-center px-4 sm:px-6 md:grid-cols-[1fr_auto_1fr]">
         <Link
           aria-label={`${siteName} home`}
-          className="rounded-md text-lg font-bold tracking-tight text-brand focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
+          className="justify-self-start rounded-md text-lg font-bold tracking-tight text-brand focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
           href="/"
         >
           {siteName}
         </Link>
-        <nav aria-label="Main navigation" className="hidden items-center gap-8 md:flex">
+
+        <nav
+          aria-label="Main navigation"
+          className="hidden items-center justify-center gap-8 md:flex"
+        >
           {navLinks.map((link) => (
             <Link
               className="rounded-md px-1 py-1 text-sm font-medium text-foreground/85 transition hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
@@ -31,14 +35,13 @@ export function Header() {
               {link.label}
             </Link>
           ))}
-          <Link
-            className={`${buttonStyles} bg-brand text-white hover:bg-[#294231]`}
-            href="/classes#timetable"
-          >
-            Reserve a Class
-          </Link>
         </nav>
-        <MobileNav />
+
+      
+
+        <div className="justify-self-end md:hidden">
+          <MobileNav />
+        </div>
       </div>
     </header>
   );
