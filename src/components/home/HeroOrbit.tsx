@@ -23,6 +23,7 @@ export function HeroOrbit({ dishes }: { dishes: HomeDish[] }) {
   const sectionRef = useRef<HTMLElement>(null);
 
   const activeIndex = ((step % count) + count) % count;
+  const prevIndex = (((step - 1) % count) + count) % count;
   const activeDish = dishes[activeIndex];
 
   useEffect(() => {
@@ -103,9 +104,9 @@ export function HeroOrbit({ dishes }: { dishes: HomeDish[] }) {
     ? "transition-none"
     : "transition-transform duration-[1400ms] ease-in-out";
 
-  const fadeTransitionClass = prefersReducedMotion
+  const wheelTransitionClass = prefersReducedMotion
     ? "transition-none"
-    : "transition-opacity duration-700 ease-in-out";
+    : "transition-all duration-[1100ms] ease-in-out";
 
   return (
     <section
@@ -137,22 +138,27 @@ export function HeroOrbit({ dishes }: { dishes: HomeDish[] }) {
             }}
           />
 
-          {/* Concentric large circular food photo */}
-          <div
-            className="absolute left-[44%] top-1/2 aspect-square w-[46%] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-full"
-            style={{
-              backgroundColor: siteColors.surface,
-            }}
-          >
+          {/* Concentric large circular food photo (whole circular component rolls & rotates) */}
+          <div className="absolute left-[38%] top-1/2 aspect-square w-[46%] -translate-x-1/2 -translate-y-1/2">
             {dishes.map((dish, index) => {
               const isActive = index === activeIndex;
+              const isOutgoing = index === prevIndex;
+              const wheelTransform = isActive
+                ? "translateX(0%) rotate(0deg) scale(1)"
+                : isOutgoing
+                  ? "translateX(120%) rotate(180deg) scale(0.85)"
+                  : "translateX(120%) rotate(-180deg) scale(0.85)";
+
               return (
                 <div
                   key={dish.id}
                   aria-hidden={!isActive}
-                  className={`absolute inset-0 ${fadeTransitionClass} ${
+                  className={`absolute inset-0 overflow-hidden rounded-full ${wheelTransitionClass} ${
                     isActive ? "opacity-100" : "pointer-events-none opacity-0"
                   }`}
+                  style={{
+                    transform: prefersReducedMotion ? undefined : wheelTransform,
+                  }}
                 >
                   <Image
                     alt={dish.alt}
@@ -279,13 +285,25 @@ export function HeroOrbit({ dishes }: { dishes: HomeDish[] }) {
             >
               {dishes.map((dish, index) => {
                 const isActive = index === activeIndex;
+                const isOutgoing = index === prevIndex;
+                const wheelTransform = isActive
+                  ? "translateX(0%) rotate(0deg) scale(1)"
+                  : isOutgoing
+                    ? "translateX(45%) rotate(120deg) scale(0.85)"
+                    : "translateX(-45%) rotate(-120deg) scale(0.85)";
+
                 return (
                   <div
                     key={dish.id}
                     aria-hidden={!isActive}
-                    className={`absolute inset-0 ${fadeTransitionClass} ${
+                    className={`absolute inset-0 overflow-hidden rounded-full ${wheelTransitionClass} ${
                       isActive ? "opacity-100" : "pointer-events-none opacity-0"
                     }`}
+                    style={{
+                      transform: prefersReducedMotion
+                        ? undefined
+                        : wheelTransform,
+                    }}
                   >
                     <Image
                       alt={dish.alt}
