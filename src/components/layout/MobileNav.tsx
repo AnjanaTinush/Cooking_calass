@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 const links = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About" },
-  { href: "/classes#timetable", label: "Timetable" },
+  { href: "/classes", label: "Timetable" },
   { href: "/contact", label: "Contact" },
 ];
 
@@ -64,7 +64,7 @@ export function MobileNav() {
             <li>
               <Link
                 className="mt-2 block min-h-11 rounded-full bg-brand px-4 py-3 text-center font-semibold text-white transition hover:bg-[#294231] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
-                href="/classes#timetable"
+                href="/classes"
                 onClick={() => setIsOpen(false)}
               >
                 Reserve a Class

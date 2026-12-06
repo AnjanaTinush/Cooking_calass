@@ -115,6 +115,36 @@ export function HeroOrbit({ dishes }: { dishes: HomeDish[] }) {
       className="relative flex min-h-screen items-center overflow-hidden pt-20"
       style={{ backgroundColor: siteColors.background }}
     >
+      {/* Left-side green water-wave design background */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-y-0 left-0 w-full overflow-hidden lg:w-[55%]"
+      >
+        <svg
+          viewBox="0 0 800 900"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          className="h-full w-full"
+          preserveAspectRatio="none"
+        >
+          <path
+            d="M0 0H540C620 180 480 340 590 520C680 670 540 800 610 900H0V0Z"
+            fill="#35533d"
+            fillOpacity="0.14"
+          />
+          <path
+            d="M0 0H460C530 160 400 320 500 500C590 660 460 790 520 900H0V0Z"
+            fill="#35533d"
+            fillOpacity="0.10"
+          />
+          <path
+            d="M0 0H360C430 190 310 360 400 540C475 690 365 810 415 900H0V0Z"
+            fill="#35533d"
+            fillOpacity="0.08"
+          />
+        </svg>
+      </div>
+
       {/* Desktop concentric right-side stage: shifted right so top-right & bottom-right corners have zero white space */}
       <div className="pointer-events-none hidden lg:block">
         <div className="absolute right-[-300px] top-1/2 aspect-square w-[900px] -translate-y-1/2 xl:right-[-280px] xl:w-[1000px]">
@@ -256,7 +286,7 @@ export function HeroOrbit({ dishes }: { dishes: HomeDish[] }) {
           <div className="mt-6 flex flex-wrap gap-3">
             <Link
               className={`${buttonStyles} bg-brand text-white hover:bg-[#294231]`}
-              href="/classes#timetable"
+              href="/classes"
             >
               View Class Times
             </Link>

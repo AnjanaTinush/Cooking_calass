@@ -40,7 +40,7 @@ export function UpcomingClasses({
 
         <Link
           className="shrink-0 font-semibold text-brand underline decoration-brand/30 underline-offset-4 hover:decoration-brand focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
-          href="/classes#timetable"
+          href="/classes"
         >
           View Full Timetable
         </Link>
@@ -72,7 +72,7 @@ export function UpcomingClasses({
               </span>
               <Link
                 className={`${buttonStyles} bg-brand text-white hover:bg-[#294231]`}
-                href="/classes#timetable"
+                href="/classes"
               >
                 Reserve
               </Link>

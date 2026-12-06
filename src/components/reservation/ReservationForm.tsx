@@ -209,7 +209,7 @@ export function ReservationForm() {
         </Button>
         <Link
           className="text-sm font-medium text-brand underline decoration-brand/30 underline-offset-4 hover:decoration-brand"
-          href="/classes#timetable"
+          href="/classes"
         >
           Back to Timetable
         </Link>

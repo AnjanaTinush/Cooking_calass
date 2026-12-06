@@ -51,7 +51,7 @@ export function Footer() {
                 <li>
                   <Link
                     className="text-white/90 transition hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#edc19d]"
-                    href="/classes#timetable"
+                    href="/classes"
                   >
                     Timetable
                   </Link>

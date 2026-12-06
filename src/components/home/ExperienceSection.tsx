@@ -74,7 +74,7 @@ export function ExperienceSection() {
 
           <Link
             className={`${buttonStyles} mt-3 bg-brand text-center text-white hover:bg-[#294231] sm:mt-4`}
-            href="/classes#timetable"
+            href="/classes"
           >
             View Lunch &amp; Dinner Class Times
           </Link>
