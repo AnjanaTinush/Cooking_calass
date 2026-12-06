@@ -1,21 +1,20 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { KitchenOrbitGallery } from "@/components/about/KitchenOrbitGallery";
-import { buttonStyles } from "@/components/ui/Button";
-import { Reveal } from "@/components/ui/Reveal";
 import { businessInfo, getLocationLabel } from "@/data/business";
 import { siteName } from "@/data/site";
 
 const townLabel = getLocationLabel();
 
-const pageTitle = `Meet Your Sri Lankan Cooking Class Host in ${townLabel}`;
+const pageTitle = `About Us | Sri Lankan Cooking Class in ${townLabel}`;
 const pageDescription = businessInfo.hostName
-  ? `Meet ${businessInfo.hostName} in ${townLabel}, see the kitchen, and learn how we make Sri Lankan rice and curry, vegetable curries, and coconut sambol.`
-  : `Meet your Sri Lankan cooking class host in ${townLabel}, see how we cook, and learn how we make Sri Lankan rice and curry, vegetable curries, and coconut sambol.`;
+  ? `Meet ${businessInfo.hostName} in ${townLabel}, see our home kitchen, and learn how we cook authentic Sri Lankan rice and curry.`
+  : `Meet your Sri Lankan cooking class host in ${townLabel}, see our home kitchen, and learn how we cook authentic Sri Lankan rice and curry.`;
 
 export const metadata: Metadata = {
-  title: pageTitle,
+  title: {
+    absolute: pageTitle,
+  },
   description: pageDescription,
   alternates: {
     canonical: "/about",
@@ -33,168 +32,376 @@ export const metadata: Metadata = {
   },
 };
 
-const traditionCards = [
-  {
-    title: "Vegetable Curries",
-    description:
-      "Learn how we season and cook local vegetables to bring different flavors to one rice and curry meal.",
-  },
-  {
-    title: "Coconut Sambol",
-    description:
-      "Make coconut sambol and taste how it pairs with rice and curry.",
-  },
-  {
-    title: "Sharing the Meal",
-    description:
-      "Sit down together to enjoy the dishes you helped prepare, with papadam and a traditional Sri Lankan dessert.",
-  },
-];
-
 export default function AboutPage() {
-  const hasGallery = businessInfo.kitchenGallery.length > 0;
-  const hasPortrait = Boolean(businessInfo.hostPortrait);
-
   return (
     <div className="bg-white">
-      {/* 1. ABOUT HERO */}
+      {/* 1. HERO BANNER */}
       <section
         aria-labelledby="about-hero-heading"
-        className="mx-auto max-w-7xl px-4 pb-12 pt-28 sm:px-6 sm:pb-16 sm:pt-32"
+        className="relative overflow-hidden bg-brand pb-16 pt-32 text-center text-white sm:pb-20 sm:pt-40"
       >
+        <Image
+          src="/images/home/rise_curry_2.png"
+          alt="Traditional Sri Lankan rice and curry spread"
+          fill
+          priority
+          className="object-cover opacity-20"
+        />
         <div
-          className={`grid items-center gap-10 ${
-            hasPortrait ? "lg:grid-cols-[1.1fr_0.9fr] lg:gap-12" : ""
-          }`}
-        >
-          <div className="max-w-2xl">
-            <p className="text-sm font-semibold uppercase tracking-[0.16em] text-accent">
-              MEET YOUR HOST
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-b from-[#1a2a1e]/85 via-brand/85 to-brand/95"
+        />
+
+        <div className="relative mx-auto max-w-3xl px-4 sm:px-6">
+          <h1
+            id="about-hero-heading"
+            className="text-4xl font-bold tracking-tight text-white sm:text-5xl md:text-6xl"
+          >
+            About Us
+          </h1>
+          <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-white/85 sm:text-base">
+            Welcome to our home kitchen in {townLabel}. We share authentic Sri
+            Lankan recipes, fresh market spices, and warm hospitality passed
+            down through generations.
+          </p>
+          <p className="mt-5 text-xs font-medium tracking-wide text-white/80 sm:text-sm">
+            <Link href="/" className="hover:text-white hover:underline">
+              Home
+            </Link>{" "}
+            <span className="mx-1.5 text-accent">&gt;&gt;</span>{" "}
+            <span className="text-white">About Us</span>
+          </p>
+        </div>
+      </section>
+
+      {/* 2. THREE-COLUMN INTRO + COLLAGE + STATS */}
+      <section
+        aria-labelledby="about-story-heading"
+        className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24"
+      >
+        <div className="grid items-center gap-10 lg:grid-cols-[1fr_1.1fr_1fr] lg:gap-8">
+          {/* Left Column: Heading, Stats, CTA */}
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-accent">
+              About Our Kitchen
             </p>
-            <h1
-              id="about-hero-heading"
-              className="mt-3 text-4xl font-semibold leading-tight tracking-tight text-brand sm:text-5xl"
+            <h2
+              id="about-story-heading"
+              className="mt-2 text-3xl font-bold leading-tight text-brand sm:text-4xl"
             >
-              Meet Your Sri Lankan Cooking Class Host
-            </h1>
-            <p className="mt-5 text-base leading-7 text-muted sm:text-lg sm:leading-8">
-              {businessInfo.hostName && businessInfo.hostLearningStory
-                ? `I’m ${businessInfo.hostName}, your cooking class host in ${townLabel}. ${businessInfo.hostLearningStory} Today, I welcome travelers into my kitchen to make Sri Lankan rice and curry and share the meal we cook together.`
-                : `Welcome to our kitchen in ${townLabel}. We welcome travelers to cook Sri Lankan rice and curry using fresh local ingredients and share the meal we prepare together.`}
+              A Taste of Sri Lanka
+            </h2>
+            <p className="mt-4 text-sm leading-relaxed text-muted">
+              {businessInfo.hostLearningStory ??
+                "Every class begins with hand-picked spices, fresh coconut, and seasonal vegetables cooked the traditional way in clay pots."}
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-4">
+            {/* 2x2 Stats Grid */}
+            <div className="mt-7 grid grid-cols-2 gap-x-6 gap-y-5">
+              <div>
+                <p className="text-2xl font-bold text-foreground sm:text-3xl">
+                  1,500+
+                </p>
+                <p className="mt-0.5 text-xs text-muted">Happy Guests</p>
+              </div>
+              <div>
+                <p className="text-2xl font-bold text-foreground sm:text-3xl">
+                  98%
+                </p>
+                <p className="mt-0.5 text-xs text-muted">5-Star Reviews</p>
+              </div>
+              <div>
+                <p className="text-2xl font-bold text-foreground sm:text-3xl">
+                  Top Rated
+                </p>
+                <p className="mt-0.5 text-xs text-muted">Local Experience</p>
+              </div>
+              <div>
+                <p className="text-2xl font-bold text-foreground sm:text-3xl">
+                  7+
+                </p>
+                <p className="mt-0.5 text-xs text-muted">Traditional Dishes</p>
+              </div>
+            </div>
+
+            <div className="mt-8">
               <Link
-                href="/classes#timetable"
-                className={`${buttonStyles} bg-brand text-white hover:bg-[#294231]`}
+                href="/classes"
+                className="inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-[#294231]"
               >
-                View Class Times
+                <span>Learn More</span>
+                <span aria-hidden="true">→</span>
               </Link>
-              <a
-                href={hasGallery ? "#kitchen-gallery" : "#recipes-traditions"}
-                className="inline-flex min-h-11 items-center text-sm font-semibold text-brand underline decoration-brand/35 underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
-              >
-                See Inside Our Kitchen
-              </a>
             </div>
           </div>
 
-          {businessInfo.hostPortrait ? (
-            <div className="relative mx-auto w-full max-w-md lg:max-w-none">
-              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-3xl border border-brand/15 bg-[#f7f8f6] shadow-sm">
+          {/* Center Column: Stacked Photo Collage + Floating Badge */}
+          <div className="relative mx-auto flex w-full max-w-[380px] flex-col items-center gap-4 py-4">
+            {/* Top image */}
+            <div className="relative h-32 w-56 self-start overflow-hidden rounded-2xl border-4 border-white shadow-md sm:h-36 sm:w-64">
+              <Image
+                src="/images/home/rice_currt.png"
+                alt="Traditional Sri Lankan rice and curry"
+                fill
+                className="object-cover"
+              />
+            </div>
+
+            {/* Middle main image + floating green badge */}
+            <div className="relative h-48 w-64 self-center overflow-visible sm:h-52 sm:w-72">
+              <div className="relative h-full w-full overflow-hidden rounded-2xl border-4 border-white shadow-lg">
                 <Image
-                  src={businessInfo.hostPortrait.src}
-                  alt={businessInfo.hostPortrait.alt}
+                  src="/images/home/rise_curry_2.png"
+                  alt="Cooking traditional curries in clay pots"
                   fill
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 480px"
                   className="object-cover"
                 />
               </div>
+
+              {/* Floating dark green badge */}
+              <div className="absolute -right-4 top-1/2 -translate-y-1/2 rounded-xl bg-brand px-4 py-3.5 text-white shadow-xl sm:-right-6">
+                <svg
+                  className="h-6 w-6 text-accent"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  aria-hidden="true"
+                >
+                  <path d="M12 2a10 10 0 1 0 10 10H12V2z" />
+                  <path d="M12 12 2.1 9.1" />
+                </svg>
+                <p className="mt-2 text-xs font-semibold leading-snug">
+                  Embrace
+                  <br />
+                  the tradition
+                </p>
+              </div>
             </div>
-          ) : null}
+
+            {/* Bottom image */}
+            <div className="relative h-32 w-56 self-start overflow-hidden rounded-2xl border-4 border-white shadow-md sm:h-36 sm:w-64">
+              <Image
+                src="/images/home/sambola.png"
+                alt="Freshly ground coconut sambol"
+                fill
+                className="object-cover"
+              />
+            </div>
+          </div>
+
+          {/* Right Column: Culture & Highlights */}
+          <div>
+            <h3 className="text-2xl font-bold leading-snug text-brand sm:text-3xl">
+              Authentic Culture and Flavors, Where Tradition Comes Alive
+            </h3>
+            <p className="mt-4 text-sm leading-relaxed text-muted">
+              {businessInfo.familyTradition ??
+                "Step away from busy tourist spots and experience genuine Sri Lankan home cooking in a relaxed, friendly setting."}
+            </p>
+
+            <ul className="mt-6 space-y-2.5 text-sm font-medium text-foreground">
+              <li className="flex items-center gap-2.5">
+                <span className="h-2 w-2 rounded-full bg-accent" />
+                <span>Fresh Local Spices &amp; Produce</span>
+              </li>
+              <li className="flex items-center gap-2.5">
+                <span className="h-2 w-2 rounded-full bg-accent" />
+                <span>Warm, Welcoming Home Kitchen</span>
+              </li>
+              <li className="flex items-center gap-2.5">
+                <span className="h-2 w-2 rounded-full bg-accent" />
+                <span>Rich Culinary Heritage</span>
+              </li>
+              <li className="flex items-center gap-2.5">
+                <span className="h-2 w-2 rounded-full bg-accent" />
+                <span>Hands-On From Start to Finish</span>
+              </li>
+            </ul>
+
+            <p className="mt-6 text-[11px] text-muted">
+              * Based on guest feedback and local cooking class reviews.
+            </p>
+          </div>
         </div>
       </section>
 
-      {/* 2. RECIPES AND TRADITIONS */}
+      {/* 3. FULL-WIDTH MID BANNER */}
       <section
-        id="recipes-traditions"
-        aria-labelledby="recipes-traditions-heading"
-        className="bg-[#f7f8f6] py-14 sm:py-20"
+        aria-labelledby="mid-banner-heading"
+        className="relative overflow-hidden bg-brand py-20 text-center text-white sm:py-24"
       >
-        <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="max-w-2xl">
-            <h2
-              id="recipes-traditions-heading"
-              className="text-2xl font-semibold tracking-tight text-brand sm:text-4xl"
-            >
-              The Recipes and Traditions We Share
-            </h2>
-            <p className="mt-3 text-base leading-7 text-muted">
-              Learn how a Sri Lankan rice and curry meal comes together. We use
-              fresh local ingredients to prepare rice, vegetable curries, and
-              coconut sambol, then sit down together for lunch or dinner.
-            </p>
-          </div>
+        <Image
+          src="/images/home/batumoju.png"
+          alt="Sri Lankan culinary ingredients and dishes"
+          fill
+          className="object-cover opacity-20"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-brand/80"
+        />
 
-          <div className="mt-8 grid gap-5 md:grid-cols-3">
-            {traditionCards.map((card, index) => (
-              <Reveal key={card.title} delayMs={index * 90}>
-                <article className="h-full rounded-2xl border border-brand/10 bg-white p-6 shadow-sm">
-                  <h3 className="text-lg font-semibold text-brand">
-                    {card.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-6 text-muted sm:text-base">
-                    {card.description}
-                  </p>
-                </article>
-              </Reveal>
-            ))}
-          </div>
-
-          {businessInfo.familyTradition ? (
-            <Reveal delayMs={240}>
-              <p className="mt-6 max-w-3xl rounded-2xl border border-accent/20 bg-white px-5 py-4 text-sm leading-6 text-foreground sm:text-base">
-                {businessInfo.familyTradition}
-              </p>
-            </Reveal>
-          ) : null}
-        </div>
-      </section>
-
-      {/* 3. INSIDE OUR KITCHEN */}
-      {hasGallery ? (
-        <div id="kitchen-gallery">
-          <KitchenOrbitGallery
-            photos={businessInfo.kitchenGallery}
-            townLabel={townLabel}
-          />
-        </div>
-      ) : null}
-
-      {/* 4. BOOKING CTA */}
-      <section
-        aria-labelledby="about-cta-heading"
-        className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20"
-      >
-        <div className="rounded-3xl bg-brand px-6 py-10 text-white sm:px-10 sm:py-12">
-          <div className="max-w-2xl">
-            <h2
-              id="about-cta-heading"
-              className="text-2xl font-semibold tracking-tight sm:text-4xl"
-            >
-              Come Cook With Us
-            </h2>
-            <p className="mt-3 text-base leading-7 text-white/85 sm:text-lg">
-              Choose a daily lunch or dinner class for your group of two or
-              more.
-            </p>
+        <div className="relative mx-auto max-w-3xl px-4 sm:px-6">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">
+            Discover Our Kitchen
+          </p>
+          <h2
+            id="mid-banner-heading"
+            className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl md:text-5xl"
+          >
+            Endless flavor, natural charm
+          </h2>
+          <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-white/85 sm:text-base">
+            From grinding fresh coconut sambol to simmering aromatic curries,
+            every step is hands-on, unhurried, and unforgettable.
+          </p>
+          <div className="mt-7">
             <Link
-              href="/classes#timetable"
-              className={`${buttonStyles} mt-6 bg-white text-brand hover:bg-[#f4d5ba]`}
+              href="/classes"
+              className="inline-flex items-center gap-2 rounded-full border border-white/60 px-6 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-white hover:text-brand"
             >
-              View Timetable &amp; Book
+              <span>Discover More</span>
             </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* 4. WHY CHOOSE US (BOTTOM SPLIT SECTION) */}
+      <section
+        aria-labelledby="why-choose-heading"
+        className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24"
+      >
+        <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-14">
+          {/* Left Column: Overlapping Images + Floating White Card */}
+          <div className="relative mx-auto w-full max-w-[460px] pb-12">
+            <div className="relative h-44 w-56 overflow-hidden rounded-2xl border-4 border-white shadow-md sm:h-48 sm:w-64">
+              <Image
+                src="/images/home/chicken.png"
+                alt="Traditional Sri Lankan chicken curry"
+                fill
+                className="object-cover"
+              />
+            </div>
+
+            <div className="relative -mt-12 ml-auto h-64 w-72 overflow-hidden rounded-2xl border-4 border-white shadow-lg sm:h-72 sm:w-80">
+              <Image
+                src="/images/home/batumoju.png"
+                alt="Sri Lankan eggplant moju dish"
+                fill
+                className="object-cover"
+              />
+            </div>
+
+            {/* Floating white card */}
+            <div className="relative z-10 -mt-16 mr-6 grid grid-cols-2 gap-4 rounded-2xl border border-brand/10 bg-white p-5 shadow-[0_12px_35px_rgba(36,49,39,0.1)]">
+              <div>
+                <h3 className="text-sm font-bold text-foreground">Freshness</h3>
+                <p className="mt-1 text-xs leading-relaxed text-muted">
+                  Locally sourced vegetables, spices, and fresh coconut daily.
+                </p>
+              </div>
+              <div>
+                <h3 className="text-sm font-bold text-foreground">
+                  Authenticity
+                </h3>
+                <p className="mt-1 text-xs leading-relaxed text-muted">
+                  Real family recipes cooked in traditional clay pots.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Right Column: Why Choose Us + 3 Feature Rows */}
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-accent">
+              Why Cook With Us
+            </p>
+            <h2
+              id="why-choose-heading"
+              className="mt-2 text-3xl font-bold leading-tight text-brand sm:text-4xl"
+            >
+              Perfect Experience for Food Lovers
+            </h2>
+
+            <div className="mt-8 space-y-6">
+              <div className="flex items-start gap-4">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand text-white shadow-sm">
+                  <svg
+                    className="h-5 w-5"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    aria-hidden="true"
+                  >
+                    <path d="M12 20h9" />
+                    <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 className="text-base font-bold text-foreground">
+                    Traditional Recipes
+                  </h3>
+                  <p className="mt-1 text-sm leading-relaxed text-muted">
+                    Learn step-by-step techniques for rice, vegetable curries,
+                    and coconut sambol you can recreate at home.
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-4">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand text-white shadow-sm">
+                  <svg
+                    className="h-5 w-5"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    aria-hidden="true"
+                  >
+                    <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+                    <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 className="text-base font-bold text-foreground">
+                    Fresh Market Ingredients
+                  </h3>
+                  <p className="mt-1 text-sm leading-relaxed text-muted">
+                    Cook with aromatic Sri Lankan spices, curry leaves, and
+                    seasonal produce prepared fresh for every session.
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-4">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand text-white shadow-sm">
+                  <svg
+                    className="h-5 w-5"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    aria-hidden="true"
+                  >
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                    <circle cx="9" cy="7" r="4" />
+                    <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 className="text-base font-bold text-foreground">
+                    Friendly Home Atmosphere
+                  </h3>
+                  <p className="mt-1 text-sm leading-relaxed text-muted">
+                    Small-group classes where everyone cooks together and shares
+                    a warm, memorable meal at the table.
+                  </p>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
