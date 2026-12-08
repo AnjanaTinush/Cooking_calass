@@ -2,6 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getLocationLabel } from "@/data/business";
 import { cookingClasses } from "@/data/classes";
+import {
+  DAILY_SESSIONS,
+  MIN_BOOKING_GUESTS,
+  PRICE_PER_GUEST,
+} from "@/data/timetable";
 
 const townLabel = getLocationLabel();
 
@@ -13,88 +18,27 @@ export const metadata: Metadata = {
   },
 };
 
-const dailySessions = [
-  {
-    name: "Morning Lunch Session",
-    time: "9:30 AM – 12:30 PM",
-    duration: "3 Hours",
-    highlights: [
-      "Optional local market walk at 8:45 AM",
-      "Hands-on rice, 4 vegetable curries & coconut sambol",
-      "Sit-down lunch with papadam & dessert",
-    ],
-    badge: "Most Popular",
-    featured: true,
-  },
-  {
-    name: "Afternoon Street Food & Hoppers",
-    time: "2:00 PM – 4:30 PM",
-    duration: "2.5 Hours",
-    highlights: [
-      "Crispy-edged hoppers & egg hoppers",
-      "Spicy katta sambol & coconut sambol",
-      "Ceylon tea tasting included",
-    ],
-    badge: "Afternoon",
-    featured: false,
-  },
-  {
-    name: "Evening Dinner Session",
-    time: "5:00 PM – 8:00 PM",
-    duration: "3 Hours",
-    highlights: [
-      "Traditional clay-pot curry preparation",
-      "Spice roasting & grinding from scratch",
-      "Candlelit family-style dinner",
-    ],
-    badge: "Evening",
-    featured: false,
-  },
-];
+const sessionHighlights = {
+  lunch: [
+    "Optional local market walk at 8:45 AM",
+    "Hands-on rice, 4 vegetable curries & coconut sambol",
+    "Sit-down lunch with papadam & dessert",
+  ],
+  dinner: [
+    "Traditional clay-pot curry preparation",
+    "Spice roasting & grinding from scratch",
+    "Candlelit family-style dinner",
+  ],
+};
 
-const weeklySchedule = [
-  {
-    day: "Monday",
-    morning: "9:30 AM (Rice & Curry)",
-    afternoon: "2:00 PM (Hoppers)",
-    evening: "5:00 PM (Dinner)",
-  },
-  {
-    day: "Tuesday",
-    morning: "9:30 AM (Rice & Curry)",
-    afternoon: "2:00 PM (Street Food)",
-    evening: "5:00 PM (Dinner)",
-  },
-  {
-    day: "Wednesday",
-    morning: "9:30 AM (Rice & Curry)",
-    afternoon: "2:00 PM (Hoppers)",
-    evening: "5:00 PM (Dinner)",
-  },
-  {
-    day: "Thursday",
-    morning: "9:30 AM (Rice & Curry)",
-    afternoon: "2:00 PM (Street Food)",
-    evening: "5:00 PM (Dinner)",
-  },
-  {
-    day: "Friday",
-    morning: "9:30 AM (Rice & Curry)",
-    afternoon: "2:00 PM (Hoppers)",
-    evening: "5:00 PM (Dinner)",
-  },
-  {
-    day: "Saturday",
-    morning: "9:30 AM (Rice & Curry)",
-    afternoon: "2:00 PM (Hoppers & Street Food)",
-    evening: "5:00 PM (Dinner)",
-  },
-  {
-    day: "Sunday",
-    morning: "By Reservation",
-    afternoon: "By Reservation",
-    evening: "By Reservation",
-  },
+const weekdays = [
+  "Monday",
+  "Tuesday",
+  "Wednesday",
+  "Thursday",
+  "Friday",
+  "Saturday",
+  "Sunday",
 ];
 
 export default function TimetablePage() {
@@ -121,8 +65,9 @@ export default function TimetablePage() {
             Class Timetable
           </h1>
           <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-white/85 sm:text-base">
-            Daily hands-on cooking sessions in {townLabel}. Choose a morning,
-            afternoon, or evening class that fits your travel schedule.
+            Daily hands-on cooking sessions in {townLabel}. Choose a lunch or
+            dinner class for ${PRICE_PER_GUEST} per person, with a minimum of{" "}
+            {MIN_BOOKING_GUESTS} guests.
           </p>
           <p className="mt-5 text-xs font-medium tracking-wide text-white/80 sm:text-sm">
             <Link href="/" className="hover:text-white hover:underline">
@@ -170,69 +115,73 @@ export default function TimetablePage() {
           </h2>
         </div>
 
-        <div className="mt-10 grid gap-6 md:grid-cols-3">
-          {dailySessions.map((session) => (
-            <div
-              key={session.name}
-              className={`flex flex-col justify-between rounded-2xl border border-dashed p-6 ${
-                session.featured
-                  ? "border-white/30 bg-brand text-white shadow-lg"
-                  : "border-brand/35 bg-[#f4efe4] text-foreground"
-              }`}
-            >
-              <div>
-                <span
-                  className={`inline-block rounded-full px-3 py-1 text-[11px] font-semibold ${
-                    session.featured
-                      ? "bg-accent text-white"
-                      : "bg-brand/10 text-brand"
-                  }`}
-                >
-                  {session.badge}
-                </span>
-                <h3
-                  className={`mt-4 text-xl font-bold ${
-                    session.featured ? "text-white" : "text-brand"
-                  }`}
-                >
-                  {session.name}
-                </h3>
-                <p
-                  className={`mt-1 text-sm font-semibold ${
-                    session.featured ? "text-white/90" : "text-accent"
-                  }`}
-                >
-                  {session.time} · {session.duration}
-                </p>
+        <div className="mt-10 grid gap-6 md:grid-cols-2">
+          {DAILY_SESSIONS.map((session) => {
+            const featured = session.id === "lunch";
 
-                <ul
-                  className={`mt-5 space-y-2 text-xs leading-relaxed sm:text-sm ${
-                    session.featured ? "text-white/85" : "text-muted"
-                  }`}
-                >
-                  {session.highlights.map((item) => (
-                    <li key={item} className="flex items-start gap-2">
-                      <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+            return (
+              <div
+                key={session.id}
+                className={`flex flex-col justify-between rounded-2xl border border-dashed p-6 ${
+                  featured
+                    ? "border-white/30 bg-brand text-white shadow-lg"
+                    : "border-brand/35 bg-[#f4efe4] text-foreground"
+                }`}
+              >
+                <div>
+                  <span
+                    className={`inline-block rounded-full px-3 py-1 text-[11px] font-semibold ${
+                      featured
+                        ? "bg-accent text-white"
+                        : "bg-brand/10 text-brand"
+                    }`}
+                  >
+                    {featured ? "Morning" : "Evening"}
+                  </span>
+                  <h3
+                    className={`mt-4 text-xl font-bold ${
+                      featured ? "text-white" : "text-brand"
+                    }`}
+                  >
+                    {session.name}
+                  </h3>
+                  <p
+                    className={`mt-1 text-sm font-semibold ${
+                      featured ? "text-white/90" : "text-accent"
+                    }`}
+                  >
+                    {session.timeLabel} · {session.windowLabel}
+                  </p>
 
-              <div className="mt-7">
-                <Link
-                  href="/reserve"
-                  className={`inline-flex w-full items-center justify-center rounded-full px-5 py-2.5 text-xs font-semibold transition-colors ${
-                    session.featured
-                      ? "bg-white text-brand hover:bg-[#f4efe4]"
-                      : "bg-brand text-white hover:bg-[#294231]"
-                  }`}
-                >
-                  Reserve This Session
-                </Link>
+                  <ul
+                    className={`mt-5 space-y-2 text-xs leading-relaxed sm:text-sm ${
+                      featured ? "text-white/85" : "text-muted"
+                    }`}
+                  >
+                    {sessionHighlights[session.id].map((item) => (
+                      <li key={item} className="flex items-start gap-2">
+                        <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="mt-7">
+                  <Link
+                    href={`/reserve?session=${session.id}`}
+                    className={`inline-flex w-full items-center justify-center rounded-full px-5 py-2.5 text-xs font-semibold transition-colors ${
+                      featured
+                        ? "bg-white text-brand hover:bg-[#f4efe4]"
+                        : "bg-brand text-white hover:bg-[#294231]"
+                    }`}
+                  >
+                    Reserve This Session
+                  </Link>
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </section>
 
@@ -263,30 +212,28 @@ export default function TimetablePage() {
           </div>
 
           <div className="mt-6 overflow-x-auto">
-            <table className="w-full min-w-[600px] border-collapse text-left text-sm">
+            <table className="w-full min-w-[26rem] border-collapse text-left text-sm">
               <thead>
                 <tr className="border-b border-brand/15 text-xs uppercase tracking-wider text-muted">
-                  <th className="py-3 pr-4 font-semibold">Day</th>
-                  <th className="py-3 px-4 font-semibold">Morning</th>
-                  <th className="py-3 px-4 font-semibold">Afternoon</th>
-                  <th className="py-3 pl-4 font-semibold">Evening</th>
+                  <th className="py-3 pr-4 font-semibold" scope="col">Day</th>
+                  {DAILY_SESSIONS.map((session) => (
+                    <th className="py-3 pl-4 font-semibold" key={session.id} scope="col">
+                      {session.name}
+                    </th>
+                  ))}
                 </tr>
               </thead>
               <tbody className="divide-y divide-brand/10">
-                {weeklySchedule.map((row) => (
-                  <tr key={row.day} className="hover:bg-[#f4efe4]/50">
-                    <td className="py-3.5 pr-4 font-semibold text-brand">
-                      {row.day}
-                    </td>
-                    <td className="py-3.5 px-4 text-foreground">
-                      {row.morning}
-                    </td>
-                    <td className="py-3.5 px-4 text-foreground">
-                      {row.afternoon}
-                    </td>
-                    <td className="py-3.5 pl-4 text-foreground">
-                      {row.evening}
-                    </td>
+                {weekdays.map((day) => (
+                  <tr key={day} className="hover:bg-[#f4efe4]/50">
+                    <th className="py-3.5 pr-4 font-semibold text-brand" scope="row">
+                      {day}
+                    </th>
+                    {DAILY_SESSIONS.map((session) => (
+                      <td className="py-3.5 pl-4 text-foreground" key={session.id}>
+                        {day === "Sunday" ? "By Reservation" : session.timeLabel}
+                      </td>
+                    ))}
                   </tr>
                 ))}
               </tbody>
@@ -295,7 +242,7 @@ export default function TimetablePage() {
 
           <p className="mt-5 text-xs text-muted">
             Available classes: {cookingClasses.map((c) => c.title).join(" · ")}.
-            Minimum 2 guests per booking.
+            Minimum {MIN_BOOKING_GUESTS} guests per booking.
           </p>
         </div>
       </section>

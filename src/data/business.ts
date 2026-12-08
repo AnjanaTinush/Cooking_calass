@@ -5,13 +5,11 @@ export type GalleryPhoto = {
 };
 
 /**
- * Development placeholders for verified business, host, and kitchen details.
- * Leave any unverified field as `null` (or `[]` for arrays) so it is excluded
- * from the published About and Contact pages until confirmed.
+ * Business, host, and kitchen details. Leave unverified fields empty until
+ * confirmed.
  */
 export const businessInfo = {
-  // TODO: Supply verified town name (e.g., "Kandy", "Galle", "Ella"). Falls back to "Sri Lanka" when null.
-  town: null as string | null,
+  town: "Negombo",
 
   // TODO: Supply verified host name.
   hostName: null as string | null,
@@ -28,11 +26,8 @@ export const businessInfo = {
   // TODO: Supply real photos of the kitchen, host cooking, and food preparation.
   kitchenGallery: [] as GalleryPhoto[],
 
-  // TODO: Supply verified WhatsApp number in international format without "+" or spaces (e.g., "94771234567").
-  whatsappNumber: null as string | null,
-
-  // TODO: Supply verified business email address (e.g., "hello@example.com").
-  email: null as string | null,
+  whatsappNumber: "94779808899",
+  email: "Negombocookingclass@gmail.com",
 
   // TODO: Supply verified full street address.
   address: null as string | null,
@@ -59,16 +54,39 @@ export const businessInfo = {
   entrancePhoto: null as { src: string; alt: string } | null,
 };
 
-export const DIETARY_WHATSAPP_MESSAGE =
-  "Hi! I’m interested in your Sri Lankan cooking class. Could you let me know if you can accommodate my dietary requirements?";
+export const whatsappHref = `https://wa.me/${businessInfo.whatsappNumber}`;
+
+export const reviewAndBookingLinks = [
+  {
+    label: "Tripadvisor Reviews",
+    href: "https://www.tripadvisor.co.uk/Attraction_Review-g297897-d14904620-Reviews-Negombo_Cooking_Class-Negombo_Western_Province.html",
+  },
+  {
+    label: "Airbnb",
+    href: "https://www.airbnb.co.uk/rp/nuwans168?p=recommendations&product=experience&listing_id=3117240",
+  },
+  { label: "GetYourGuide", href: "https://gyg.me/qj6q1fn5" },
+  {
+    label: "The Foodies Services",
+    href: "https://www.thefoodiesservices.com/p/negombo-cooking-class-negombo",
+  },
+];
+
+export const socialLinks = [
+  {
+    label: "Facebook",
+    href: "https://www.facebook.com/share/1JgsSC7ZyM/?mibextid=wwXIfr",
+  },
+  {
+    label: "TikTok",
+    href: "https://www.tiktok.com/@negombocooking?_r=1&_t=ZS-9C24nhA8bsV",
+  },
+  {
+    label: "Instagram",
+    href: "https://www.instagram.com/negombocookingclass?bqrl=MXRucGRsNmRlcnoyZQ%3D%3D&utm_source=qr",
+  },
+];
 
 export function getLocationLabel(): string {
-  return businessInfo.town ?? "Sri Lanka";
-}
-
-export function getDietaryWhatsAppHref(): string | null {
-  if (!businessInfo.whatsappNumber) return null;
-  const cleanNumber = businessInfo.whatsappNumber.replace(/[^\d]/g, "");
-  if (!cleanNumber) return null;
-  return `https://wa.me/${cleanNumber}?text=${encodeURIComponent(DIETARY_WHATSAPP_MESSAGE)}`;
+  return businessInfo.town;
 }

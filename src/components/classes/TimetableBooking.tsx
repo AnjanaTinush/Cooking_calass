@@ -13,6 +13,8 @@ import {
   formatMonthYearLabel,
   getColomboNowParts,
   isSessionDisabledForDate,
+  MIN_BOOKING_GUESTS,
+  PRICE_PER_GUEST,
   type SessionId,
 } from "@/data/timetable";
 
@@ -90,7 +92,7 @@ export function TimetableBooking() {
   } | null>(null);
   const [userDateKey, setUserDateKey] = useState<string | null>(null);
   const [userSessionId, setUserSessionId] = useState<SessionId | null>(null);
-  const [guests, setGuests] = useState<number>(2);
+  const [guests, setGuests] = useState(MIN_BOOKING_GUESTS);
 
   const viewYear = userView?.year ?? defaultSelection.year;
   const viewMonth = userView?.month ?? defaultSelection.month;
@@ -101,7 +103,7 @@ export function TimetableBooking() {
   const [isFormOpen, setIsFormOpen] = useState<boolean>(false);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [phone, setPhone] = useState("");
+  const [whatsappNumber, setWhatsappNumber] = useState("");
   const [dietaryNotes, setDietaryNotes] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
@@ -173,8 +175,8 @@ export function TimetableBooking() {
   }
 
   function handleGuestChange(nextValue: number) {
-    if (Number.isNaN(nextValue) || nextValue < 2) {
-      setGuests(2);
+    if (!Number.isFinite(nextValue) || nextValue < MIN_BOOKING_GUESTS) {
+      setGuests(MIN_BOOKING_GUESTS);
     } else {
       setGuests(Math.floor(nextValue));
     }
@@ -212,13 +214,20 @@ export function TimetableBooking() {
       return;
     }
 
-    if (guests < 2) {
-      setErrorMessage("A minimum of 2 guests is required for a class booking.");
+    if (guests < MIN_BOOKING_GUESTS) {
+      setErrorMessage(
+        `A minimum of ${MIN_BOOKING_GUESTS} guests is required for a class booking.`,
+      );
       return;
     }
 
     if (!name.trim() || !email.trim()) {
       setErrorMessage("Please enter your name and email address.");
+      return;
+    }
+
+    if (!whatsappNumber.trim()) {
+      setErrorMessage("Please enter your WhatsApp number.");
       return;
     }
 
@@ -285,7 +294,7 @@ export function TimetableBooking() {
 
             <div
               aria-label="Calendar days"
-              className="mt-4 grid grid-cols-7 gap-1 text-center"
+              className="mt-4 grid grid-cols-7 grid-rows-[auto_repeat(6,2.5rem)] gap-1 text-center sm:grid-rows-[auto_repeat(6,2.75rem)]"
               role="grid"
             >
               {WEEKDAYS.map((day) => (
@@ -324,7 +333,7 @@ export function TimetableBooking() {
                   <button
                     aria-label={formatColomboDateLabel(cell.dateKey)}
                     aria-pressed={isSelected}
-                    className={`relative mx-auto flex size-10 items-center justify-center rounded-full text-sm font-medium transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand sm:size-11 ${
+                    className={`relative m-auto flex aspect-square w-full max-w-10 items-center justify-center rounded-full text-sm font-medium transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand sm:max-w-11 ${
                       isDisabled
                         ? "cursor-not-allowed text-muted/40 line-through"
                         : isSelected
@@ -358,16 +367,11 @@ export function TimetableBooking() {
           {/* Daily Session Cards */}
           <div>
             <div className="mb-4">
-              <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <h3 className="text-lg font-semibold text-brand sm:text-xl">
-                  {formattedSelectedDate}
-                </h3>
-                <span className="text-xs font-medium uppercase tracking-[0.12em] text-accent">
-                  Daily sessions
-                </span>
-              </div>
+              <h3 className="text-lg font-semibold text-brand sm:text-xl">
+                {formattedSelectedDate}
+              </h3>
               <p className="mt-1 text-sm text-muted">
-                Cooking demonstration · 2–3 hours
+                ${PRICE_PER_GUEST} per person · Minimum {MIN_BOOKING_GUESTS} guests
               </p>
             </div>
 
@@ -496,13 +500,13 @@ export function TimetableBooking() {
               </div>
               <div className="flex items-center justify-between gap-4 border-t border-brand/10 pt-3">
                 <dt className="font-medium text-foreground">
-                  Guests <span className="text-xs text-muted">(min. 2)</span>
+                  Guests <span className="text-xs text-muted">(min. {MIN_BOOKING_GUESTS})</span>
                 </dt>
                 <dd className="flex items-center gap-2">
                   <button
                     aria-label="Decrease guest count"
                     className="inline-flex size-9 items-center justify-center rounded-full border border-brand/25 bg-white font-semibold text-brand transition hover:bg-brand/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-40"
-                    disabled={guests <= 2}
+                    disabled={guests <= MIN_BOOKING_GUESTS}
                     onClick={() => handleGuestChange(guests - 1)}
                     type="button"
                   >
@@ -511,7 +515,7 @@ export function TimetableBooking() {
                   <input
                     aria-label="Number of guests"
                     className="w-12 rounded-lg border border-brand/20 bg-white py-1 text-center text-sm font-semibold text-brand focus:border-brand focus:outline-none"
-                    min={2}
+                    min={MIN_BOOKING_GUESTS}
                     onChange={(e) => handleGuestChange(Number(e.target.value))}
                     type="number"
                     value={guests}
@@ -525,6 +529,10 @@ export function TimetableBooking() {
                     +
                   </button>
                 </dd>
+              </div>
+              <div className="flex justify-between gap-4 border-t border-brand/10 pt-3">
+                <dt className="font-medium text-foreground">Total</dt>
+                <dd className="font-semibold text-brand">${guests * PRICE_PER_GUEST}</dd>
               </div>
             </dl>
 
@@ -620,15 +628,16 @@ export function TimetableBooking() {
                   </Field>
                 </div>
 
-                <Field id="booking-phone" label="Phone or WhatsApp (optional)">
+                <Field id="booking-phone" label="WhatsApp number (required)">
                   <Input
                     autoComplete="tel"
                     id="booking-phone"
                     name="phone"
-                    onChange={(e) => setPhone(e.target.value)}
+                    onChange={(e) => setWhatsappNumber(e.target.value)}
                     placeholder="+94 ..."
+                    required
                     type="tel"
-                    value={phone}
+                    value={whatsappNumber}
                   />
                 </Field>
 

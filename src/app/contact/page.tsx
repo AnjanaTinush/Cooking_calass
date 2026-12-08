@@ -1,17 +1,14 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { GoogleMapSection } from "@/components/contact/GoogleMapSection";
-import {
-  businessInfo,
-  getDietaryWhatsAppHref,
-  getLocationLabel,
-} from "@/data/business";
+import { businessInfo, getLocationLabel, whatsappHref } from "@/data/business";
+import { siteName } from "@/data/site";
+import { DAILY_SESSIONS } from "@/data/timetable";
 
 const townLabel = getLocationLabel();
 
 const pageTitle = `Contact Us | Sri Lankan Cooking Class in ${townLabel}`;
-const pageDescription = `Find our Sri Lankan cooking class in ${townLabel}. Get directions, check our working hours, or send us a message about dietary requirements and bookings.`;
+const pageDescription = `Contact ${siteName} by phone, WhatsApp, or email for class availability, dietary requirements, and directions.`;
 
 export const metadata: Metadata = {
   title: {
@@ -35,15 +32,12 @@ export const metadata: Metadata = {
 };
 
 export default function ContactPage() {
-  const whatsappHref = getDietaryWhatsAppHref();
-  const displayPhone = businessInfo.whatsappNumber
-    ? `+${businessInfo.whatsappNumber.replace(/[^\d]/g, "")}`
-    : "(+94) 77 123 4567";
-  const displayEmail = businessInfo.email ?? "hello@srilankancooking.com";
+  const displayPhone = `+${businessInfo.whatsappNumber}`;
   const displayLocation = businessInfo.address ?? `${townLabel}, Sri Lanka`;
-  const mapQuery = businessInfo.address
-    ? `${businessInfo.address}, ${townLabel}`
-    : `${townLabel}, Sri Lanka`;
+  const mapQuery = `${siteName}, ${displayLocation}`;
+  const mapHref =
+    businessInfo.googleMapsPinUrl ??
+    `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapQuery)}`;
 
   return (
     <div className="bg-white">
@@ -60,7 +54,7 @@ export default function ContactPage() {
 
         <div className="relative mx-auto max-w-3xl px-4 sm:px-6">
           <span className="inline-block rounded-full border border-white/40 px-4 py-1 text-xs font-medium tracking-wide text-white/90">
-            Sri Lankan Cooking Class
+            {siteName}
           </span>
 
           <h1
@@ -118,28 +112,21 @@ export default function ContactPage() {
                 <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
               </svg>
             </div>
-            <h2 className="text-lg font-bold text-foreground">{displayPhone}</h2>
+            <h2 className="text-lg font-bold text-foreground">
+              <a className="hover:underline" href={`tel:${displayPhone}`}>
+                {displayPhone}
+              </a>
+            </h2>
             <p className="mt-2 text-xs leading-relaxed text-muted sm:text-sm">
               Message us on WhatsApp for quick replies about class availability
               and dietary requirements.
             </p>
-            {whatsappHref ? (
-              <a
-                href={whatsappHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-brand hover:underline"
-              >
-                <span>→</span> Learn More
-              </a>
-            ) : (
-              <Link
-                href="/reserve"
-                className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-brand hover:underline"
-              >
-                <span>→</span> Learn More
-              </Link>
-            )}
+            <a
+              href={whatsappHref}
+              className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-brand hover:underline"
+            >
+              <span aria-hidden="true">→</span> Message on WhatsApp
+            </a>
           </div>
 
           {/* Card 2: Email (Featured Dark Green Card) */}
@@ -160,17 +147,17 @@ export default function ContactPage() {
               </svg>
             </div>
             <h2 className="break-all text-lg font-bold text-white">
-              {displayEmail}
+              {businessInfo.email}
             </h2>
             <p className="mt-2 text-xs leading-relaxed text-white/80 sm:text-sm">
               Send us an email for private group bookings, custom menus, or
               general inquiries.
             </p>
             <a
-              href={`mailto:${displayEmail}`}
+              href={`mailto:${businessInfo.email}`}
               className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-white hover:underline"
             >
-              <span>→</span> Learn More
+              <span aria-hidden="true">→</span> Email Us
             </a>
           </div>
 
@@ -198,114 +185,46 @@ export default function ContactPage() {
               Easy to reach by tuk-tuk or taxi. Exact meeting point details are
               shared upon reservation.
             </p>
-            {businessInfo.googleMapsPinUrl ? (
-              <a
-                href={businessInfo.googleMapsPinUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-brand hover:underline"
-              >
-                <span>→</span> Learn More
-              </a>
-            ) : (
-              <a
-                href="#location-map"
-                className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-brand hover:underline"
-              >
-                <span>→</span> Learn More
-              </a>
-            )}
+            <a
+              href={mapHref}
+              className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-brand hover:underline"
+            >
+              <span aria-hidden="true">→</span> Open in Google Maps
+            </a>
           </div>
         </div>
       </section>
 
-      {/* 3. WORKING TIME + MAP (LEFT) & GET IN TOUCH FORM (RIGHT) */}
       <section
-        aria-labelledby="get-in-touch-heading"
+        aria-label="Class times and email inquiries"
         className="mx-auto max-w-6xl px-4 pb-20 sm:px-6 sm:pb-24"
       >
         <div className="grid items-start gap-10 lg:grid-cols-2 lg:gap-12">
-          {/* Left Column: Working Time + Google Map */}
           <div>
-            <h2 className="text-2xl font-bold text-brand">Our Working Time</h2>
-            <p className="mt-3 text-sm leading-relaxed text-muted">
-              We host morning and afternoon hands-on Sri Lankan cooking classes
-              every week. Reach out anytime to reserve your spot.
+            <h2 className="text-2xl font-bold text-brand">Class Times</h2>
+            <ul className="mt-5 space-y-3 text-sm text-foreground">
+              {DAILY_SESSIONS.map((session) => (
+                <li className="flex flex-wrap items-baseline gap-x-3" key={session.id}>
+                  <span className="font-semibold text-brand">{session.name}</span>
+                  <span>{session.timeLabel}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-3 text-sm text-muted">
+              All times are in Sri Lanka. Sunday classes are by reservation.
             </p>
 
-            <ul className="mt-5 space-y-3 text-sm text-foreground">
-              <li className="flex items-center gap-3">
-                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand text-white">
-                  <svg
-                    className="h-3 w-3"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.5"
-                    aria-hidden="true"
-                  >
-                    <circle cx="12" cy="12" r="10" />
-                    <polyline points="12 6 12 12 16 14" />
-                  </svg>
-                </span>
-                <span>Monday - Friday : 8:30 AM - 6:00 PM</span>
-              </li>
-              <li className="flex items-center gap-3">
-                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand text-white">
-                  <svg
-                    className="h-3 w-3"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.5"
-                    aria-hidden="true"
-                  >
-                    <circle cx="12" cy="12" r="10" />
-                    <polyline points="12 6 12 12 16 14" />
-                  </svg>
-                </span>
-                <span>Saturday : 8:30 AM - 6:00 PM</span>
-              </li>
-              <li className="flex items-center gap-3">
-                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand/80 text-white">
-                  <svg
-                    className="h-3 w-3"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.5"
-                    aria-hidden="true"
-                  >
-                    <path d="M18 6 6 18" />
-                    <path d="m6 6 12 12" />
-                  </svg>
-                </span>
-                <span>Sunday : By Reservation</span>
-              </li>
-            </ul>
-
-            <div id="location-map" className="mt-8">
-              <h2 className="text-2xl font-bold text-brand">Location :</h2>
-              <GoogleMapSection
-                locationQuery={mapQuery}
-                locationLabel={displayLocation}
-              />
-            </div>
+            <GoogleMapSection
+              locationQuery={mapQuery}
+              locationLabel={displayLocation}
+            />
           </div>
 
-          {/* Right Column: Get In Touch Form */}
           <div>
-            <span className="inline-block rounded-full border border-brand/25 px-4 py-1 text-xs font-medium text-brand">
-              Contact Us
-            </span>
-            <h2
-              id="get-in-touch-heading"
-              className="mt-3 text-3xl font-bold tracking-tight text-brand sm:text-4xl"
-            >
-              Get In Touch !
+            <h2 className="text-3xl font-bold tracking-tight text-brand sm:text-4xl">
+              Email the Kitchen
             </h2>
-
-            <ContactForm />
+            <ContactForm emailAddress={businessInfo.email} />
           </div>
         </div>
       </section>

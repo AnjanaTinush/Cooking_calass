@@ -1,5 +1,8 @@
 export type SessionId = "lunch" | "dinner";
 
+export const MIN_BOOKING_GUESTS = 2;
+export const PRICE_PER_GUEST = 30;
+
 export type DailySession = {
   id: SessionId;
   name: string;
@@ -13,18 +16,18 @@ export const DAILY_SESSIONS: DailySession[] = [
   {
     id: "lunch",
     name: "Lunch Class",
-    timeLabel: "10:30 AM to 2:00 PM",
+    timeLabel: "10:00 AM to 12:00 PM",
     startHour: 10,
-    startMinute: 30,
-    windowLabel: "3½-hour session window",
+    startMinute: 0,
+    windowLabel: "2-hour session",
   },
   {
     id: "dinner",
     name: "Dinner Class",
-    timeLabel: "4:30 PM to 8:00 PM",
+    timeLabel: "4:00 PM to 8:00 PM",
     startHour: 16,
-    startMinute: 30,
-    windowLabel: "3½-hour session window",
+    startMinute: 0,
+    windowLabel: "4-hour session",
   },
 ];
 
@@ -41,8 +44,8 @@ export const INCLUDED_ITEMS = [
   },
   {
     id: "cooking-demo",
-    title: "A 2–3 hour cooking demonstration",
-    detail: "Hands-on guidance during your 3½-hour scheduled session window.",
+    title: "Hands-on cooking demonstration",
+    detail: "Learn traditional Sri Lankan cooking techniques with guidance from your host.",
   },
   {
     id: "meal-included",

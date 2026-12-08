@@ -10,6 +10,8 @@ import {
   formatColomboDateLabel,
   getColomboNowParts,
   isSessionDisabledForDate,
+  MIN_BOOKING_GUESTS,
+  PRICE_PER_GUEST,
   type SessionId,
 } from "@/data/timetable";
 
@@ -21,16 +23,16 @@ export function ReservationForm() {
     initialSessionParam === "dinner" ? "dinner" : "lunch";
   const initialGuestsRaw = Number(searchParams.get("guests"));
   const initialGuests =
-    Number.isFinite(initialGuestsRaw) && initialGuestsRaw >= 2
+    Number.isFinite(initialGuestsRaw) && initialGuestsRaw >= MIN_BOOKING_GUESTS
       ? Math.floor(initialGuestsRaw)
-      : 2;
+      : MIN_BOOKING_GUESTS;
 
   const [selectedDate, setSelectedDate] = useState(initialDate);
   const [sessionId, setSessionId] = useState<SessionId>(initialSessionId);
   const [guests, setGuests] = useState<number>(initialGuests);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [phone, setPhone] = useState("");
+  const [whatsappNumber, setWhatsappNumber] = useState("");
   const [message, setMessage] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState("");
@@ -57,8 +59,15 @@ export function ReservationForm() {
       return;
     }
 
-    if (guests < 2) {
-      setError("A minimum of 2 guests is required for a class booking.");
+    if (guests < MIN_BOOKING_GUESTS) {
+      setError(
+        `A minimum of ${MIN_BOOKING_GUESTS} guests is required for a class booking.`,
+      );
+      return;
+    }
+
+    if (!whatsappNumber.trim()) {
+      setError("Please enter your WhatsApp number.");
       return;
     }
 
@@ -160,28 +169,31 @@ export function ReservationForm() {
             value={selectedDate}
           />
         </Field>
-        <Field id="guests" label="Guests (minimum 2)">
+        <Field id="guests" label={`Guests (minimum ${MIN_BOOKING_GUESTS})`}>
           <Input
             id="guests"
-            min={2}
+            min={MIN_BOOKING_GUESTS}
             name="guests"
             onChange={(e) =>
-              setGuests(Math.max(2, Math.floor(Number(e.target.value) || 2)))
+              setGuests(
+                Math.max(MIN_BOOKING_GUESTS, Math.floor(Number(e.target.value) || MIN_BOOKING_GUESTS)),
+              )
             }
             required
             type="number"
             value={guests}
           />
         </Field>
-        <Field id="phone" label="Phone or WhatsApp (optional)">
+        <Field id="phone" label="WhatsApp number (required)">
           <Input
             autoComplete="tel"
             id="phone"
             name="phone"
-            onChange={(e) => setPhone(e.target.value)}
+            onChange={(e) => setWhatsappNumber(e.target.value)}
             placeholder="+94 ..."
+            required
             type="tel"
-            value={phone}
+            value={whatsappNumber}
           />
         </Field>
         <div className="sm:col-span-2">
@@ -196,6 +208,11 @@ export function ReservationForm() {
           </Field>
         </div>
       </div>
+
+      <p className="flex flex-wrap items-center justify-between gap-2 border-t border-brand/10 pt-4 text-sm text-muted">
+        <span>${PRICE_PER_GUEST} per person</span>
+        <strong className="text-brand">Total ${guests * PRICE_PER_GUEST}</strong>
+      </p>
 
       {error && (
         <p aria-live="assertive" className="text-sm font-medium text-red-700" role="alert">

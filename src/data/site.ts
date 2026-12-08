@@ -1,4 +1,4 @@
-export const siteName = "Cooking Class";
+export const siteName = "Negombo Cooking Class";
 
 export const siteDescription =
   "Join a hands-on cooking class and learn to prepare flavorful dishes in a welcoming kitchen.";
