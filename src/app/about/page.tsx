@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { ClientMomentsFeed } from "@/components/about/ClientMomentsFeed";
 import { businessInfo, getLocationLabel } from "@/data/business";
 import { siteName } from "@/data/site";
 
@@ -33,8 +34,25 @@ export const metadata: Metadata = {
 };
 
 export default function AboutPage() {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    name: pageTitle,
+    description: pageDescription,
+    mainEntity: {
+      "@type": "CookingSchool",
+      name: siteName,
+      description: pageDescription,
+      areaServed: townLabel,
+    },
+  };
+
   return (
     <div className="bg-white">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       {/* 1. HERO BANNER */}
       <section
         aria-labelledby="about-hero-heading"
@@ -402,6 +420,216 @@ export default function AboutPage() {
                 </div>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 5. 3-STEP EXPERIENCE BAND (Matching reference dark green strip) */}
+      <section
+        aria-label="How our cooking class works"
+        className="bg-brand py-14 sm:py-16"
+      >
+        <div className="mx-auto grid max-w-6xl gap-6 px-4 sm:grid-cols-3 sm:px-6">
+          <div className="rounded-2xl bg-white p-7 text-center shadow-lg">
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-brand/10 text-brand">
+              <svg
+                className="h-6 w-6"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                aria-hidden="true"
+              >
+                <rect x="3" y="4" width="18" height="18" rx="2" />
+                <path d="M16 2v4M8 2v4M3 10h18" />
+              </svg>
+            </div>
+            <h3 className="mt-4 text-base font-bold text-foreground">
+              Easy Booking
+            </h3>
+            <p className="mt-2 text-xs leading-relaxed text-muted">
+              Reserve your morning or evening cooking session online in just a
+              few clicks.
+            </p>
+          </div>
+
+          <div className="rounded-2xl bg-white p-7 text-center shadow-lg">
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-brand/10 text-brand">
+              <svg
+                className="h-6 w-6"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                aria-hidden="true"
+              >
+                <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+                <path d="M3 6h18" />
+                <path d="M16 10a4 4 0 0 1-8 0" />
+              </svg>
+            </div>
+            <h3 className="mt-4 text-base font-bold text-foreground">
+              Fresh Market Prep
+            </h3>
+            <p className="mt-2 text-xs leading-relaxed text-muted">
+              Explore local spices, fresh coconut, and seasonal produce prepared
+              daily.
+            </p>
+          </div>
+
+          <div className="rounded-2xl bg-white p-7 text-center shadow-lg">
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-brand/10 text-brand">
+              <svg
+                className="h-6 w-6"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                aria-hidden="true"
+              >
+                <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2" />
+                <path d="M7 2v20" />
+                <path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7" />
+              </svg>
+            </div>
+            <h3 className="mt-4 text-base font-bold text-foreground">
+              Cook &amp; Enjoy Fresh
+            </h3>
+            <p className="mt-2 text-xs leading-relaxed text-muted">
+              Cook 7+ authentic dishes hands-on and share a warm family meal
+              together.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* 6. SEPARATE CLIENT MOMENTS FEED */}
+      <ClientMomentsFeed townLabel={townLabel} />
+
+      {/* 7. WHAT OUR CUSTOMERS SAY */}
+      <section
+        aria-labelledby="testimonials-heading"
+        className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24"
+      >
+        <div className="mx-auto max-w-2xl text-center">
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-accent">
+            Guest Stories
+          </p>
+          <h2
+            id="testimonials-heading"
+            className="mt-2 text-3xl font-bold tracking-tight text-brand sm:text-4xl"
+          >
+            What Our Customers Say
+          </h2>
+        </div>
+
+        <div className="mt-12 grid gap-6 md:grid-cols-3">
+          {[
+            {
+              name: "Sarah & Liam",
+              role: "Travelers from Australia",
+              quote:
+                "The highlight of our trip! Everything was hands-on, from scraping fresh coconut to cooking curries in clay pots.",
+              avatar: "/images/home/rice_currt.png",
+            },
+            {
+              name: "Marco Rossi",
+              role: "Food Lover from Italy",
+              quote:
+                "Warm hospitality and incredible flavors. I finally understand how to balance Sri Lankan spices at home.",
+              avatar: "/images/home/chicken.png",
+            },
+            {
+              name: "Chloe Bennett",
+              role: "Guest from United Kingdom",
+              quote:
+                "Such a welcoming home kitchen. The eggplant moju and coconut sambol were the best dishes we tasted in Sri Lanka.",
+              avatar: "/images/home/sambola.png",
+            },
+          ].map((item) => (
+            <article
+              key={item.name}
+              className="flex flex-col items-center rounded-2xl border border-brand/10 bg-white p-7 text-center shadow-sm"
+            >
+              <div className="relative h-16 w-16 overflow-hidden rounded-full border-2 border-accent/40">
+                <Image
+                  src={item.avatar}
+                  alt={`${item.name} cooking class dish`}
+                  fill
+                  className="object-cover"
+                />
+              </div>
+              <p className="mt-5 text-sm leading-relaxed text-muted">
+                &ldquo;{item.quote}&rdquo;
+              </p>
+              <div className="mt-5">
+                <p className="text-sm font-bold text-foreground">{item.name}</p>
+                <p className="text-xs text-muted">{item.role}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* 8. MEET OUR WONDERFUL CHEFS / HOSTS */}
+      <section
+        aria-labelledby="chefs-heading"
+        className="bg-[#f8faf8] py-16 sm:py-24"
+      >
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+          <div className="mx-auto max-w-2xl text-center">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-accent">
+              Cooking With Classic Spices
+            </p>
+            <h2
+              id="chefs-heading"
+              className="mt-2 text-3xl font-bold tracking-tight text-brand sm:text-4xl"
+            >
+              Meet Our Wonderful Hosts
+            </h2>
+          </div>
+
+          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {[
+              {
+                name: businessInfo.hostName ?? "Lead Kitchen Host",
+                role: "Traditional Clay-Pot Chef",
+                image: "/images/home/rise_curry_2.png",
+                alt: "Lead kitchen host preparing traditional Sri Lankan curries",
+              },
+              {
+                name: "Spice & Market Guide",
+                role: "Local Produce Specialist",
+                image: "/images/home/batumoju.png",
+                alt: "Fresh Sri Lankan vegetables and spices prepared for class",
+              },
+              {
+                name: "Home Hospitality Team",
+                role: "Guest Experience & Table Host",
+                image: "/images/home/sambola.png",
+                alt: "Freshly ground coconut sambol served in our home kitchen",
+              },
+            ].map((chef) => (
+              <article
+                key={chef.name}
+                className="overflow-hidden rounded-2xl border border-brand/10 bg-white shadow-sm"
+              >
+                <div className="relative aspect-[4/3] w-full overflow-hidden">
+                  <Image
+                    src={chef.image}
+                    alt={chef.alt}
+                    fill
+                    className="object-cover"
+                  />
+                </div>
+                <div className="p-5">
+                  <h3 className="text-base font-bold text-foreground">
+                    {chef.name}
+                  </h3>
+                  <p className="mt-1 text-xs text-muted">{chef.role}</p>
+                </div>
+              </article>
+            ))}
           </div>
         </div>
       </section>

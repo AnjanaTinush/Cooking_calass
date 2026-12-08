@@ -1,5 +1,7 @@
+"use client";
+
 import Link from "next/link";
-import { buttonStyles } from "@/components/ui/Button";
+import { usePathname } from "next/navigation";
 import { siteName } from "@/data/site";
 import { MobileNav } from "./MobileNav";
 
@@ -11,12 +13,22 @@ export const navLinks = [
 ];
 
 export function Header() {
+  const pathname = usePathname();
+  const useWhiteText = [
+    "/about",
+    "/contact",
+    "/timetable",
+    "/classes",
+  ].includes(pathname);
+
   return (
     <header className="fixed inset-x-0 top-0 z-50 bg-transparent">
       <div className="mx-auto grid h-20 max-w-7xl grid-cols-[1fr_auto] items-center px-4 sm:px-6 md:grid-cols-[1fr_auto_1fr]">
         <Link
           aria-label={`${siteName} home`}
-          className="justify-self-start rounded-md text-lg font-bold tracking-tight text-brand focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
+          className={`justify-self-start rounded-md text-lg font-bold tracking-tight ${
+            useWhiteText ? "text-white focus-visible:outline-white" : "text-brand focus-visible:outline-brand"
+          } focus-visible:outline-2 focus-visible:outline-offset-4`}
           href="/"
         >
           {siteName}
@@ -28,7 +40,11 @@ export function Header() {
         >
           {navLinks.map((link) => (
             <Link
-              className="rounded-md px-1 py-1 text-sm font-medium text-foreground/85 transition hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
+              className={`rounded-md px-1 py-1 text-sm font-medium transition ${
+                useWhiteText
+                  ? "text-white hover:text-white/80 focus-visible:outline-white"
+                  : "text-foreground/85 hover:text-brand focus-visible:outline-brand"
+              } focus-visible:outline-2 focus-visible:outline-offset-4`}
               href={link.href}
               key={link.href}
             >
@@ -36,11 +52,8 @@ export function Header() {
             </Link>
           ))}
         </nav>
-
-      
-
         <div className="justify-self-end md:hidden">
-          <MobileNav />
+          <MobileNav useWhiteText={useWhiteText} />
         </div>
       </div>
     </header>

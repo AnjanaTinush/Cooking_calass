@@ -10,7 +10,7 @@ const links = [
   { href: "/contact", label: "Contact" },
 ];
 
-export function MobileNav() {
+export function MobileNav({ useWhiteText }: { useWhiteText: boolean }) {
   const [isOpen, setIsOpen] = useState(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
 
@@ -35,7 +35,11 @@ export function MobileNav() {
         aria-controls="mobile-navigation"
         aria-expanded={isOpen}
         aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
-        className="inline-flex size-11 items-center justify-center rounded-full border border-brand/20 text-brand transition hover:bg-brand/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+        className={`inline-flex size-11 items-center justify-center rounded-full border transition focus-visible:outline-2 focus-visible:outline-offset-2 ${
+          useWhiteText
+            ? "border-white/40 text-white hover:bg-white/10 focus-visible:outline-white"
+            : "border-brand/20 text-brand hover:bg-brand/5 focus-visible:outline-brand"
+        }`}
         onClick={() => setIsOpen((open) => !open)}
         type="button"
       >
