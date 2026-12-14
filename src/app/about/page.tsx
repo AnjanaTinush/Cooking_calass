@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { AboutSeoSections } from "@/components/about/AboutSeoSections";
 import { ClientMomentsFeed } from "@/components/about/ClientMomentsFeed";
 import { businessInfo, getLocationLabel } from "@/data/business";
 import { siteName } from "@/data/site";
 
 const townLabel = getLocationLabel();
 
-const pageTitle = `About Us | Sri Lankan Cooking Class in ${townLabel}`;
-const pageDescription = businessInfo.hostName
-  ? `Meet ${businessInfo.hostName} in ${townLabel}, see our home kitchen, and learn how we cook authentic Sri Lankan rice and curry.`
-  : `Meet your Sri Lankan cooking class host in ${townLabel}, see our home kitchen, and learn how we cook authentic Sri Lankan rice and curry.`;
+const pageTitle = "About Us | Authentic Sri Lankan Cooking Experience in Negombo";
+const pageDescription =
+  "Meet your local cooking host in Negombo and discover the stories, ingredients and traditions behind authentic Sri Lankan cuisine.";
 
 export const metadata: Metadata = {
   title: {
@@ -75,7 +75,7 @@ export default function AboutPage() {
             id="about-hero-heading"
             className="text-4xl font-bold tracking-tight text-white sm:text-5xl md:text-6xl"
           >
-            About Us
+            Our Sri Lankan Cooking Story
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-white/85 sm:text-base">
             Welcome to our home kitchen in {townLabel}. We share authentic Sri
@@ -633,6 +633,8 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+
+      <AboutSeoSections />
     </div>
   );
 }

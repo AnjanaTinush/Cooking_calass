@@ -31,9 +31,11 @@ export function IntroductionSection() {
           </h2>
           <p className="mt-4 text-base leading-7 text-muted sm:text-lg">
             Step into a warm, welcoming home kitchen in Negombo, Sri Lanka, and
-            immerse yourself in authentic Sri Lankan cooking. Guided by a local
-            host, you will grind fresh spices, simmer traditional curries in
-            clay pots, and share a memorable meal crafted by your own hands.
+            immerse yourself in authentic Sri Lankan cooking. Ranked among the
+            most rewarding things to do in Negombo, our hands-on Negombo cooking
+            class lets you grind fresh spices, simmer traditional curries in
+            clay pots, and share a memorable Sri Lankan cooking class meal
+            crafted by your own hands.
           </p>
         </Reveal>
       </div>

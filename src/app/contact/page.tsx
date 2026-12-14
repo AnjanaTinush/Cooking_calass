@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ContactForm } from "@/components/contact/ContactForm";
+import { ContactSeoSections } from "@/components/contact/ContactSeoSections";
 import { GoogleMapSection } from "@/components/contact/GoogleMapSection";
 import { businessInfo, getLocationLabel, whatsappHref } from "@/data/business";
 import { siteName } from "@/data/site";
@@ -9,8 +10,9 @@ import { DAILY_SESSIONS } from "@/data/timetable";
 
 const townLabel = getLocationLabel();
 
-const pageTitle = `Contact Us | Sri Lankan Cooking Class in ${townLabel}`;
-const pageDescription = `Contact ${siteName} by phone, WhatsApp, or email for class availability, dietary requirements, and directions.`;
+const pageTitle = "Contact & Location | Negombo Cooking Class, Sri Lanka";
+const pageDescription =
+  "Contact Negombo Cooking Class for bookings, directions and special requests. Find our location in Negombo, Sri Lanka, or connect with us on WhatsApp.";
 
 export const metadata: Metadata = {
   title: {
@@ -65,7 +67,7 @@ export default function ContactPage() {
             id="contact-hero-heading"
             className="text-4xl font-bold tracking-tight text-white sm:text-5xl md:text-6xl"
           >
-            Contact Us
+            Contact Negombo Cooking Class
           </h1>
 
           <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-white/85 sm:text-base">
@@ -221,6 +223,8 @@ export default function ContactPage() {
           </div>
         </div>
       </section>
+
+      <ContactSeoSections />
     </div>
   );
 }

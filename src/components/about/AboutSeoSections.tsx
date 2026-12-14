@@ -1,0 +1,245 @@
+import Image from "next/image";
+import Link from "next/link";
+import { buttonStyles } from "@/components/ui/Button";
+import { Reveal } from "@/components/ui/Reveal";
+import { siteColors } from "@/data/colors";
+
+const values = [
+  {
+    title: "Warm Sri Lankan Hospitality",
+    description:
+      "You are welcomed into a real family home in Negombo—not a commercial studio—with genuine care and personal attention.",
+  },
+  {
+    title: "True Culinary Authenticity",
+    description:
+      "We cook with clay pots, freshly scraped coconut, and hand-roasted spice blends passed down through generations.",
+  },
+  {
+    title: "Small-Group & Personal",
+    description:
+      "Every guest gets their own cooking station, plenty of hands-on practice, and time to ask questions.",
+  },
+];
+
+export function AboutSeoSections() {
+  return (
+    <>
+      {/* Our Story & Meet the Host */}
+      <section
+        aria-labelledby="about-our-story-heading"
+        className="bg-surface/60 py-14 sm:py-20"
+      >
+        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-2">
+          <Reveal direction="left">
+            <p
+              className="text-sm font-semibold uppercase tracking-[0.16em]"
+              style={{ color: siteColors.accent }}
+            >
+              OUR STORY
+            </p>
+            <h2
+              className="mt-2 text-3xl font-semibold tracking-tight text-brand sm:text-4xl"
+              id="about-our-story-heading"
+            >
+              Sharing the Flavours of Sri Lanka
+            </h2>
+            <p className="mt-4 text-base leading-7 text-muted">
+              What began as a family passion for traditional Sri Lankan cooking
+              in Negombo grew into an authentic Sri Lankan food experience for
+              travelers from around the world. We wanted visitors to taste real
+              Sri Lankan home cooking—far beyond restaurant menus.
+            </p>
+          </Reveal>
+
+          <Reveal direction="right">
+            <div className="rounded-3xl border border-brand/10 bg-white p-6 shadow-xs">
+              <p
+                className="text-sm font-semibold uppercase tracking-[0.16em]"
+                style={{ color: siteColors.accent }}
+              >
+                MEET THE HOST
+              </p>
+              <h2 className="mt-2 text-2xl font-semibold text-brand sm:text-3xl">
+                Meet Your Local Cooking Host
+              </h2>
+              <p className="mt-3 text-sm leading-6 text-muted sm:text-base">
+                Your host has spent decades perfecting traditional Sri Lankan
+                dishes in Negombo, Sri Lanka. With patience, humor, and deep
+                knowledge of local spices, every class feels like cooking with
+                family.
+              </p>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* Food Culture & Ingredients */}
+      <section
+        aria-labelledby="about-culture-heading"
+        className="bg-white py-14 sm:py-20"
+      >
+        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 sm:px-6 lg:grid-cols-2">
+          <Reveal>
+            <div className="h-full rounded-3xl border border-brand/10 bg-surface/50 p-6 sm:p-8">
+              <p
+                className="text-sm font-semibold uppercase tracking-[0.16em]"
+                style={{ color: siteColors.accent }}
+              >
+                FOOD CULTURE
+              </p>
+              <h2
+                className="mt-2 text-2xl font-semibold text-brand sm:text-3xl"
+                id="about-culture-heading"
+              >
+                Discover Sri Lanka&apos;s Culinary Heritage
+              </h2>
+              <p className="mt-3 text-sm leading-6 text-muted sm:text-base">
+                Sri Lankan cuisine is a vibrant tapestry of island spices,
+                coastal seafood, and centuries-old traditions. Learn how
+                cinnamon, curry leaves, pandan, and coconut milk come together
+                in everyday island meals.
+              </p>
+            </div>
+          </Reveal>
+
+          <Reveal delayMs={100}>
+            <div className="h-full rounded-3xl border border-brand/10 bg-surface/50 p-6 sm:p-8">
+              <p
+                className="text-sm font-semibold uppercase tracking-[0.16em]"
+                style={{ color: siteColors.accent }}
+              >
+                INGREDIENTS
+              </p>
+              <h2 className="mt-2 text-2xl font-semibold text-brand sm:text-3xl">
+                Fresh Ingredients, Authentic Flavours
+              </h2>
+              <p className="mt-3 text-sm leading-6 text-muted sm:text-base">
+                Every morning we source fresh tropical vegetables, crisp greens,
+                and whole spices from local Negombo markets, paired with
+                freshly grated coconut for rich, natural flavour.
+              </p>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* Our Kitchen & Cooking Experience */}
+      <section
+        aria-labelledby="about-kitchen-heading"
+        className="bg-surface/60 py-14 sm:py-20"
+      >
+        <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-2">
+          <Reveal direction="left">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-brand/10 bg-white shadow-xs">
+              <Image
+                alt="Inside our traditional Sri Lankan kitchen in Negombo"
+                className="object-cover transition-transform duration-500 hover:scale-105"
+                fill
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                src="/images/home/rice_currt.png"
+              />
+            </div>
+          </Reveal>
+
+          <Reveal direction="right">
+            <p
+              className="text-sm font-semibold uppercase tracking-[0.16em]"
+              style={{ color: siteColors.accent }}
+            >
+              OUR KITCHEN
+            </p>
+            <h2
+              className="mt-2 text-3xl font-semibold tracking-tight text-brand sm:text-4xl"
+              id="about-kitchen-heading"
+            >
+              Inside Our Traditional Sri Lankan Kitchen
+            </h2>
+            <p className="mt-3 text-base leading-7 text-muted">
+              Our open, spotless home kitchen is equipped with traditional clay
+              pots, stone grinders, and comfortable prep stations—blending
+              authentic island tools with modern hygiene.
+            </p>
+            <div className="mt-6 rounded-2xl border border-brand/10 bg-white p-5">
+              <h3 className="text-lg font-semibold text-brand">
+                More Than Just a Cooking Class
+              </h3>
+              <p className="mt-2 text-sm leading-6 text-muted">
+                Share stories over welcome drinks, learn local dining customs,
+                and leave with both new skills and lifelong memories of Sri
+                Lanka.
+              </p>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* Our Values */}
+      <section
+        aria-labelledby="about-values-heading"
+        className="bg-white py-14 sm:py-20"
+      >
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+          <Reveal className="text-center">
+            <p
+              className="text-sm font-semibold uppercase tracking-[0.16em]"
+              style={{ color: siteColors.accent }}
+            >
+              OUR VALUES
+            </p>
+            <h2
+              className="mt-2 text-3xl font-semibold tracking-tight text-brand sm:text-4xl"
+              id="about-values-heading"
+            >
+              What Makes Our Cooking Experience Special
+            </h2>
+          </Reveal>
+
+          <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
+            {values.map((val, idx) => (
+              <Reveal key={val.title} delayMs={idx * 100}>
+                <div className="h-full rounded-3xl border border-brand/10 bg-surface/50 p-6 shadow-xs">
+                  <h3 className="text-lg font-semibold text-brand">
+                    {val.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-6 text-muted">
+                    {val.description}
+                  </p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section
+        aria-labelledby="about-cta-heading"
+        className="bg-brand py-16 text-center text-white sm:py-20"
+      >
+        <div className="mx-auto max-w-3xl px-4 sm:px-6">
+          <Reveal direction="scale">
+            <h2
+              className="text-3xl font-semibold tracking-tight sm:text-4xl"
+              id="about-cta-heading"
+            >
+              Join Us for an Authentic Cooking Experience
+            </h2>
+            <p className="mx-auto mt-3 max-w-xl text-base leading-7 text-white/85">
+              Explore our daily morning and evening classes in Negombo and
+              reserve your spot at the table.
+            </p>
+            <div className="mt-7 flex justify-center">
+              <Link
+                className={`${buttonStyles} bg-white text-brand hover:bg-white/90`}
+                href="/classes"
+              >
+                View Classes
+              </Link>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+    </>
+  );
+}

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { TimetableSeoSections } from "@/components/timetable/TimetableSeoSections";
 import { getLocationLabel } from "@/data/business";
 import { cookingClasses } from "@/data/classes";
 import {
@@ -11,8 +12,11 @@ import {
 const townLabel = getLocationLabel();
 
 export const metadata: Metadata = {
-  title: `Class Timetable | Sri Lankan Cooking Class in ${townLabel}`,
-  description: `View our daily and weekly Sri Lankan cooking class timetable in ${townLabel}. Morning lunch and evening dinner sessions available.`,
+  title: {
+    absolute: "Cooking Class Schedule & Booking | Negombo Cooking Class",
+  },
+  description:
+    "Explore Sri Lankan cooking class schedules, available sessions, menus and packages in Negombo. Choose your preferred time and reserve your cooking experience.",
   alternates: {
     canonical: "/timetable",
   },
@@ -62,7 +66,7 @@ export default function TimetablePage() {
             id="timetable-hero-heading"
             className="mt-4 text-4xl font-bold tracking-tight text-white sm:text-5xl md:text-6xl"
           >
-            Class Timetable
+            Sri Lankan Cooking Class Schedule in Negombo
           </h1>
           <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-white/85 sm:text-base">
             Daily hands-on cooking sessions in {townLabel}. Choose a lunch or
@@ -246,6 +250,8 @@ export default function TimetablePage() {
           </p>
         </div>
       </section>
+
+      <TimetableSeoSections cookingClasses={cookingClasses} />
     </div>
   );
 }
