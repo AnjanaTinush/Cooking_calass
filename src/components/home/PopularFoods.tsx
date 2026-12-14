@@ -48,10 +48,10 @@ export function PopularFoods({ dishes }: { dishes: HomeDish[] }) {
   return (
     <section
       aria-labelledby="popular-foods-heading"
-      className="bg-white"
+      className="bg-background"
       id="popular-foods"
     >
-      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20">
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16">
         <div className="mx-auto max-w-2xl text-center">
           <p className="text-sm font-semibold uppercase tracking-[0.16em] text-accent">
             From Our Kitchen
@@ -78,7 +78,7 @@ export function PopularFoods({ dishes }: { dishes: HomeDish[] }) {
             return (
               <article
                 key={dish.id}
-                className={`flex min-h-[340px] flex-col items-center rounded-3xl bg-[#f7f8f6] p-7 text-center sm:p-8 ${
+                className={`flex min-h-[340px] flex-col items-center rounded-3xl border border-brand/10 bg-white p-7 text-center shadow-xs sm:p-8 ${
                   prefersReducedMotion
                     ? ""
                     : "transition-all duration-700 ease-out"

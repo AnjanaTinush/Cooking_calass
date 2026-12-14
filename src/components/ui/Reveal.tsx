@@ -55,7 +55,7 @@ export function Reveal({ children, className = "", delayMs = 0 }: RevealProps) {
   const motionClass = prefersReducedMotion
     ? ""
     : `transition-all duration-700 ease-out ${
-        isVisible ? "translate-x-0 opacity-100" : "-translate-x-4 opacity-0"
+        isVisible ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"
       }`;
 
   return (

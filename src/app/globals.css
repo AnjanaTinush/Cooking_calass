@@ -1,11 +1,14 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #243127;
-  --brand: #35533d;
+  --background: #FAF7F0;
+  --foreground: #133A1B;
+  --brand: #1E5629;
+  --primary: #1E5629;
+  --primary-dark: #133A1B;
+  --primary-light: #E8F2E8;
   --accent: #c67842;
-  --muted: #687368;
+  --muted: #5a6b5c;
 }
 
 @theme inline {
@@ -29,13 +32,8 @@ body {
   font-family: var(--font-poppins), Arial, Helvetica, sans-serif;
 }
 
-.home-sections > section + section {
-  min-height: calc(100svh - 5rem);
-}
-
 .home-sections > #how-it-works {
-  min-height: 100dvh;
-  scroll-margin-top: 0;
+  scroll-margin-top: 5rem;
 }
 
 @media (prefers-reduced-motion: no-preference) {

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import {
   businessInfo,
@@ -12,6 +13,7 @@ const quickLinks = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About" },
   { href: "/classes", label: "Timetable" },
+  { href: "/reserve", label: "Request a Booking" },
   { href: "/contact", label: "Contact Us" },
 ];
 
@@ -35,14 +37,18 @@ export function Footer() {
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-14">
         <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-[1.35fr_0.8fr_1fr_0.75fr]">
           <div className="min-w-0">
-            <p
-              className="text-base font-bold tracking-tight"
-              style={{ color: siteColors.highlight }}
-            >
-              {siteName}
-            </p>
+            <Link href="/" aria-label={`${siteName} home`} className="inline-block">
+              <Image
+                src="/logo.png"
+                alt={siteName}
+                width={220}
+                height={68}
+                className="h-14 w-auto object-contain brightness-0 invert sm:h-16"
+              />
+            </Link>
             <p className="mt-3 max-w-xs text-sm leading-6 text-white/85">
-              Hands-on Sri Lankan cooking classes in {businessInfo.town}.
+              Hands-on Sri Lankan cooking classes in {businessInfo.town}. Learn
+              authentic family recipes with fresh market spices.
             </p>
             <ul className="mt-3 space-y-2 text-sm">
               <li>

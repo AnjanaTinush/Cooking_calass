@@ -6,18 +6,21 @@ import { siteColors } from "@/data/colors";
 const steps = [
   {
     number: "01",
-    title: "Meet Your Local Host",
-    description: "Discover spices for Sri Lankan rice and curry.",
+    title: "Welcome & Spice Introduction",
+    description:
+      "Arrive at our home kitchen and enjoy a warm welcome drink. Your host introduces fresh Sri Lankan spices, herbs, and how to balance roasted curry powders and coconut milk.",
   },
   {
     number: "02",
-    title: "Cook Traditional Sri Lankan Dishes",
-    description: "Make vegetable curries and coconut sambol.",
+    title: "Hands-On Clay Pot Cooking",
+    description:
+      "Prepare multiple authentic dishes step by step—from tempering Brinjal Moju and simmering curries in clay pots to pounding fresh Pol Sambol on a traditional stone.",
   },
   {
     number: "03",
-    title: "Enjoy the Meal You Made",
-    description: "Share lunch or dinner with papadam and dessert.",
+    title: "Feast Together & Take Recipes Home",
+    description:
+      "Sit down to enjoy the full rice and curry spread you cooked, served with crisp papadam and traditional dessert, plus recipe notes so you can recreate it at home.",
   },
 ];
 
@@ -25,11 +28,11 @@ export function ExperienceSection() {
   return (
     <section
       aria-labelledby="experience-heading"
-      className="flex items-center bg-white pt-20"
+      className="flex items-center bg-background py-12 sm:py-16"
       id="how-it-works"
     >
-      <div className="mx-auto grid w-full max-w-7xl grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-4 py-4 sm:gap-4 sm:px-6 sm:py-6 lg:grid-cols-[1.05fr_0.95fr] lg:gap-x-8">
-        <div className="col-start-1 row-start-1">
+      <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-8 px-4 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:gap-x-10">
+        <div>
           <p
             className="text-sm font-semibold uppercase tracking-[0.16em]"
             style={{ color: siteColors.accent }}
@@ -43,15 +46,14 @@ export function ExperienceSection() {
             What to Expect at Your Sri Lankan Cooking Class
           </h2>
           <p className="mt-2 text-sm leading-6 text-muted sm:text-base">
-            Cook with a local host. Hands-on classes for groups of two or more.
+            Cook with a local host in a relaxed, small-group setting. Hands-on
+            classes are available daily for groups of two or more.
           </p>
-        </div>
 
-        <div className="col-span-2 col-start-1 row-start-2 lg:col-span-1">
-          <ol className="space-y-2">
+          <ol className="mt-6 space-y-3">
             {steps.map((step) => (
               <li
-                className="flex gap-3 rounded-2xl bg-[#f7f8f6] p-2.5 sm:p-3"
+                className="flex gap-3.5 rounded-2xl border border-brand/10 bg-white p-3.5 shadow-xs sm:p-4"
                 key={step.number}
               >
                 <span
@@ -64,7 +66,7 @@ export function ExperienceSection() {
                   <h3 className="text-sm font-semibold text-brand sm:text-base">
                     {step.title}
                   </h3>
-                  <p className="mt-0.5 text-sm leading-5 text-muted">
+                  <p className="mt-1 text-sm leading-relaxed text-muted">
                     {step.description}
                   </p>
                 </div>
@@ -73,21 +75,23 @@ export function ExperienceSection() {
           </ol>
 
           <Link
-            className={`${buttonStyles} mt-3 bg-brand text-center text-white hover:bg-[#294231] sm:mt-4`}
+            className={`${buttonStyles} mt-5 bg-brand text-center text-white hover:bg-[#294231]`}
             href="/classes"
           >
             View Lunch &amp; Dinner Class Times
           </Link>
         </div>
 
-        <Image
-          alt="Sri Lankan rice and curry served on a banana leaf"
-          className="col-start-2 row-start-1 h-auto w-[clamp(4.25rem,22vw,9rem)] sm:w-[min(24vw,15rem)] lg:row-end-3 lg:-mr-4 lg:w-full lg:max-w-[540px] lg:justify-self-end"
-          height={764}
-          sizes="(min-width: 1280px) 540px, (min-width: 1024px) 44vw, (min-width: 640px) 24vw, max(68px, 22vw)"
-          src="/images/home/rise_curry_2.png"
-          width={1248}
-        />
+        <div className="mx-auto w-full max-w-md lg:max-w-[540px] lg:justify-self-end">
+          <Image
+            alt="Sri Lankan rice and curry served on a banana leaf"
+            className="h-auto w-full rounded-2xl object-cover shadow-sm"
+            height={764}
+            sizes="(min-width: 1280px) 540px, (min-width: 1024px) 44vw, 90vw"
+            src="/images/home/rise_curry_2.png"
+            width={1248}
+          />
+        </div>
       </div>
     </section>
   );

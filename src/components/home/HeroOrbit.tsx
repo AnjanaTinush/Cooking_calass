@@ -331,25 +331,16 @@ export function HeroOrbit({ dishes }: { dishes: HomeDish[] }) {
             >
               {dishes.map((dish, index) => {
                 const isActive = index === activeIndex;
-                const isOutgoing = index === prevIndex;
-                const wheelTransform = isActive
-                  ? "translateX(0%) rotate(0deg) scale(1)"
-                  : isOutgoing
-                    ? "translateX(45%) rotate(120deg) scale(0.85)"
-                    : "translateX(-45%) rotate(-120deg) scale(0.85)";
 
                 return (
                   <div
                     key={dish.id}
                     aria-hidden={!isActive}
-                    className={`absolute inset-0 overflow-hidden rounded-full ${wheelTransitionClass} ${
-                      isActive ? "opacity-100" : "pointer-events-none opacity-0"
+                    className={`absolute inset-0 overflow-hidden rounded-full transition-all duration-700 ease-out ${
+                      isActive
+                        ? "scale-100 opacity-100"
+                        : "pointer-events-none scale-95 opacity-0"
                     }`}
-                    style={{
-                      transform: prefersReducedMotion
-                        ? undefined
-                        : wheelTransform,
-                    }}
                   >
                     <Image
                       alt={dish.alt}

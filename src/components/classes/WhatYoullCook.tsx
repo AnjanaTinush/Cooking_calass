@@ -31,24 +31,26 @@ export function WhatYoullCook() {
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {WHAT_YOULL_COOK.map((dish) => (
           <article
-            className="flex flex-col items-center rounded-3xl bg-[#f7f8f6] p-7 text-center"
+            className="flex flex-col overflow-hidden rounded-3xl border border-brand/10 bg-white shadow-xs transition hover:-translate-y-0.5 hover:shadow-md"
             key={dish.id}
           >
-            <div className="relative size-36 overflow-hidden rounded-full bg-white sm:size-40">
+            <div className="relative aspect-[4/3] w-full overflow-hidden bg-brand/5">
               <Image
                 alt={dish.alt}
-                className="object-cover"
+                className="object-cover transition duration-500 hover:scale-105"
                 fill
-                sizes="144px"
+                sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 90vw"
                 src={dish.image}
               />
             </div>
-            <h3 className="mt-5 text-lg font-semibold text-brand">
-              {dish.name}
-            </h3>
-            <p className="mt-2 text-sm leading-6 text-muted">
-              {dish.description}
-            </p>
+            <div className="flex flex-1 flex-col p-6 text-left">
+              <h3 className="text-lg font-semibold text-brand">
+                {dish.name}
+              </h3>
+              <p className="mt-2 text-sm leading-6 text-muted">
+                {dish.description}
+              </p>
+            </div>
           </article>
         ))}
       </div>
