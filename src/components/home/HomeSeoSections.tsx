@@ -2,8 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
 import { buttonStyles } from "@/components/ui/Button";
+import { FaqAccordion, type FaqItem } from "@/components/ui/FaqAccordion";
 import { Reveal } from "@/components/ui/Reveal";
 import type { CookingClass } from "@/data/classes";
 import { siteColors } from "@/data/colors";
@@ -377,91 +377,58 @@ export function LocationSection() {
   );
 }
 
-const faqs = [
+const faqs: FaqItem[] = [
   {
-    q: "Do I need any prior cooking experience?",
-    a: "Not at all! Our hands-on Sri Lankan cooking class in Negombo is designed for all skill levels, from complete beginners to avid home cooks.",
+    q: "What is a Sri Lankan cooking class in Negombo?",
+    a: "A Sri Lankan cooking class in Negombo is an immersive culinary experience where you discover traditional recipes, learn about local spices, and prepare authentic Sri Lankan dishes. It is a wonderful way to explore the island's food culture beyond restaurants.",
   },
   {
-    q: "Can you accommodate vegetarian or vegan guests?",
-    a: "Yes, Sri Lankan cuisine is naturally rich in plant-based curries. With 6 traditional vegetable curries, rice, coconut sambol, and papadam, we can easily tailor the menu—just let us know your dietary preferences when booking.",
+    q: "What traditional Sri Lankan dishes will I learn to cook?",
+    a: "You will learn to prepare fragrant Red or White Rice, 6 traditional Vegetable Curries, Chicken or Fish Curry, fresh Coconut Sambol, crisp Papadam, and a Traditional Sri Lankan Dessert.",
   },
   {
-    q: "How long does the cooking class take?",
-    a: "Each Lunch (10:00 AM – 2:00 PM) and Dinner (4:00 PM – 8:00 PM) session lasts between 3 to 4 hours, including welcome tea or coffee, hands-on cooking, and sitting down to enjoy the full meal you created.",
+    q: "Is the cooking class a hands-on experience?",
+    a: "Yes, every guest actively participates in preparing spices, grating coconut, and cooking traditional curries step by step with guidance from your host.",
   },
   {
-    q: "Do we get the recipes to take home?",
+    q: "Do I need any previous cooking experience?",
+    a: "Not at all! Our Sri Lankan cooking class in Negombo is designed for all skill levels, from complete beginners to avid home cooks.",
+  },
+  {
+    q: "How long does the cooking class in Negombo take?",
+    a: "Each Lunch (10:00 AM – 2:00 PM) and Dinner (4:00 PM – 8:00 PM) session lasts between 3 to 4 hours, including welcome tea or coffee, hands-on cooking, and sitting down to enjoy your meal.",
+  },
+  {
+    q: "Is Sri Lankan cooking suitable for vegetarians and vegans?",
+    a: "Yes, Sri Lankan cuisine is naturally rich in plant-based curries. With 6 vegetable curries, rice, coconut sambol, and papadam, we easily accommodate vegetarian and vegan guests—just let us know when booking.",
+  },
+  {
+    q: "Is a cooking class one of the best cultural things to do in Negombo?",
+    a: "Yes! Joining a traditional Sri Lankan rice and curry cooking class is one of the most authentic cultural things to do in Negombo, connecting you directly with local flavours, spices, and warm hospitality.",
+  },
+  {
+    q: "Will I get to eat the food I prepare during the cooking class?",
+    a: "Yes, the full Lunch or Dinner feast you create during the class is yours to sit down and enjoy, accompanied by complimentary mineral water and tea or coffee.",
+  },
+  {
+    q: "Can I take the Sri Lankan recipes home with me?",
     a: "Yes! All the authentic Sri Lankan recipes you learn during the demonstration will be emailed to you upon completion of the class so you can recreate them at home.",
   },
   {
-    q: "How much does the Negombo cooking class cost and are there hidden charges?",
-    a: "A Lunch or Dinner cooking class is $30 USD per person with no hidden charges. All provisions, fresh ingredients, tea or coffee, and bottled mineral water are provided.",
-  },
-  {
-    q: "What is the minimum and maximum group size?",
-    a: "We accept a minimum of 2 guests and a maximum of 8 guests per session to keep the class intimate and interactive. Please confirm your booking early as spaces are limited.",
-  },
-  {
-    q: "What Sri Lankan dishes will we learn to cook?",
-    a: "Guests learn to prepare fragrant Red or White Rice, 6 Vegetable Curries, Chicken or Fish Curry, fresh Coconut Sambol, crisp Papadam, and a Traditional Sri Lankan Dessert.",
+    q: "Is the cooking class suitable for first-time visitors to Sri Lanka?",
+    a: "Absolutely. Our small-group classes (minimum 2, maximum 8 guests) are welcoming, relaxed, and ideal for first-time visitors wanting an authentic introduction to Sri Lankan food.",
   },
 ];
 
 export function FaqSection() {
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
-
   return (
-    <section
-      aria-labelledby="faq-heading"
-      className="bg-surface/60 py-14 sm:py-20"
+    <FaqAccordion
+      description="Planning a culinary adventure in Sri Lanka? Discover everything you need to know about our authentic cooking classes in Negombo, from traditional recipes and local ingredients to class schedules and booking your experience."
+      heading="Frequently Asked Questions About Our Sri Lankan Cooking Classes"
       id="faq"
-    >
-      <div className="mx-auto max-w-3xl px-4 sm:px-6">
-        <Reveal className="text-center">
-          <p
-            className="text-sm font-semibold uppercase tracking-[0.16em]"
-            style={{ color: siteColors.accent }}
-          >
-            FAQ
-          </p>
-          <h2
-            className="mt-2 text-3xl font-semibold tracking-tight text-brand sm:text-4xl"
-            id="faq-heading"
-          >
-            Frequently Asked Questions
-          </h2>
-        </Reveal>
-
-        <div className="mt-8 space-y-3">
-          {faqs.map((item, idx) => {
-            const isOpen = openIndex === idx;
-            return (
-              <Reveal key={item.q} delayMs={idx * 60}>
-                <div className="rounded-2xl border border-brand/10 bg-white shadow-xs">
-                  <button
-                    aria-expanded={isOpen}
-                    className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left font-semibold text-brand"
-                    onClick={() => setOpenIndex(isOpen ? null : idx)}
-                    type="button"
-                  >
-                    <span>{item.q}</span>
-                    <span className="text-xl leading-none text-muted">
-                      {isOpen ? "−" : "+"}
-                    </span>
-                  </button>
-                  {isOpen && (
-                    <div className="px-5 pb-4 text-sm leading-6 text-muted">
-                      {item.a}
-                    </div>
-                  )}
-                </div>
-              </Reveal>
-            );
-          })}
-        </div>
-      </div>
-    </section>
+      items={faqs}
+      subtitle="YOUR QUESTIONS, ANSWERED"
+    />
   );
 }
 

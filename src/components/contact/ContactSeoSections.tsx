@@ -1,28 +1,47 @@
 "use client";
 
-import { useState } from "react";
 import { buttonStyles } from "@/components/ui/Button";
+import { FaqAccordion, type FaqItem } from "@/components/ui/FaqAccordion";
 import { Reveal } from "@/components/ui/Reveal";
 import { whatsappHref } from "@/data/business";
 import { siteColors } from "@/data/colors";
 
-const contactFaqs = [
+const contactFaqs: FaqItem[] = [
   {
-    q: "How far is the cooking class from Bandaranaike International Airport (CMB)?",
-    a: "We are about 20 minutes by taxi or tuk-tuk from Bandaranaike International Airport, making our Negombo cooking class easy to join on your arrival or departure day.",
+    q: "Where is Negombo Cooking Class located?",
+    a: "Our Sri Lankan cooking experience is located in the Negombo area. Visit our Contact page for our exact address, Google Maps location, and directions to the cooking venue.",
   },
   {
-    q: "Can my hotel or guesthouse in Negombo arrange transport?",
-    a: "Yes! Any hotel or tuk-tuk driver in Negombo Beach or Negombo city can drop you right at our gate using the Google Maps pin we send upon booking.",
+    q: "Is your cooking class near Bandaranaike International Airport?",
+    a: "Yes! Our cooking class is based in Negombo, just a short drive from Bandaranaike International Airport (CMB), making it an ideal experience on your arrival or departure day.",
   },
   {
-    q: "Is there parking available if we arrive with a private driver?",
-    a: "Yes, we have safe space for tuk-tuks and private tour vehicles right outside our home kitchen.",
+    q: "Can I attend a cooking class before my flight from Colombo Airport?",
+    a: "Depending on your flight schedule and class availability, you can enjoy a Lunch (10:00 AM – 2:00 PM) or Dinner (4:00 PM – 8:00 PM) session before leaving Sri Lanka. Please allow sufficient time for the 3–4 hour class, transport, and airport check-in.",
+  },
+  {
+    q: "How do I get to the cooking class from my hotel in Negombo?",
+    a: "You can use the Google Maps location provided on our Contact page to plan your journey. Contact us if you need assistance arranging transport or finding the cooking venue.",
+  },
+  {
+    q: "Do you offer hotel pickup and drop-off in Negombo?",
+    a: "Please contact us before booking to enquire about available transport arrangements and any applicable additional charges.",
+  },
+  {
+    q: "Are the cooking classes conducted in English?",
+    a: "Yes, our cooking demonstrations are conducted in English. Please contact us if you have any specific language questions before booking.",
+  },
+  {
+    q: "Can you accommodate food allergies and special dietary requirements?",
+    a: "Please inform us about food allergies, intolerances, and dietary restrictions before making a reservation so we can tailor the curries and ingredients safely for you.",
+  },
+  {
+    q: "How can I contact Negombo Cooking Class directly?",
+    a: "You can contact us anytime through WhatsApp, email, or our website contact form for information about bookings, dietary preferences, and directions.",
   },
 ];
 
 export function ContactSeoSections() {
-  const [openIdx, setOpenIdx] = useState<number | null>(0);
   const waLink = whatsappHref;
 
   return (
@@ -96,55 +115,13 @@ export function ContactSeoSections() {
       </section>
 
       {/* FAQ */}
-      <section
-        aria-labelledby="contact-faq-heading"
+      <FaqAccordion
         className="bg-background py-14 sm:py-20"
-      >
-        <div className="mx-auto max-w-3xl px-4 sm:px-6">
-          <Reveal className="text-center">
-            <p
-              className="text-sm font-semibold uppercase tracking-[0.16em]"
-              style={{ color: siteColors.accent }}
-            >
-              FAQ
-            </p>
-            <h2
-              className="mt-2 text-3xl font-semibold tracking-tight text-brand sm:text-4xl"
-              id="contact-faq-heading"
-            >
-              Questions Before Your Visit?
-            </h2>
-          </Reveal>
-
-          <div className="mt-8 space-y-3">
-            {contactFaqs.map((item, idx) => {
-              const isOpen = openIdx === idx;
-              return (
-                <Reveal key={item.q} delayMs={idx * 70}>
-                  <div className="rounded-2xl border border-brand/10 bg-white shadow-xs">
-                    <button
-                      aria-expanded={isOpen}
-                      className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left font-semibold text-brand"
-                      onClick={() => setOpenIdx(isOpen ? null : idx)}
-                      type="button"
-                    >
-                      <span>{item.q}</span>
-                      <span className="text-xl leading-none text-muted">
-                        {isOpen ? "−" : "+"}
-                      </span>
-                    </button>
-                    {isOpen && (
-                      <div className="px-5 pb-4 text-sm leading-6 text-muted">
-                        {item.a}
-                      </div>
-                    )}
-                  </div>
-                </Reveal>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+        heading="Planning Your Visit to Our Cooking Class"
+        id="contact-faq"
+        items={contactFaqs}
+        subtitle="Location & Travel"
+      />
 
       {/* WhatsApp CTA */}
       <section

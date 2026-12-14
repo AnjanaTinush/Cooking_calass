@@ -15,13 +15,7 @@ export const navLinks = [
 
 export function Header() {
   const pathname = usePathname();
-  const useWhiteText = [
-    "/about",
-    "/contact",
-    "/timetable",
-    "/classes",
-    "/reserve",
-  ].includes(pathname);
+  const useWhiteText = pathname !== "/";
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 bg-transparent">
@@ -51,7 +45,7 @@ export function Header() {
         >
           {navLinks.map((link) => (
             <Link
-              className={`rounded-md px-1 py-1 text-sm font-medium transition ${
+              className={`px-1 py-1 text-sm font-medium transition ${
                 useWhiteText
                   ? "text-white hover:text-white/80 focus-visible:outline-white"
                   : "text-foreground/85 hover:text-brand focus-visible:outline-brand"

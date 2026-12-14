@@ -1,24 +1,48 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
 import { buttonStyles } from "@/components/ui/Button";
+import { FaqAccordion, type FaqItem } from "@/components/ui/FaqAccordion";
 import { Reveal } from "@/components/ui/Reveal";
 import type { CookingClass } from "@/data/classes";
 import { siteColors } from "@/data/colors";
 
-const bookingFaqs = [
+const bookingFaqs: FaqItem[] = [
   {
-    q: "How far in advance should I book my cooking class in Negombo?",
-    a: "We recommend booking at least 24 hours in advance so we can source fresh ingredients from the local market, though same-day requests are welcome via WhatsApp.",
+    q: "How much does a cooking class in Negombo cost?",
+    a: "A Lunch or Dinner cooking class is $30 USD per person with no hidden charges. All ingredients, provisions, tea or coffee, mineral water, and your full meal are included.",
   },
   {
-    q: "What is the minimum and maximum group size?",
-    a: "Classes run for groups of 2 or more guests, with small-group sessions capped at around 8 guests so everyone gets hands-on guidance.",
+    q: "How do I book a Sri Lankan cooking class in Negombo?",
+    a: "Choose your preferred session (Lunch or Dinner), select an available date and guest count (2 to 8 guests), and complete the reservation form on our website. You can also contact us through WhatsApp for booking assistance.",
   },
   {
-    q: "Can I change my session time after booking?",
-    a: "Yes, subject to availability—just message us on WhatsApp or email at least 12 hours before your scheduled class.",
+    q: "What time do the cooking classes start?",
+    a: "Lunch classes run from 10:00 AM to 2:00 PM, and Dinner demonstrations commence from 4:00 PM to 8:00 PM (3 to 4 hours per session). All times are in Sri Lanka local time (UTC+05:30).",
+  },
+  {
+    q: "Should I book my cooking class in advance?",
+    a: "Please confirm from your side as early as possible as we accept limited bookings and prepare fresh provisions for each session.",
+  },
+  {
+    q: "Can I book a private cooking class in Negombo?",
+    a: "Yes! Contact us to enquire about private cooking sessions for couples, families, and small groups of 2 to 8 guests. We can discuss your preferred date and available cooking experiences.",
+  },
+  {
+    q: "Can solo travellers join a Sri Lankan cooking class?",
+    a: "Our standard minimum booking is 2 guests, but solo travellers can contact us via WhatsApp to enquire about joining an existing session or arranging a suitable package.",
+  },
+  {
+    q: "Is a local market visit included in the cooking experience?",
+    a: "All fresh provisions are provided by us for the 3 to 4 hour class. If you would like to enquire about a local market walk before your session, please message us when booking.",
+  },
+  {
+    q: "What is included in the cooking class price?",
+    a: "Your $30 USD per person fee covers all provisions, tea or coffee, mineral water, hands-on instruction for Rice, 6 Vegetable Curries, Chicken or Fish Curry, Coconut Sambol, Papadam, Traditional Dessert, your meal, and emailed recipes.",
+  },
+  {
+    q: "Can I cancel or reschedule my cooking class reservation?",
+    a: "Yes, we offer free rescheduling or cancellation up to 24 hours before your scheduled class. Please contact us via WhatsApp or email for assistance.",
   },
 ];
 
@@ -27,8 +51,6 @@ export function TimetableSeoSections({
 }: {
   cookingClasses: CookingClass[];
 }) {
-  const [openIdx, setOpenIdx] = useState<number | null>(0);
-
   return (
     <>
       {/* Class Packages & Menu */}
@@ -211,55 +233,13 @@ export function TimetableSeoSections({
       </section>
 
       {/* FAQ */}
-      <section
-        aria-labelledby="timetable-faq-heading"
+      <FaqAccordion
         className="bg-white py-14 sm:py-20"
-      >
-        <div className="mx-auto max-w-3xl px-4 sm:px-6">
-          <Reveal className="text-center">
-            <p
-              className="text-sm font-semibold uppercase tracking-[0.16em]"
-              style={{ color: siteColors.accent }}
-            >
-              FAQ
-            </p>
-            <h2
-              className="mt-2 text-3xl font-semibold tracking-tight text-brand sm:text-4xl"
-              id="timetable-faq-heading"
-            >
-              Cooking Class Booking FAQs
-            </h2>
-          </Reveal>
-
-          <div className="mt-8 space-y-3">
-            {bookingFaqs.map((item, idx) => {
-              const isOpen = openIdx === idx;
-              return (
-                <Reveal key={item.q} delayMs={idx * 70}>
-                  <div className="rounded-2xl border border-brand/10 bg-surface/40 shadow-xs">
-                    <button
-                      aria-expanded={isOpen}
-                      className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left font-semibold text-brand"
-                      onClick={() => setOpenIdx(isOpen ? null : idx)}
-                      type="button"
-                    >
-                      <span>{item.q}</span>
-                      <span className="text-xl leading-none text-muted">
-                        {isOpen ? "−" : "+"}
-                      </span>
-                    </button>
-                    {isOpen && (
-                      <div className="px-5 pb-4 text-sm leading-6 text-muted">
-                        {item.a}
-                      </div>
-                    )}
-                  </div>
-                </Reveal>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+        heading="Cooking Class Reservations & Schedule FAQs"
+        id="timetable-faq"
+        items={bookingFaqs}
+        subtitle="FAQ"
+      />
 
       {/* CTA */}
       <section

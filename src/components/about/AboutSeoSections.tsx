@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { buttonStyles } from "@/components/ui/Button";
+import { FaqAccordion, type FaqItem } from "@/components/ui/FaqAccordion";
 import { Reveal } from "@/components/ui/Reveal";
 import { siteColors } from "@/data/colors";
 
@@ -19,6 +20,29 @@ const values = [
     title: "Small-Group & Personal",
     description:
       "Every guest gets their own cooking station, plenty of hands-on practice, and time to ask questions.",
+  },
+];
+
+const aboutFaqs: FaqItem[] = [
+  {
+    q: "What makes Sri Lankan cuisine unique?",
+    a: "Sri Lankan cuisine combines aromatic spices, fresh coconut, tropical vegetables, and traditional cooking methods. Ingredients such as curry leaves, cinnamon, turmeric, and coconut milk create the distinctive flavours found in Sri Lankan rice and curry.",
+  },
+  {
+    q: "What spices are commonly used in traditional Sri Lankan cooking?",
+    a: "Traditional Sri Lankan cooking uses cinnamon, cardamom, cloves, cumin, coriander, turmeric, chilli, black pepper, and curry leaves. Each ingredient contributes its own aroma, flavour, and character to the dishes.",
+  },
+  {
+    q: "Is traditional Sri Lankan food always spicy?",
+    a: "Sri Lankan cuisine offers a wide range of flavours, from mild coconut-based curries to spicy sambols. Chilli levels can easily be adjusted according to personal preferences without losing the authentic character of the dish.",
+  },
+  {
+    q: "What is the difference between Sri Lankan curry and Indian curry?",
+    a: "Although both cuisines share some ingredients, Sri Lankan cooking has its own regional traditions, including distinctive roasted curry powders, coconut-based preparations, sambols, and combinations of local spices.",
+  },
+  {
+    q: "Will I learn about Sri Lankan food culture during the class?",
+    a: "Our cooking experience introduces you to the ingredients, flavours, and cooking traditions that form an important part of everyday Sri Lankan life. It is an opportunity to discover the stories behind the island's cuisine.",
   },
 ];
 
@@ -211,6 +235,14 @@ export function AboutSeoSections() {
           </div>
         </div>
       </section>
+
+      {/* Cultural FAQs */}
+      <FaqAccordion
+        heading="Discover More About Sri Lankan Cooking"
+        id="about-faq"
+        items={aboutFaqs}
+        subtitle="Culinary Culture"
+      />
 
       {/* CTA */}
       <section
