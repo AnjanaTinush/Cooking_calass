@@ -248,26 +248,26 @@ export function HeroOrbit({ dishes }: { dishes: HomeDish[] }) {
             className="mt-4 max-w-xl text-4xl font-semibold leading-[1.12] tracking-tight sm:text-5xl lg:text-[3.35rem]"
             style={{ color: siteColors.brand }}
           >
-            Hands-On Cooking Classes in Sri Lanka
+            Authentic Sri Lankan Cooking Class in Negombo
           </h1>
           <p className="mt-5 max-w-lg text-base leading-7 text-foreground/80 sm:text-lg sm:leading-8">
-            Learn to make traditional Sri Lankan rice and curry with a local
-            host. Cook with fresh local ingredients, then sit down and enjoy the
-            lunch or dinner you helped prepare.
+            Experience authentic Sri Lankan cooking in Negombo, Sri Lanka with a
+            welcoming local host. Cook traditional rice and curry with fresh
+            spices, then sit down and enjoy the meal you made.
           </p>
 
           <div className="mt-6 flex flex-wrap gap-3">
             <Link
               className={`${buttonStyles} bg-brand text-white hover:bg-[#294231]`}
-              href="/classes"
+              href="/reserve"
             >
-              View Class Times
+              Book Now
             </Link>
             <Link
               className={`${buttonStyles} border border-brand/25 bg-white text-brand hover:bg-brand/5`}
-              href="/classes#what-youll-cook"
+              href="/classes"
             >
-              See What You’ll Cook
+              View Class Times
             </Link>
           </div>
           <p className="mt-3 text-sm leading-6 text-muted">

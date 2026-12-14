@@ -6,13 +6,19 @@ type RevealProps = {
   children: ReactNode;
   className?: string;
   delayMs?: number;
+  direction?: "up" | "left" | "right" | "scale";
 };
 
 /**
- * Subtle left-to-right entrance reveal.
+ * Smooth scroll-triggered entrance reveal.
  * Renders immediately without motion when `prefers-reduced-motion: reduce` is enabled.
  */
-export function Reveal({ children, className = "", delayMs = 0 }: RevealProps) {
+export function Reveal({
+  children,
+  className = "",
+  delayMs = 0,
+  direction = "up",
+}: RevealProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [isVisible, setIsVisible] = useState(false);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
@@ -52,10 +58,17 @@ export function Reveal({ children, className = "", delayMs = 0 }: RevealProps) {
     return () => observer.disconnect();
   }, [prefersReducedMotion]);
 
+  const hiddenTransform = {
+    up: "translate-y-6 opacity-0",
+    left: "-translate-x-6 opacity-0",
+    right: "translate-x-6 opacity-0",
+    scale: "scale-95 opacity-0",
+  }[direction];
+
   const motionClass = prefersReducedMotion
     ? ""
-    : `transition-all duration-700 ease-out ${
-        isVisible ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"
+    : `transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        isVisible ? "translate-x-0 translate-y-0 scale-100 opacity-100" : hiddenTransform
       }`;
 
   return (

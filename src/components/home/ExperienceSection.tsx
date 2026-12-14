@@ -43,7 +43,7 @@ export function ExperienceSection() {
             className="mt-2 text-2xl font-semibold tracking-tight text-brand sm:text-4xl"
             id="experience-heading"
           >
-            What to Expect at Your Sri Lankan Cooking Class
+            Your Sri Lankan Cooking Experience
           </h2>
           <p className="mt-2 text-sm leading-6 text-muted sm:text-base">
             Cook with a local host in a relaxed, small-group setting. Hands-on
