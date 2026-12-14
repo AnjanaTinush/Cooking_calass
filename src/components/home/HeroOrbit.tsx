@@ -119,7 +119,7 @@ export function HeroOrbit({ dishes }: { dishes: HomeDish[] }) {
       <Image
         aria-hidden="true"
         alt=""
-        className="pointer-events-none absolute right-[-40px] top-1/2 hidden h-auto w-[720px] -translate-y-1/2 xl:right-[-20px] xl:w-[780px] lg:block"
+        className="pointer-events-none absolute right-[80px] top-1/2 hidden h-auto w-[720px] -translate-y-1/2 xl:right-[100px] xl:w-[780px] lg:block"
         height={1536}
         src="/images/home/herobg.png"
         width={1536}
@@ -127,7 +127,7 @@ export function HeroOrbit({ dishes }: { dishes: HomeDish[] }) {
 
       {/* Desktop concentric right-side stage: shifted right so top-right & bottom-right corners have zero white space */}
       <div className="pointer-events-none hidden lg:block">
-        <div className="absolute right-[-300px] top-1/2 aspect-square w-[900px] -translate-y-1/2 xl:right-[-280px] xl:w-[1000px]">
+        <div className="absolute right-[-220px] top-1/2 aspect-square w-[900px] -translate-y-1/2 xl:right-[-200px] xl:w-[1000px]">
           {/* Concentric dashed orbit (left arc only, masked before right side) */}
           <div
             aria-hidden="true"
