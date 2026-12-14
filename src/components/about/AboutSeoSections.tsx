@@ -215,23 +215,23 @@ export function AboutSeoSections() {
       {/* CTA */}
       <section
         aria-labelledby="about-cta-heading"
-        className="bg-brand py-16 text-center text-white sm:py-20"
+        className="py-16 text-center sm:py-20"
       >
         <div className="mx-auto max-w-3xl px-4 sm:px-6">
           <Reveal direction="scale">
             <h2
-              className="text-3xl font-semibold tracking-tight sm:text-4xl"
+              className="text-3xl font-semibold tracking-tight text-brand sm:text-4xl"
               id="about-cta-heading"
             >
               Join Us for an Authentic Cooking Experience
             </h2>
-            <p className="mx-auto mt-3 max-w-xl text-base leading-7 text-white/85">
+            <p className="mx-auto mt-3 max-w-xl text-base leading-7 text-muted">
               Explore our daily morning and evening classes in Negombo and
               reserve your spot at the table.
             </p>
             <div className="mt-7 flex justify-center">
               <Link
-                className={`${buttonStyles} bg-white text-brand hover:bg-white/90`}
+                className={`${buttonStyles} bg-brand text-white hover:bg-[#294231]`}
                 href="/classes"
               >
                 View Classes

@@ -264,23 +264,23 @@ export function TimetableSeoSections({
       {/* CTA */}
       <section
         aria-labelledby="timetable-cta-heading"
-        className="bg-brand py-16 text-center text-white sm:py-20"
+        className="py-16 text-center sm:py-20"
       >
         <div className="mx-auto max-w-3xl px-4 sm:px-6">
           <Reveal direction="scale">
             <h2
-              className="text-3xl font-semibold tracking-tight sm:text-4xl"
+              className="text-3xl font-semibold tracking-tight text-brand sm:text-4xl"
               id="timetable-cta-heading"
             >
               Reserve Your Cooking Class in Negombo
             </h2>
-            <p className="mx-auto mt-3 max-w-xl text-base leading-7 text-white/85">
+            <p className="mx-auto mt-3 max-w-xl text-base leading-7 text-muted">
               Pick your preferred morning or evening session and enjoy an
               unforgettable Sri Lankan cooking experience.
             </p>
             <div className="mt-7 flex justify-center">
               <Link
-                className={`${buttonStyles} bg-white text-brand hover:bg-white/90`}
+                className={`${buttonStyles} bg-brand text-white hover:bg-[#294231]`}
                 href="/reserve"
               >
                 Book Now

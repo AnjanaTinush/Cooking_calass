@@ -457,24 +457,24 @@ export function FinalCtaSection() {
   return (
     <section
       aria-labelledby="final-cta-heading"
-      className="bg-brand py-16 text-white sm:py-20"
+      className="py-16 sm:py-20"
       id="book-now"
     >
       <div className="mx-auto max-w-4xl px-4 text-center sm:px-6">
         <Reveal direction="scale">
           <h2
-            className="text-3xl font-semibold tracking-tight sm:text-4xl"
+            className="text-3xl font-semibold tracking-tight text-brand sm:text-4xl"
             id="final-cta-heading"
           >
             Ready to Cook Like a Local?
           </h2>
-          <p className="mx-auto mt-3 max-w-xl text-base leading-7 text-white/85">
+          <p className="mx-auto mt-3 max-w-xl text-base leading-7 text-muted">
             Join our hands-on Sri Lankan cooking class in Negombo and take home
             unforgettable flavors and memories.
           </p>
           <div className="mt-7 flex justify-center">
             <Link
-              className={`${buttonStyles} bg-white text-brand hover:bg-white/90`}
+              className={`${buttonStyles} bg-brand text-white hover:bg-[#294231]`}
               href="/reserve"
             >
               Reserve Your Cooking Class
