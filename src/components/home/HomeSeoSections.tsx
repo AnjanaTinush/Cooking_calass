@@ -380,19 +380,31 @@ export function LocationSection() {
 const faqs = [
   {
     q: "Do I need any prior cooking experience?",
-    a: "Not at all! Our Sri Lankan cooking class in Negombo is designed for all skill levels, from complete beginners to avid home cooks.",
+    a: "Not at all! Our hands-on Sri Lankan cooking class in Negombo is designed for all skill levels, from complete beginners to avid home cooks.",
   },
   {
     q: "Can you accommodate vegetarian or vegan guests?",
-    a: "Yes, Sri Lankan cuisine is naturally rich in plant-based curries. Just let us know your dietary preferences when booking.",
+    a: "Yes, Sri Lankan cuisine is naturally rich in plant-based curries. With 6 traditional vegetable curries, rice, coconut sambol, and papadam, we can easily tailor the menu—just let us know your dietary preferences when booking.",
   },
   {
     q: "How long does the cooking class take?",
-    a: "Most sessions last around 3 hours, including the spice introduction, hands-on cooking, and sitting down to enjoy your meal.",
+    a: "Each Lunch (10:00 AM – 2:00 PM) and Dinner (4:00 PM – 8:00 PM) session lasts between 3 to 4 hours, including welcome tea or coffee, hands-on cooking, and sitting down to enjoy the full meal you created.",
   },
   {
     q: "Do we get the recipes to take home?",
-    a: "Yes! Every guest receives recipe notes so you can recreate authentic Sri Lankan rice and curry back home.",
+    a: "Yes! All the authentic Sri Lankan recipes you learn during the demonstration will be emailed to you upon completion of the class so you can recreate them at home.",
+  },
+  {
+    q: "How much does the Negombo cooking class cost and are there hidden charges?",
+    a: "A Lunch or Dinner cooking class is $30 USD per person with no hidden charges. All provisions, fresh ingredients, tea or coffee, and bottled mineral water are provided.",
+  },
+  {
+    q: "What is the minimum and maximum group size?",
+    a: "We accept a minimum of 2 guests and a maximum of 8 guests per session to keep the class intimate and interactive. Please confirm your booking early as spaces are limited.",
+  },
+  {
+    q: "What Sri Lankan dishes will we learn to cook?",
+    a: "Guests learn to prepare fragrant Red or White Rice, 6 Vegetable Curries, Chicken or Fish Curry, fresh Coconut Sambol, crisp Papadam, and a Traditional Sri Lankan Dessert.",
   },
 ];
 

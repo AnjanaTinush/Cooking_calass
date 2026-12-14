@@ -6,6 +6,7 @@ const icons: Record<string, string> = {
   "mineral-water": "💧",
   "cooking-demo": "🍳",
   "meal-included": "🍽️",
+  "recipes-emailed": "📧",
 };
 
 export function WhatsIncluded() {
@@ -26,10 +27,10 @@ export function WhatsIncluded() {
         </h2>
       </div>
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="flex flex-wrap justify-center gap-4">
         {INCLUDED_ITEMS.map((item) => (
           <div
-            className="rounded-3xl bg-[#f7f8f6] p-6"
+            className="w-full rounded-3xl bg-[#f7f8f6] p-6 sm:w-[calc((100%-1rem)/2)] lg:w-[calc((100%-2rem)/3)]"
             key={item.id}
           >
             <span

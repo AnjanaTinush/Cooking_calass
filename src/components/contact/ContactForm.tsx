@@ -36,6 +36,7 @@ export function ContactForm({ emailAddress }: { emailAddress: string }) {
           className="w-full rounded-full border border-dashed border-brand/30 bg-[#f4efe4] px-5 py-3 text-sm text-foreground focus:border-brand focus:outline-none"
           id="contact-name"
           name="name"
+          placeholder="e.g. Anjana Tinush"
           required
           type="text"
         />
@@ -50,6 +51,7 @@ export function ContactForm({ emailAddress }: { emailAddress: string }) {
           className="w-full rounded-full border border-dashed border-brand/30 bg-[#f4efe4] px-5 py-3 text-sm text-foreground focus:border-brand focus:outline-none"
           id="contact-email"
           name="email"
+          placeholder="you@example.com"
           required
           type="email"
         />
@@ -63,6 +65,7 @@ export function ContactForm({ emailAddress }: { emailAddress: string }) {
           className="w-full rounded-2xl border border-dashed border-brand/30 bg-[#f4efe4] px-5 py-3.5 text-sm text-foreground focus:border-brand focus:outline-none"
           id="contact-message"
           name="message"
+          placeholder="Tell us how we can help..."
           required
           rows={4}
         />

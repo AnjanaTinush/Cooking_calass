@@ -5,6 +5,7 @@ import { getLocationLabel } from "@/data/business";
 import { cookingClasses } from "@/data/classes";
 import {
   DAILY_SESSIONS,
+  MAX_BOOKING_GUESTS,
   MIN_BOOKING_GUESTS,
   PRICE_PER_GUEST,
 } from "@/data/timetable";
@@ -24,14 +25,16 @@ export const metadata: Metadata = {
 
 const sessionHighlights = {
   lunch: [
-    "Optional local market walk at 8:45 AM",
-    "Hands-on rice, 4 vegetable curries & coconut sambol",
-    "Sit-down lunch with papadam & dessert",
+    "$30 USD per person · 2 to 8 guests · No hidden charges",
+    "Tea or coffee, mineral water & all provisions included",
+    "Cook Rice (Red or White), 6 Vegetable Curries, Chicken or Fish Curry, Coconut Sambol, Papadam & Traditional Dessert",
+    "Enjoy your handmade lunch & receive all recipes by email",
   ],
   dinner: [
-    "Traditional clay-pot curry preparation",
-    "Spice roasting & grinding from scratch",
-    "Candlelit family-style dinner",
+    "$30 USD per person · 2 to 8 guests · No hidden charges",
+    "Tea or coffee, mineral water & all provisions included",
+    "Cook Rice (Red or White), 6 Vegetable Curries, Chicken or Fish Curry, Coconut Sambol, Papadam & Traditional Dessert",
+    "Enjoy your handmade dinner & receive all recipes by email",
   ],
 };
 
@@ -70,8 +73,7 @@ export default function TimetablePage() {
           </h1>
           <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-white/85 sm:text-base">
             Daily hands-on cooking sessions in {townLabel}. Choose a lunch or
-            dinner class for ${PRICE_PER_GUEST} per person, with a minimum of{" "}
-            {MIN_BOOKING_GUESTS} guests.
+            dinner class for ${PRICE_PER_GUEST} USD per person ({MIN_BOOKING_GUESTS}–{MAX_BOOKING_GUESTS} guests, no hidden charges).
           </p>
           <p className="mt-5 text-xs font-medium tracking-wide text-white/80 sm:text-sm">
             <Link href="/" className="hover:text-white hover:underline">
@@ -246,7 +248,7 @@ export default function TimetablePage() {
 
           <p className="mt-5 text-xs text-muted">
             Available classes: {cookingClasses.map((c) => c.title).join(" · ")}.
-            Minimum {MIN_BOOKING_GUESTS} guests per booking.
+            {" "}{MIN_BOOKING_GUESTS} to {MAX_BOOKING_GUESTS} guests per booking · No hidden charges · Recipes emailed after class.
           </p>
         </div>
       </section>

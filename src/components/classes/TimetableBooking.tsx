@@ -611,6 +611,7 @@ export function TimetableBooking() {
                       id="booking-name"
                       name="name"
                       onChange={(e) => setName(e.target.value)}
+                      placeholder="e.g. Anjana Tinush"
                       required
                       value={name}
                     />
@@ -621,6 +622,7 @@ export function TimetableBooking() {
                       id="booking-email"
                       name="email"
                       onChange={(e) => setEmail(e.target.value)}
+                      placeholder="you@example.com"
                       required
                       type="email"
                       value={email}
@@ -634,7 +636,7 @@ export function TimetableBooking() {
                     id="booking-phone"
                     name="phone"
                     onChange={(e) => setWhatsappNumber(e.target.value)}
-                    placeholder="+94 ..."
+                    placeholder="+94 77 123 4567"
                     required
                     type="tel"
                     value={whatsappNumber}
@@ -649,7 +651,7 @@ export function TimetableBooking() {
                     id="booking-dietary"
                     name="dietary"
                     onChange={(e) => setDietaryNotes(e.target.value)}
-                    placeholder="Allergies, vegetarian preferences, or spice level..."
+                    placeholder="Allergies, vegetarian preferences, spice level, or anything else..."
                     rows={3}
                     value={dietaryNotes}
                   />

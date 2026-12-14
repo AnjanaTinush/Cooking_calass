@@ -1,6 +1,7 @@
 export type SessionId = "lunch" | "dinner";
 
 export const MIN_BOOKING_GUESTS = 2;
+export const MAX_BOOKING_GUESTS = 8;
 export const PRICE_PER_GUEST = 30;
 
 export type DailySession = {
@@ -16,10 +17,10 @@ export const DAILY_SESSIONS: DailySession[] = [
   {
     id: "lunch",
     name: "Lunch Class",
-    timeLabel: "10:00 AM to 12:00 PM",
+    timeLabel: "10:00 AM to 2:00 PM",
     startHour: 10,
     startMinute: 0,
-    windowLabel: "2-hour session",
+    windowLabel: "3–4 hour session",
   },
   {
     id: "dinner",
@@ -27,7 +28,7 @@ export const DAILY_SESSIONS: DailySession[] = [
     timeLabel: "4:00 PM to 8:00 PM",
     startHour: 16,
     startMinute: 0,
-    windowLabel: "4-hour session",
+    windowLabel: "3–4 hour session",
   },
 ];
 
@@ -52,6 +53,11 @@ export const INCLUDED_ITEMS = [
     title: "Lunch or dinner included",
     detail: "Sit down and enjoy the full meal you cooked at the end of class.",
   },
+  {
+    id: "recipes-emailed",
+    title: "Recipes emailed after class",
+    detail: "All the recipes you learn will be emailed to you upon completion.",
+  },
 ] as const;
 
 export type CookDishItem = {
@@ -72,10 +78,10 @@ export const WHAT_YOULL_COOK: CookDishItem[] = [
     alt: "Sri Lankan steamed rice served with curries",
   },
   {
-    id: "seven-curries",
-    name: "Seven Traditional Vegetable Curries",
+    id: "six-curries",
+    name: "Six Traditional Vegetable Curries",
     description:
-      "A vibrant spread of seasonal vegetable curries—including creamy dhal, tempered beetroot, pumpkin, and okra—slow-cooked in clay pots with fresh coconut milk and curry leaves.",
+      "A vibrant spread of six seasonal vegetable curries—including creamy dhal, tempered beetroot, pumpkin, and okra—slow-cooked in clay pots with fresh coconut milk and curry leaves.",
     image: "/images/home/rise_curry_2.png",
     alt: "Assortment of traditional Sri Lankan vegetable curries in clay pots",
   },

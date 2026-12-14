@@ -129,6 +129,7 @@ export function ReservationForm() {
             id="name"
             name="name"
             onChange={(e) => setName(e.target.value)}
+            placeholder="e.g. Anjana Tinush"
             required
             value={name}
           />
@@ -139,6 +140,7 @@ export function ReservationForm() {
             id="email"
             name="email"
             onChange={(e) => setEmail(e.target.value)}
+            placeholder="you@example.com"
             required
             type="email"
             value={email}
@@ -190,7 +192,7 @@ export function ReservationForm() {
             id="phone"
             name="phone"
             onChange={(e) => setWhatsappNumber(e.target.value)}
-            placeholder="+94 ..."
+            placeholder="+94 77 123 4567"
             required
             type="tel"
             value={whatsappNumber}
@@ -202,6 +204,7 @@ export function ReservationForm() {
               id="message"
               name="message"
               onChange={(e) => setMessage(e.target.value)}
+              placeholder="Allergies, vegetarian preferences, spice level, or anything else..."
               rows={4}
               value={message}
             />
