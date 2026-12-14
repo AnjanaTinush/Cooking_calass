@@ -115,46 +115,19 @@ export function HeroOrbit({ dishes }: { dishes: HomeDish[] }) {
       className="relative flex min-h-screen items-center overflow-hidden pt-20"
       style={{ backgroundColor: siteColors.background }}
     >
-      {/* Left-side green water-wave design background */}
-      <div
+      {/* Subtle cooking-themed background on the right side of the hero */}
+      <Image
         aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 left-0 w-full overflow-hidden lg:w-[55%]"
-      >
-        <svg
-          viewBox="0 0 800 900"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          className="h-full w-full"
-          preserveAspectRatio="none"
-        >
-          <path
-            d="M0 0H540C620 180 480 340 590 520C680 670 540 800 610 900H0V0Z"
-            fill="#35533d"
-            fillOpacity="0.14"
-          />
-          <path
-            d="M0 0H460C530 160 400 320 500 500C590 660 460 790 520 900H0V0Z"
-            fill="#35533d"
-            fillOpacity="0.10"
-          />
-          <path
-            d="M0 0H360C430 190 310 360 400 540C475 690 365 810 415 900H0V0Z"
-            fill="#35533d"
-            fillOpacity="0.08"
-          />
-        </svg>
-      </div>
+        alt=""
+        className="pointer-events-none absolute right-[-90px] top-1/2 hidden h-auto w-[720px] -translate-y-1/2 xl:right-[-70px] xl:w-[780px] lg:block"
+        height={1536}
+        src="/images/home/herobg.png"
+        width={1536}
+      />
 
       {/* Desktop concentric right-side stage: shifted right so top-right & bottom-right corners have zero white space */}
       <div className="pointer-events-none hidden lg:block">
         <div className="absolute right-[-300px] top-1/2 aspect-square w-[900px] -translate-y-1/2 xl:right-[-280px] xl:w-[1000px]">
-          {/* Concentric soft curved backdrop filling top-right and bottom-right corners */}
-          <div
-            aria-hidden="true"
-            className="absolute inset-[9%] rounded-full"
-            style={{ backgroundColor: `${siteColors.brand}0f` }}
-          />
-
           {/* Concentric dashed orbit (left arc only, masked before right side) */}
           <div
             aria-hidden="true"
@@ -262,7 +235,7 @@ export function HeroOrbit({ dishes }: { dishes: HomeDish[] }) {
       </div>
 
       {/* Main Content Container */}
-      <div className="relative z-10 mx-auto grid w-full max-w-7xl gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:py-20">
+      <div className="relative z-10 mx-auto grid w-full max-w-7xl gap-10 px-0 py-12 sm:px-2 sm:py-16 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:px-4 lg:py-20">
         {/* Left Column: Fixed Headline, Description, CTAs, and Controls */}
         <div>
           <p
