@@ -3,6 +3,7 @@ import type {
   ReactNode,
   TextareaHTMLAttributes,
 } from "react";
+import { forwardRef } from "react";
 
 type FieldProps = {
   id: string;
@@ -24,9 +25,11 @@ export function Field({ id, label, children }: FieldProps) {
   );
 }
 
-export function Input(props: InputHTMLAttributes<HTMLInputElement>) {
-  return <input className={controlStyles} {...props} />;
-}
+export const Input = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLInputElement>>(
+  function Input(props, ref) {
+    return <input className={controlStyles} ref={ref} {...props} />;
+  },
+);
 
 export function Textarea(props: TextareaHTMLAttributes<HTMLTextAreaElement>) {
   return <textarea className={controlStyles} {...props} />;

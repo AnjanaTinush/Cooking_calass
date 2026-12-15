@@ -1,4 +1,5 @@
 export type BookingEmailParams = {
+  bookingId?: string;
   guestName: string;
   guestEmail: string;
   whatsappNumber: string;
@@ -13,6 +14,26 @@ export type BookingEmailParams = {
 
 const EMAILJS_ENDPOINT = "https://api.emailjs.com/api/v1.0/email/send";
 
+function describeEmailJsFailure(status: number, responseText: string) {
+  const reason = responseText.trim();
+  const normalizedReason = reason.toLowerCase();
+
+  if (
+    status === 412 &&
+    (normalizedReason.includes("gmail") ||
+      normalizedReason.includes("insufficient authentication scopes") ||
+      normalizedReason.includes("invalid grant"))
+  ) {
+    return `EmailJS cannot authenticate with the connected Gmail service. Reconnect that service in the EmailJS dashboard, then try again. (${reason})`;
+  }
+
+  if (status === 412) {
+    return `EmailJS rejected the connected email service. Check or reconnect the service in the EmailJS dashboard, then try again.${reason ? ` (${reason})` : ""}`;
+  }
+
+  return reason || `EmailJS request failed with status ${status}.`;
+}
+
 export async function sendBookingRequest(params: BookingEmailParams) {
   const serviceId = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID;
   const templateId = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID;
@@ -23,6 +44,9 @@ export async function sendBookingRequest(params: BookingEmailParams) {
   }
 
   const templateParams = {
+    // Matches the booking reference placeholder in the EmailJS template.
+    order_id:
+      params.bookingId ?? `NCC-${Date.now().toString(36).toUpperCase()}`,
     // Descriptive names for the booking template.
     guest_name: params.guestName,
     guest_email: params.guestEmail,
@@ -40,6 +64,7 @@ export async function sendBookingRequest(params: BookingEmailParams) {
     phone: params.whatsappNumber,
     guests: String(params.guestCount),
     date: params.bookingDate,
+    time: params.sessionTime,
     session: `${params.session} (${params.sessionTime})`,
     message: params.dietaryNotes,
     reply_to: params.guestEmail,
@@ -60,8 +85,6 @@ export async function sendBookingRequest(params: BookingEmailParams) {
 
   if (!response.ok) {
     const responseText = (await response.text()).trim();
-    throw new Error(
-      responseText || `EmailJS request failed with status ${response.status}.`,
-    );
+    throw new Error(describeEmailJsFailure(response.status, responseText));
   }
 }

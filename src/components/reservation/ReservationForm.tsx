@@ -5,6 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { Button, buttonStyles } from "@/components/ui/Button";
 import { Field, Input, Textarea } from "@/components/ui/FormFields";
+import { LocationPicker } from "@/components/reservation/LocationPicker";
 import { sendBookingRequest } from "@/lib/emailjs";
 import {
   DAILY_SESSIONS,
@@ -97,6 +98,17 @@ export function ReservationForm() {
       return;
     }
 
+    if (!window.confirm("Send this booking request now?")) return;
+
+    await confirmBooking();
+  }
+
+  async function confirmBooking() {
+    if (!name.trim() || !email.trim() || !whatsappNumber.trim()) {
+      setError("Please complete your name, email, and WhatsApp number first.");
+      return;
+    }
+
     setIsSubmitting(true);
     try {
       await sendBookingRequest({
@@ -107,7 +119,7 @@ export function ReservationForm() {
         bookingDate: formatColomboDateLabel(selectedDate),
         session: selectedSession.name,
         sessionTime: selectedSession.timeLabel,
-        pickupLocation: pickupLocation.trim() || "Not provided",
+        pickupLocation: pickupLocation.trim(),
         dietaryNotes: message.trim() || "None",
         totalAmount: `$${guests * PRICE_PER_GUEST}`,
       });
@@ -148,13 +160,6 @@ export function ReservationForm() {
           >
             Contact Us
           </Link>
-          <Button
-            onClick={() => setSubmitted(false)}
-            type="button"
-            variant="secondary"
-          >
-            Edit Request
-          </Button>
         </div>
       </div>
     );
@@ -243,27 +248,15 @@ export function ReservationForm() {
         </Field>
         <div className="sm:col-span-2">
           <Field id="pickup-location" label="Pickup location (optional)">
-            <div className="flex flex-col gap-2 sm:flex-row">
-              <Input
-                id="pickup-location"
-                name="pickup-location"
-                onChange={(e) => setPickupLocation(e.target.value)}
-                placeholder="Hotel name or Google Maps link"
-                value={pickupLocation}
-              />
-              <Button
-                className="shrink-0"
-                disabled={isLocating}
-                onClick={useCurrentLocation}
-                type="button"
-                variant="secondary"
-              >
-                {isLocating ? "Locating..." : "Use my location"}
-              </Button>
-            </div>
-            <p className="mt-1 text-xs text-muted">
-              Add a hotel name, map link, or use your current location for pickup.
-            </p>
+            <LocationPicker
+              id="pickup-location"
+              isLocating={isLocating}
+              name="pickup-location"
+              onChange={setPickupLocation}
+              onUseCurrentLocation={useCurrentLocation}
+              placeholder="Search for your hotel or pickup location"
+              value={pickupLocation}
+            />
           </Field>
         </div>
         <div className="sm:col-span-2">
@@ -292,7 +285,11 @@ export function ReservationForm() {
       )}
 
       <div className="flex flex-wrap items-center gap-4">
-        <Button disabled={isSubmitting} type="submit">
+        <Button
+          className="w-full sm:w-auto"
+          disabled={isSubmitting}
+          type="submit"
+        >
           {isSubmitting ? "Sending request..." : "Request a Booking"}
         </Button>
         <Link
