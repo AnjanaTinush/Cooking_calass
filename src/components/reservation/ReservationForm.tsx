@@ -5,6 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { Button, buttonStyles } from "@/components/ui/Button";
 import { Field, Input, Textarea } from "@/components/ui/FormFields";
+import { sendBookingRequest } from "@/lib/emailjs";
 import {
   DAILY_SESSIONS,
   formatColomboDateLabel,
@@ -33,6 +34,8 @@ export function ReservationForm() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [whatsappNumber, setWhatsappNumber] = useState("");
+  const [pickupLocation, setPickupLocation] = useState("");
+  const [isLocating, setIsLocating] = useState(false);
   const [message, setMessage] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState("");
@@ -40,6 +43,29 @@ export function ReservationForm() {
 
   const selectedSession =
     DAILY_SESSIONS.find((s) => s.id === sessionId) ?? DAILY_SESSIONS[0];
+
+  function useCurrentLocation() {
+    if (!navigator.geolocation) {
+      setError("Your browser does not support location access.");
+      return;
+    }
+
+    setError("");
+    setIsLocating(true);
+    navigator.geolocation.getCurrentPosition(
+      ({ coords }) => {
+        setPickupLocation(
+          `https://www.google.com/maps/search/?api=1&query=${coords.latitude},${coords.longitude}`,
+        );
+        setIsLocating(false);
+      },
+      () => {
+        setError("We could not access your location. You can enter a hotel name or Google Maps link instead.");
+        setIsLocating(false);
+      },
+      { enableHighAccuracy: true, timeout: 10000 },
+    );
+  }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -72,9 +98,27 @@ export function ReservationForm() {
     }
 
     setIsSubmitting(true);
-    await new Promise((resolve) => window.setTimeout(resolve, 350));
-    setIsSubmitting(false);
-    setSubmitted(true);
+    try {
+      await sendBookingRequest({
+        guestName: name.trim(),
+        guestEmail: email.trim(),
+        whatsappNumber: whatsappNumber.trim(),
+        guestCount: guests,
+        bookingDate: formatColomboDateLabel(selectedDate),
+        session: selectedSession.name,
+        sessionTime: selectedSession.timeLabel,
+        pickupLocation: pickupLocation.trim() || "Not provided",
+        dietaryNotes: message.trim() || "None",
+        totalAmount: `$${guests * PRICE_PER_GUEST}`,
+      });
+      setSubmitted(true);
+    } catch (submissionError) {
+      const reason =
+        submissionError instanceof Error ? submissionError.message : "Unknown EmailJS error.";
+      setError(`We could not send your booking request: ${reason}`);
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   if (submitted) {
@@ -91,12 +135,11 @@ export function ReservationForm() {
           Thank you, {name || "guest"}.
         </h2>
         <p className="text-sm leading-6 text-foreground/85">
-          Your manual request for <strong>{selectedSession.name}</strong> (
+          Your request for <strong>{selectedSession.name}</strong> (
           {selectedSession.timeLabel}, Sri Lanka time) on{" "}
           <strong>{formatColomboDateLabel(selectedDate)}</strong> for{" "}
-          <strong>{guests} guests</strong> has been recorded. Because this
-          starter form is not yet connected to a booking backend, please also
-          contact us directly if you need immediate confirmation.
+          <strong>{guests} guests</strong> has been sent to our kitchen. We
+          will confirm availability with you directly.
         </p>
         <div className="flex flex-wrap gap-3 pt-2">
           <Link
@@ -198,6 +241,31 @@ export function ReservationForm() {
             value={whatsappNumber}
           />
         </Field>
+        <div className="sm:col-span-2">
+          <Field id="pickup-location" label="Pickup location (optional)">
+            <div className="flex flex-col gap-2 sm:flex-row">
+              <Input
+                id="pickup-location"
+                name="pickup-location"
+                onChange={(e) => setPickupLocation(e.target.value)}
+                placeholder="Hotel name or Google Maps link"
+                value={pickupLocation}
+              />
+              <Button
+                className="shrink-0"
+                disabled={isLocating}
+                onClick={useCurrentLocation}
+                type="button"
+                variant="secondary"
+              >
+                {isLocating ? "Locating..." : "Use my location"}
+              </Button>
+            </div>
+            <p className="mt-1 text-xs text-muted">
+              Add a hotel name, map link, or use your current location for pickup.
+            </p>
+          </Field>
+        </div>
         <div className="sm:col-span-2">
           <Field id="message" label="Dietary notes or anything else? (optional)">
             <Textarea

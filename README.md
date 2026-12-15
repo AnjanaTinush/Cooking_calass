@@ -12,12 +12,14 @@ npm install
 npm run dev
 ```
 
-Copy `.env.example` to `.env.local` and set `NEXT_PUBLIC_SITE_URL` to the
-canonical site URL before deploying. It is used to generate metadata, robots,
-and sitemap URLs.
+Copy `.env.example` to `.env.local` and set the site URL, Google Maps key, and
+EmailJS values before deploying. The reservation form sends booking requests
+through EmailJS and includes the guest details, selected lunch or dinner
+session, WhatsApp number, dietary notes, and optional pickup location.
 
-The reservation form is a UI scaffold and does not send or store submissions
-until it is connected to a booking service.
+The EmailJS template can use these variables: `guest_name`, `guest_email`,
+`whatsapp_number`, `guest_count`, `booking_date`, `class_session`,
+`session_time`, `pickup_location`, `dietary_notes`, and `total_amount`.
 
 ## Project structure
 

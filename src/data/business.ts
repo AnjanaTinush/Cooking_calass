@@ -26,7 +26,9 @@ export const businessInfo = {
   // TODO: Supply real photos of the kitchen, host cooking, and food preparation.
   kitchenGallery: [] as GalleryPhoto[],
 
-  whatsappNumber: "94779808899",
+  whatsappNumber: (
+    process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "+94 77 980 8899"
+  ).replace(/\D/g, ""),
   email: "Negombocookingclass@gmail.com",
 
   // TODO: Supply verified full street address.

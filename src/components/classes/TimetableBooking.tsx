@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRef, useState, useSyncExternalStore, type FormEvent } from "react";
 import { Button, buttonStyles } from "@/components/ui/Button";
 import { Field, Input, Textarea } from "@/components/ui/FormFields";
+import { sendBookingRequest } from "@/lib/emailjs";
 import { siteColors } from "@/data/colors";
 import {
   addDaysToDateKey,
@@ -104,6 +105,8 @@ export function TimetableBooking() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [whatsappNumber, setWhatsappNumber] = useState("");
+  const [pickupLocation, setPickupLocation] = useState("");
+  const [isLocating, setIsLocating] = useState(false);
   const [dietaryNotes, setDietaryNotes] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
@@ -194,6 +197,29 @@ export function TimetableBooking() {
     }, 50);
   }
 
+  function useCurrentLocation() {
+    if (!navigator.geolocation) {
+      setErrorMessage("Your browser does not support location access.");
+      return;
+    }
+
+    setErrorMessage("");
+    setIsLocating(true);
+    navigator.geolocation.getCurrentPosition(
+      ({ coords }) => {
+        setPickupLocation(
+          `https://www.google.com/maps/search/?api=1&query=${coords.latitude},${coords.longitude}`,
+        );
+        setIsLocating(false);
+      },
+      () => {
+        setErrorMessage("We could not access your location. You can enter a hotel name or Google Maps link instead.");
+        setIsLocating(false);
+      },
+      { enableHighAccuracy: true, timeout: 10000 },
+    );
+  }
+
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setErrorMessage("");
@@ -232,17 +258,34 @@ export function TimetableBooking() {
     }
 
     setIsSubmitting(true);
-    // Brief feedback delay for clear loading state on manual request
-    await new Promise((resolve) => window.setTimeout(resolve, 350));
-    setIsSubmitting(false);
+    try {
+      await sendBookingRequest({
+        guestName: name.trim(),
+        guestEmail: email.trim(),
+        whatsappNumber: whatsappNumber.trim(),
+        guestCount: guests,
+        bookingDate: formatColomboDateLabel(selectedDateKey),
+        session: selectedSession.name,
+        sessionTime: selectedSession.timeLabel,
+        pickupLocation: pickupLocation.trim() || "Not provided",
+        dietaryNotes: dietaryNotes.trim() || "None",
+        totalAmount: `$${guests * PRICE_PER_GUEST}`,
+      });
 
-    setSubmittedRequest({
-      dateLabel: formatColomboDateLabel(selectedDateKey),
-      sessionName: selectedSession.name,
-      sessionTime: selectedSession.timeLabel,
-      guests,
-      name: name.trim(),
-    });
+      setSubmittedRequest({
+        dateLabel: formatColomboDateLabel(selectedDateKey),
+        sessionName: selectedSession.name,
+        sessionTime: selectedSession.timeLabel,
+        guests,
+        name: name.trim(),
+      });
+    } catch (submissionError) {
+      const reason =
+        submissionError instanceof Error ? submissionError.message : "Unknown EmailJS error.";
+      setErrorMessage(`We could not send your booking request: ${reason}`);
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   return (
@@ -575,9 +618,8 @@ export function TimetableBooking() {
                   <strong>{submittedRequest.dateLabel}</strong> (
                   {submittedRequest.sessionTime}, Sri Lanka time) for{" "}
                   <strong>{submittedRequest.guests} guests</strong>. Because
-                  this starter form is not yet connected to a live booking
-                  service, please also reach out via our contact page if you
-                  need immediate confirmation.
+                  We will confirm availability with you directly. If you need
+                  immediate help, please contact us on WhatsApp.
                 </p>
                 <div className="mt-5 flex flex-wrap gap-3">
                   <Link
@@ -641,6 +683,33 @@ export function TimetableBooking() {
                     type="tel"
                     value={whatsappNumber}
                   />
+                </Field>
+
+                <Field
+                  id="booking-pickup-location"
+                  label="Pickup location (optional)"
+                >
+                  <div className="flex flex-col gap-2 sm:flex-row">
+                    <Input
+                      id="booking-pickup-location"
+                      name="pickup-location"
+                      onChange={(e) => setPickupLocation(e.target.value)}
+                      placeholder="Hotel name or Google Maps link"
+                      value={pickupLocation}
+                    />
+                    <Button
+                      className="shrink-0"
+                      disabled={isLocating}
+                      onClick={useCurrentLocation}
+                      type="button"
+                      variant="secondary"
+                    >
+                      {isLocating ? "Locating..." : "Use my location"}
+                    </Button>
+                  </div>
+                  <p className="mt-1 text-xs text-muted">
+                    Add a hotel name, map link, or use your current location for pickup.
+                  </p>
                 </Field>
 
                 <Field
