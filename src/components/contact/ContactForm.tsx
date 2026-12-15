@@ -1,30 +1,87 @@
 "use client";
 
 import type { FormEvent } from "react";
+import { useState } from "react";
+import { Button } from "@/components/ui/Button";
+import { sendContactMessage } from "@/lib/emailjs";
+import { businessInfo } from "@/data/business";
 
-export function ContactForm({ emailAddress }: { emailAddress: string }) {
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+export function ContactForm() {
+  const [isSending, setIsSending] = useState(false);
+  const [statusMessage, setStatusMessage] = useState("");
+  const [errorMessage, setErrorMessage] = useState("");
+
+  function readContactDetails(form: HTMLFormElement) {
+    const details = new FormData(form);
+    return {
+      name: String(details.get("name") ?? "").trim(),
+      email: String(details.get("email") ?? "").trim(),
+      whatsappNumber: String(details.get("whatsapp") ?? "").trim(),
+      message: String(details.get("message") ?? "").trim(),
+    };
+  }
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const details = new FormData(event.currentTarget);
-    const name = String(details.get("name") ?? "").trim();
-    const email = String(details.get("email") ?? "").trim();
-    const message = String(details.get("message") ?? "").trim();
+    const form = event.currentTarget;
+    const details = readContactDetails(form);
 
-    if (!name || !email || !message) return;
+    setStatusMessage("");
+    setErrorMessage("");
 
-    const subject = encodeURIComponent("Negombo Cooking Class inquiry");
-    const body = encodeURIComponent(
-      `Name: ${name}\r\nEmail: ${email}\r\n\r\n${message.replace(/\r?\n/g, "\r\n")}`,
-    );
-    window.location.href = `mailto:${emailAddress}?subject=${subject}&body=${body}`;
+    if (!details.name || !details.email || !details.whatsappNumber || !details.message) {
+      setErrorMessage("Please complete your name, email, WhatsApp number, and message.");
+      return;
+    }
+
+    if (!window.confirm("Send this contact message now?")) return;
+
+    setIsSending(true);
+    try {
+      await sendContactMessage(details);
+      setStatusMessage("Your message has been sent. We will get back to you soon.");
+      form.reset();
+    } catch (error) {
+      setErrorMessage(
+        error instanceof Error ? error.message : "We could not send your message.",
+      );
+    } finally {
+      setIsSending(false);
+    }
+  }
+
+  function handleWhatsApp(event: React.MouseEvent<HTMLButtonElement>) {
+    const form = event.currentTarget.form;
+    if (!form) return;
+
+    const details = readContactDetails(form);
+    setStatusMessage("");
+    setErrorMessage("");
+
+    if (!details.name || !details.whatsappNumber || !details.message) {
+      setErrorMessage("Please complete your name, WhatsApp number, and message first.");
+      return;
+    }
+
+    if (!window.confirm("Continue to WhatsApp with this message?")) return;
+
+    const whatsappMessage = [
+      "Hello Negombo Cooking Class,",
+      "",
+      `Name: ${details.name}`,
+      `Email: ${details.email || "Not provided"}`,
+      `WhatsApp: ${details.whatsappNumber}`,
+      "",
+      details.message,
+    ].join("\n");
+
+    const whatsappUrl = `https://wa.me/${businessInfo.whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`;
+    window.open(whatsappUrl, "_blank", "noopener,noreferrer");
   }
 
   return (
     <form
-      action={`mailto:${emailAddress}`}
       className="mt-6 space-y-5 rounded-3xl border border-brand/10 bg-white p-6 shadow-[0_12px_40px_rgba(36,49,39,0.08)] sm:p-8"
-      encType="text/plain"
-      method="post"
       onSubmit={handleSubmit}
     >
       <div>
@@ -52,8 +109,21 @@ export function ContactForm({ emailAddress }: { emailAddress: string }) {
           id="contact-email"
           name="email"
           placeholder="you@example.com"
-          required
           type="email"
+        />
+      </div>
+
+      <div>
+        <label className="mb-2 block text-sm font-semibold text-foreground" htmlFor="contact-whatsapp">
+          WhatsApp number
+        </label>
+        <input
+          autoComplete="tel"
+          className="w-full rounded-full border border-dashed border-brand/30 bg-[#f4efe4] px-5 py-3 text-sm text-foreground focus:border-brand focus:outline-none"
+          id="contact-whatsapp"
+          name="whatsapp"
+          placeholder="+94 77 123 4567"
+          type="tel"
         />
       </div>
 
@@ -66,17 +136,34 @@ export function ContactForm({ emailAddress }: { emailAddress: string }) {
           id="contact-message"
           name="message"
           placeholder="Tell us how we can help..."
-          required
           rows={4}
         />
       </div>
 
-      <button
-        className="rounded-full bg-accent px-8 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#b56a36]"
-        type="submit"
-      >
-        Open Email Draft
-      </button>
+      {statusMessage && (
+        <p aria-live="polite" className="text-sm font-medium text-brand" role="status">
+          {statusMessage}
+        </p>
+      )}
+      {errorMessage && (
+        <p aria-live="assertive" className="text-sm font-medium text-red-700" role="alert">
+          {errorMessage}
+        </p>
+      )}
+
+      <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+        <Button className="w-full sm:w-auto" disabled={isSending} type="submit">
+          {isSending ? "Sending message..." : "Send Message"}
+        </Button>
+        <Button
+          className="w-full border-transparent bg-[#25D366] text-white hover:bg-[#1ebe5d] sm:w-auto"
+          disabled={isSending}
+          onClick={handleWhatsApp}
+          type="button"
+        >
+          Message on WhatsApp
+        </Button>
+      </div>
     </form>
   );
 }

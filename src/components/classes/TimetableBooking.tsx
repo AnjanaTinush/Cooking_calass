@@ -7,6 +7,7 @@ import { Field, Input, Textarea } from "@/components/ui/FormFields";
 import { LocationPicker } from "@/components/reservation/LocationPicker";
 import { sendBookingRequest } from "@/lib/emailjs";
 import { siteColors } from "@/data/colors";
+import { businessInfo } from "@/data/business";
 import {
   addDaysToDateKey,
   DAILY_SESSIONS,
@@ -206,15 +207,14 @@ export function TimetableBooking() {
     );
   }
 
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
+  function validateBookingRequest(requireEmail: boolean) {
     setErrorMessage("");
 
     const latestColomboNow = getColomboNowParts();
 
     if (!selectedDateKey || selectedDateKey < latestColomboNow.dateKey) {
       setErrorMessage("Please select today or a future date in Sri Lanka time.");
-      return;
+      return false;
     }
 
     if (
@@ -223,29 +223,67 @@ export function TimetableBooking() {
       setErrorMessage(
         "The selected session has already started in Sri Lanka time. Please choose another session or date.",
       );
-      return;
+      return false;
     }
 
     if (guests < MIN_BOOKING_GUESTS) {
       setErrorMessage(
         `A minimum of ${MIN_BOOKING_GUESTS} guests is required for a class booking.`,
       );
-      return;
+      return false;
     }
 
-    if (!name.trim() || !email.trim()) {
-      setErrorMessage("Please enter your name and email address.");
-      return;
+    if (!name.trim()) {
+      setErrorMessage("Please enter your name.");
+      return false;
+    }
+
+    if (requireEmail && !email.trim()) {
+      setErrorMessage("Please enter your email address for email booking.");
+      return false;
     }
 
     if (!whatsappNumber.trim()) {
       setErrorMessage("Please enter your WhatsApp number.");
-      return;
+      return false;
     }
 
+    return true;
+  }
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+
+    if (!validateBookingRequest(true)) return;
     if (!window.confirm("Send this booking request now?")) return;
 
     await confirmBooking();
+  }
+
+  function handleWhatsAppBooking() {
+    if (!validateBookingRequest(false)) return;
+
+    if (!window.confirm("Continue to WhatsApp with this booking request?")) {
+      return;
+    }
+
+    const bookingMessage = [
+      "Hello, I would like to book a Sri Lankan cooking class.",
+      "",
+      `Name: ${name.trim()}`,
+      `Email: ${email.trim() || "Not provided"}`,
+      `WhatsApp: ${whatsappNumber.trim()}`,
+      `Date: ${formattedSelectedDate}`,
+      `Class: ${selectedSession.name}`,
+      `Time: ${selectedSession.timeLabel} (Sri Lanka time)`,
+      `Guests: ${guests}`,
+      `Pickup location: ${pickupLocation.trim() || "Not provided"}`,
+      `Dietary notes: ${dietaryNotes.trim() || "None"}`,
+      `Total: $${guests * PRICE_PER_GUEST}`,
+    ].join("\n");
+
+    const whatsappUrl = `https://wa.me/${businessInfo.whatsappNumber}?text=${encodeURIComponent(bookingMessage)}`;
+    window.open(whatsappUrl, "_blank", "noopener,noreferrer");
   }
 
   async function confirmBooking() {
@@ -691,13 +729,21 @@ export function TimetableBooking() {
                   </p>
                 )}
 
-                <div className="flex flex-wrap items-center gap-3 pt-1">
+                <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:flex-wrap">
                   <Button
                     className="w-full sm:w-auto"
                     disabled={isSubmitting || Boolean(isSelectedSessionDisabled)}
                     type="submit"
                   >
-                    {isSubmitting ? "Sending request..." : "Request a Booking"}
+                    {isSubmitting ? "Sending request..." : "Continue with Email"}
+                  </Button>
+                  <Button
+                    className="w-full border-transparent bg-[#25D366] text-white hover:bg-[#1ebe5d] sm:w-auto"
+                    disabled={isSubmitting || Boolean(isSelectedSessionDisabled)}
+                    onClick={handleWhatsAppBooking}
+                    type="button"
+                  >
+                    Continue with WhatsApp
                   </Button>
                 </div>
               </form>

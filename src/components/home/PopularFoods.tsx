@@ -6,6 +6,54 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { buttonStyles } from "@/components/ui/Button";
 import type { HomeDish } from "@/data/dishes";
 
+const galleryLayouts = [
+  { card: "lg:col-span-2 lg:row-span-3", image: "aspect-[4/5]" },
+  { card: "lg:col-span-3 lg:row-span-4", image: "aspect-[4/3]" },
+  { card: "lg:col-span-1 lg:row-span-3", image: "aspect-[5/6]" },
+  { card: "lg:col-span-2 lg:row-span-4", image: "aspect-square" },
+  { card: "lg:col-span-3 lg:row-span-3", image: "aspect-[4/3]" },
+  { card: "lg:col-span-1 lg:row-span-4", image: "aspect-[4/5]" },
+  { card: "lg:col-span-3 lg:row-span-4", image: "aspect-[3/2]" },
+  { card: "lg:col-span-2 lg:row-span-3", image: "aspect-[4/5]" },
+  { card: "lg:col-span-1 lg:row-span-3", image: "aspect-[5/6]" },
+  { card: "lg:col-span-2 lg:row-span-4", image: "aspect-[4/3]" },
+  { card: "lg:col-span-3 lg:row-span-3", image: "aspect-[3/2]" },
+  { card: "lg:col-span-1 lg:row-span-4", image: "aspect-[4/5]" },
+];
+
+const featuredGalleryLayouts = [
+  {
+    card: "lg:col-start-1 lg:col-span-2 lg:row-start-1 lg:row-span-2",
+    image: "aspect-[4/3]",
+  },
+  {
+    card: "lg:col-start-3 lg:col-span-2 lg:row-start-1 lg:row-span-4",
+    image: "aspect-[4/5]",
+  },
+  {
+    card: "lg:col-start-5 lg:col-span-2 lg:row-start-1 lg:row-span-2",
+    image: "aspect-[4/3]",
+  },
+  {
+    card: "lg:col-start-1 lg:col-span-2 lg:row-start-3 lg:row-span-2",
+    image: "aspect-[4/3]",
+  },
+  {
+    card: "lg:col-start-5 lg:col-span-2 lg:row-start-3 lg:row-span-2",
+    image: "aspect-[4/3]",
+  },
+];
+
+function getRandomGalleryLayout(id: string) {
+  let hash = 0;
+
+  for (const character of id) {
+    hash = (hash * 31 + character.charCodeAt(0)) | 0;
+  }
+
+  return galleryLayouts[Math.abs(hash) % galleryLayouts.length];
+}
+
 function subscribeReducedMotion(callback: () => void) {
   const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
   mediaQuery.addEventListener("change", callback);
@@ -17,8 +65,9 @@ function getReducedMotionSnapshot() {
 }
 
 export function PopularFoods({ dishes }: { dishes: HomeDish[] }) {
-  const gridRef = useRef<HTMLDivElement>(null);
+  const galleryRef = useRef<HTMLDivElement>(null);
   const [hasEntered, setHasEntered] = useState(false);
+  const [visibleCount, setVisibleCount] = useState(5);
   const prefersReducedMotion = useSyncExternalStore(
     subscribeReducedMotion,
     getReducedMotionSnapshot,
@@ -28,7 +77,7 @@ export function PopularFoods({ dishes }: { dishes: HomeDish[] }) {
   useEffect(() => {
     if (prefersReducedMotion) return;
 
-    const node = gridRef.current;
+    const node = galleryRef.current;
     if (!node) return;
 
     const observer = new IntersectionObserver(
@@ -69,23 +118,25 @@ export function PopularFoods({ dishes }: { dishes: HomeDish[] }) {
         </div>
 
         <div
-          ref={gridRef}
-          className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4"
+          ref={galleryRef}
+          className="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:auto-rows-[90px] lg:grid-flow-dense lg:grid-cols-6"
         >
-          {dishes.map((dish, index) => {
+          {dishes.slice(0, visibleCount).map((dish, index) => {
             const isVisible = prefersReducedMotion || hasEntered;
+            const layout =
+              featuredGalleryLayouts[index] ?? getRandomGalleryLayout(dish.id);
 
             return (
               <article
                 key={dish.id}
-                className={`flex min-h-[340px] flex-col items-center rounded-3xl border border-brand/10 bg-white p-7 text-center shadow-xs sm:p-8 ${
+                className={`group relative block overflow-hidden rounded-2xl bg-brand shadow-sm lg:mb-0 ${layout.card} ${
                   prefersReducedMotion
                     ? ""
                     : "transition-all duration-700 ease-out"
                 } ${
                   isVisible
-                    ? "translate-x-0 opacity-100"
-                    : "translate-x-8 opacity-0"
+                    ? "translate-y-0 scale-100 opacity-100"
+                    : "translate-y-8 scale-[0.97] opacity-0"
                 }`}
                 style={
                   prefersReducedMotion
@@ -93,33 +144,41 @@ export function PopularFoods({ dishes }: { dishes: HomeDish[] }) {
                     : { transitionDelay: `${index * 110}ms` }
                 }
               >
-                <div className="relative size-40 overflow-hidden rounded-full bg-white sm:size-44">
+                <div
+                  className={`relative w-full ${layout.image} lg:h-full lg:aspect-auto`}
+                >
                   <Image
                     alt={dish.alt}
-                    className="object-cover"
+                    className="object-cover transition duration-700 ease-out group-hover:scale-110"
                     fill
-                    sizes="176px"
+                    sizes="(min-width: 1024px) 33vw, 50vw"
                     src={dish.image}
                   />
                 </div>
-                <h3 className="mt-6 text-xl font-semibold text-brand">
-                  {dish.name}
-                </h3>
-                <p className="mt-2.5 text-sm leading-6 text-muted">
-                  {dish.shortDescription}
-                </p>
               </article>
             );
           })}
         </div>
 
         <div className="mt-10 flex justify-center">
-          <Link
-            className={`${buttonStyles} bg-brand text-white hover:bg-[#294231]`}
-            href="/classes"
-          >
-            View Cooking Classes
-          </Link>
+          {visibleCount < dishes.length ? (
+            <button
+              className={`${buttonStyles} bg-brand text-white hover:bg-[#294231]`}
+              onClick={() =>
+                setVisibleCount((count) => Math.min(count + 5, dishes.length))
+              }
+              type="button"
+            >
+              Load more dishes
+            </button>
+          ) : (
+            <Link
+              className={`${buttonStyles} bg-brand text-white hover:bg-[#294231]`}
+              href="/classes"
+            >
+              View Cooking Classes
+            </Link>
+          )}
         </div>
       </div>
     </section>

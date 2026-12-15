@@ -15,7 +15,7 @@ import {
 import { PopularFoods } from "@/components/home/PopularFoods";
 import { UpcomingClasses } from "@/components/home/UpcomingClasses";
 import { cookingClasses } from "@/data/classes";
-import { heroOrbitDishes, homeDishes } from "@/data/dishes";
+import { heroOrbitDishes, popularFoodDishes } from "@/data/dishes";
 
 export const metadata: Metadata = {
   title: {
@@ -31,7 +31,7 @@ export default function HomePage() {
       <HeroOrbit dishes={heroOrbitDishes} />
       <IntroductionSection />
       <CookingPackagesSection cookingClasses={cookingClasses} />
-      <PopularFoods dishes={homeDishes} />
+      <PopularFoods dishes={popularFoodDishes} />
       <WhyChooseUsSection />
       <ExperienceSection />
       <UpcomingClasses cookingClasses={cookingClasses} />

@@ -12,6 +12,13 @@ export type BookingEmailParams = {
   totalAmount: string;
 };
 
+export type ContactEmailParams = {
+  name: string;
+  email: string;
+  whatsappNumber: string;
+  message: string;
+};
+
 const EMAILJS_ENDPOINT = "https://api.emailjs.com/api/v1.0/email/send";
 
 function describeEmailJsFailure(status: number, responseText: string) {
@@ -68,6 +75,43 @@ export async function sendBookingRequest(params: BookingEmailParams) {
     session: `${params.session} (${params.sessionTime})`,
     message: params.dietaryNotes,
     reply_to: params.guestEmail,
+  };
+
+  const response = await fetch(EMAILJS_ENDPOINT, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      service_id: serviceId,
+      template_id: templateId,
+      user_id: publicKey,
+      template_params: templateParams,
+    }),
+  });
+
+  if (!response.ok) {
+    const responseText = (await response.text()).trim();
+    throw new Error(describeEmailJsFailure(response.status, responseText));
+  }
+}
+
+export async function sendContactMessage(params: ContactEmailParams) {
+  const serviceId = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID;
+  const templateId = process.env.NEXT_PUBLIC_EMAILJS_CONTACT_TEMPLATE_ID;
+  const publicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY;
+
+  if (!serviceId || !templateId || !publicKey) {
+    throw new Error("Contact email service is not configured.");
+  }
+
+  const templateParams = {
+    name: params.name,
+    email: params.email,
+    whatsapp: params.whatsappNumber,
+    whatsapp_number: params.whatsappNumber,
+    message: params.message,
+    reply_to: params.email,
   };
 
   const response = await fetch(EMAILJS_ENDPOINT, {

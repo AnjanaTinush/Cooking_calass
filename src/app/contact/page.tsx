@@ -219,7 +219,7 @@ export default function ContactPage() {
             <h2 className="text-3xl font-bold tracking-tight text-brand sm:text-4xl">
               Email the Kitchen
             </h2>
-            <ContactForm emailAddress={businessInfo.email} />
+            <ContactForm />
           </div>
         </div>
       </section>
