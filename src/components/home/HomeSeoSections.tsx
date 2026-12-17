@@ -102,7 +102,7 @@ export function CookingPackagesSection({
                 <div className="mt-6 flex items-center gap-3 pt-4 border-t border-brand/10">
                   <Link
                     className={`${buttonStyles} flex-1 bg-brand text-center text-white hover:bg-[#294231]`}
-                    href={`/reserve?class=${pkg.slug}`}
+                    href="/classes"
                   >
                     Book Class
                   </Link>
@@ -454,7 +454,7 @@ export function FinalCtaSection() {
           <div className="mt-7 flex justify-center">
             <Link
               className={`${buttonStyles} bg-brand text-white hover:bg-[#294231]`}
-              href="/reserve"
+              href="/classes"
             >
               Reserve Your Cooking Class
             </Link>

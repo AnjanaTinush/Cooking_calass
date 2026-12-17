@@ -62,7 +62,7 @@ export default async function ClassDetailPage({
       </div>
       <Link
         className="mt-8 inline-flex rounded-full bg-brand px-5 py-3 font-semibold text-white hover:bg-[#294231]"
-        href="/reserve"
+        href="/classes"
       >
         Ask about this class
       </Link>

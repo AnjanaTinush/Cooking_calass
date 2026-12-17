@@ -175,7 +175,7 @@ export default function TimetablePage() {
 
                 <div className="mt-7">
                   <Link
-                    href={`/reserve?session=${session.id}`}
+                    href="/classes"
                     className={`inline-flex w-full items-center justify-center rounded-full px-5 py-2.5 text-xs font-semibold transition-colors ${
                       featured
                         ? "bg-white text-brand hover:bg-[#f4efe4]"
@@ -210,7 +210,7 @@ export default function TimetablePage() {
               </h2>
             </div>
             <Link
-              href="/reserve"
+              href="/classes"
               className="rounded-full bg-accent px-6 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#b56a36]"
             >
               Book a Class

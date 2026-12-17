@@ -13,7 +13,7 @@ const quickLinks = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About" },
   { href: "/classes", label: "Timetable" },
-  { href: "/reserve", label: "Request a Booking" },
+  { href: "/classes", label: "Book a Class" },
   { href: "/contact", label: "Contact Us" },
 ];
 

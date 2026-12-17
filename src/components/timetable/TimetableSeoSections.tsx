@@ -101,7 +101,7 @@ export function TimetableSeoSections({
                   <div className="mt-6 pt-4 border-t border-brand/10">
                     <Link
                       className={`${buttonStyles} w-full bg-brand text-center text-white hover:bg-[#294231]`}
-                      href={`/reserve?class=${pkg.slug}`}
+                      href="/classes"
                     >
                       Book Now
                     </Link>
@@ -261,7 +261,7 @@ export function TimetableSeoSections({
             <div className="mt-7 flex justify-center">
               <Link
                 className={`${buttonStyles} bg-brand text-white hover:bg-[#294231]`}
-                href="/reserve"
+                href="/classes"
               >
                 Book Now
               </Link>

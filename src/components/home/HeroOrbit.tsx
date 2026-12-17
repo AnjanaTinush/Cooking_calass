@@ -249,7 +249,7 @@ export function HeroOrbit({ dishes }: { dishes: HomeDish[] }) {
           <div className="mt-6 flex flex-wrap gap-3">
             <Link
               className={`${buttonStyles} bg-brand text-white hover:bg-[#294231]`}
-              href="/reserve"
+              href="/classes"
             >
               Book Now
             </Link>
