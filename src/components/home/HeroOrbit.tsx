@@ -67,17 +67,7 @@ export function HeroOrbit({ dishes }: { dishes: HomeDish[] }) {
     return () => observer.disconnect();
   }, []);
 
-  useEffect(() => {
-    if (isPaused || !isInView || !isTabVisible || count <= 1) {
-      return;
-    }
-
-    const timer = window.setInterval(() => {
-      setStep((prev) => prev + 1);
-    }, AUTOPLAY_INTERVAL_MS);
-
-    return () => window.clearInterval(timer);
-  }, [isPaused, isInView, isTabVisible, count]);
+  // Autoplay animation disabled so the hero section remains static on load.
 
   const handleNext = useCallback(() => {
     setStep((prev) => prev + 1);
@@ -112,7 +102,7 @@ export function HeroOrbit({ dishes }: { dishes: HomeDish[] }) {
     <section
       ref={sectionRef}
       aria-label="Sri Lankan cooking class introduction"
-      className="relative flex min-h-screen items-center overflow-hidden pt-20"
+      className="relative flex min-h-[100dvh] items-center overflow-hidden pt-20"
       style={{ backgroundColor: siteColors.background }}
     >
       {/* Subtle cooking-themed background on the right side of the hero */}
@@ -235,7 +225,7 @@ export function HeroOrbit({ dishes }: { dishes: HomeDish[] }) {
       </div>
 
       {/* Main Content Container */}
-      <div className="relative z-10 mx-auto grid w-full max-w-7xl gap-10 px-0 py-12 sm:px-2 sm:py-16 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:px-4 lg:py-20">
+      <div className="relative z-10 mx-auto grid w-full max-w-7xl gap-10 px-4 py-10 sm:px-6 sm:py-16 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:px-4 lg:py-20">
         {/* Left Column: Fixed Headline, Description, CTAs, and Controls */}
         <div>
           <p

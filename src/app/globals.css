@@ -25,8 +25,14 @@
   box-sizing: border-box;
 }
 
+html,
+body {
+  overflow-x: clip;
+}
+
 body {
   min-height: 100vh;
+  min-height: 100dvh;
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-poppins), Arial, Helvetica, sans-serif;
@@ -36,7 +42,7 @@ body {
   scroll-margin-top: 5rem;
 }
 
-@media (prefers-reduced-motion: no-preference) {
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
   /* Next.js can keep the previous page mounted with display: none. */
   html:has(.home-sections:not([style*="display: none"])) {
     scroll-snap-type: y proximity;
