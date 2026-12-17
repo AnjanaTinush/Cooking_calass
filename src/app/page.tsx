@@ -13,7 +13,6 @@ import {
   WhyChooseUsSection,
 } from "@/components/home/HomeSeoSections";
 import { PopularFoods } from "@/components/home/PopularFoods";
-import { UpcomingClasses } from "@/components/home/UpcomingClasses";
 import { cookingClasses } from "@/data/classes";
 import { heroOrbitDishes, popularFoodDishes } from "@/data/dishes";
 
@@ -34,7 +33,6 @@ export default function HomePage() {
       <PopularFoods dishes={popularFoodDishes} />
       <WhyChooseUsSection />
       <ExperienceSection />
-      <UpcomingClasses cookingClasses={cookingClasses} />
       <PhotoGallerySection />
       <ReviewsSection />
       <LocationSection />

@@ -344,8 +344,8 @@ export function LocationSection() {
             International Airport (CMB).
           </p>
           <ul className="mt-4 space-y-2 text-sm text-foreground/85">
-            <li>• 5–10 mins from Negombo Beach hotels &amp; guesthouses</li>
-            <li>• 20 mins from Colombo International Airport (CMB)</li>
+            <li>• 20 mins from Negombo Beach hotels &amp; guesthouses</li>
+            <li>• 5–10 mins from Colombo International Airport (CMB)</li>
             <li>• Tuk-tuk &amp; taxi drop-off right at our gate</li>
           </ul>
           <div className="mt-6">

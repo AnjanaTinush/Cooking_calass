@@ -67,8 +67,8 @@ export function ContactSeoSections() {
                 How to Reach Our Cooking Class
               </h2>
               <ul className="mt-3 space-y-2 text-sm leading-6 text-muted">
-                <li>• 20 mins from Colombo Airport (CMB) — ideal if you&apos;re looking for a cooking class near Negombo Airport</li>
-                <li>• 5–10 mins from Negombo Beach hotels</li>
+                <li>• 5–10 mins from Colombo Airport (CMB) — ideal if you&apos;re looking for a cooking class near Negombo Airport</li>
+                <li>• 20 mins from Negombo Beach hotels</li>
                 <li>• 10 mins from Negombo city &amp; lagoon</li>
               </ul>
             </div>

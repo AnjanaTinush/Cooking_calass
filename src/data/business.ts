@@ -29,7 +29,7 @@ export const businessInfo = {
   whatsappNumber: (
     process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "+94 77 980 8899"
   ).replace(/\D/g, ""),
-  email: "Negombocookingclass@gmail.com",
+  email: "negombocookingclass@gmail.com",
 
   // TODO: Supply verified full street address.
   address: null as string | null,

@@ -1,3 +1,4 @@
+
 {
   "hosting": {
     "public": "out",
@@ -5,6 +6,18 @@
       "firebase.json",
       "**/.*",
       "**/node_modules/**"
+    ],
+    "redirects": [
+      {
+        "source": "/index.php",
+        "destination": "https://negombocookingclass.com/",
+        "type": 301
+      },
+      {
+        "source": "/index",
+        "destination": "https://negombocookingclass.com/",
+        "type": 301
+      }
     ]
   }
 }
