@@ -287,36 +287,51 @@ export function TimetableBooking() {
   }
 
   async function confirmBooking() {
-    setIsSubmitting(true);
-    try {
-      await sendBookingRequest({
-        guestName: name.trim(),
-        guestEmail: email.trim(),
-        whatsappNumber: whatsappNumber.trim(),
-        guestCount: guests,
-        bookingDate: formatColomboDateLabel(selectedDateKey),
-        session: selectedSession.name,
-        sessionTime: selectedSession.timeLabel,
-        pickupLocation: pickupLocation.trim(),
-        dietaryNotes: dietaryNotes.trim() || "None",
-        totalAmount: `$${guests * PRICE_PER_GUEST}`,
-      });
+  setIsSubmitting(true);
 
-      setSubmittedRequest({
-        dateLabel: formatColomboDateLabel(selectedDateKey),
-        sessionName: selectedSession.name,
-        sessionTime: selectedSession.timeLabel,
-        guests,
-        name: name.trim(),
+  try {
+    await sendBookingRequest({
+      guestName: name.trim(),
+      guestEmail: email.trim(),
+      whatsappNumber: whatsappNumber.trim(),
+      guestCount: guests,
+      bookingDate: formatColomboDateLabel(selectedDateKey),
+      session: selectedSession.name,
+      sessionTime: selectedSession.timeLabel,
+      pickupLocation: pickupLocation.trim(),
+      dietaryNotes: dietaryNotes.trim() || "None",
+      totalAmount: `$${guests * PRICE_PER_GUEST}`,
+    });
+
+    // Google Tag Manager - Booking Success Tracking
+    if (typeof window !== "undefined") {
+      window.dataLayer = window.dataLayer || [];
+
+      window.dataLayer.push({
+        event: "booking_success",
       });
-    } catch (submissionError) {
-      const reason =
-        submissionError instanceof Error ? submissionError.message : "Unknown EmailJS error.";
-      setErrorMessage(`We could not send your booking request: ${reason}`);
-    } finally {
-      setIsSubmitting(false);
     }
+
+    setSubmittedRequest({
+      dateLabel: formatColomboDateLabel(selectedDateKey),
+      sessionName: selectedSession.name,
+      sessionTime: selectedSession.timeLabel,
+      guests,
+      name: name.trim(),
+    });
+  } catch (submissionError) {
+    const reason =
+      submissionError instanceof Error
+        ? submissionError.message
+        : "Unknown EmailJS error.";
+
+    setErrorMessage(
+      `We could not send your booking request: ${reason}`
+    );
+  } finally {
+    setIsSubmitting(false);
   }
+}
 
   return (
     <div className="scroll-mt-24 space-y-12" id="timetable">
