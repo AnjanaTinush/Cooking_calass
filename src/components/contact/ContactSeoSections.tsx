@@ -12,8 +12,8 @@ const contactFaqs: FaqItem[] = [
     a: "Our Sri Lankan cooking experience is located in the Negombo area. Visit our Contact page for our exact address, Google Maps location, and directions to the cooking venue.",
   },
   {
-    q: "Is your cooking class near Bandaranaike International Airport?",
-    a: "Yes! Our cooking class is based in Negombo, just a short drive from Bandaranaike International Airport (CMB), making it an ideal experience on your arrival or departure day.",
+    q: "Is your cooking class near Colombo International Airport?",
+    a: "Yes! Our cooking class is based in Negombo, just a short drive from Colombo International Airport (CMB), making it an ideal experience on your arrival or departure day.",
   },
   {
     q: "Can I attend a cooking class before my flight from Colombo Airport?",
@@ -67,7 +67,7 @@ export function ContactSeoSections() {
                 How to Reach Our Cooking Class
               </h2>
               <ul className="mt-3 space-y-2 text-sm leading-6 text-muted">
-                <li>• 5–10 mins from Colombo Airport (CMB) — ideal if you&apos;re looking for a cooking class near Negombo Airport</li>
+                <li>• 5 mins from Colombo international Airport (CMB) — ideal if you&apos;re looking for a cooking class near Negombo Airport</li>
                 <li>• 20 mins from Negombo Beach hotels</li>
                 <li>• 10 mins from Negombo city &amp; lagoon</li>
               </ul>

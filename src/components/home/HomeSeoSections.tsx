@@ -340,12 +340,12 @@ export function LocationSection() {
           </h2>
           <p className="mt-3 text-base leading-7 text-muted">
             Conveniently located in Negombo, Sri Lanka—just minutes from
-            Negombo Beach, the Negombo Lagoon, and 20 minutes from Bandaranaike
+            Negombo Beach, the Negombo Lagoon, and 20 minutes from colombo
             International Airport (CMB).
           </p>
           <ul className="mt-4 space-y-2 text-sm text-foreground/85">
             <li>• 20 mins from Negombo Beach hotels &amp; guesthouses</li>
-            <li>• 5–10 mins from Colombo International Airport (CMB)</li>
+            <li>• 5 mins from Colombo International Airport (CMB)</li>
             <li>• Tuk-tuk &amp; taxi drop-off right at our gate</li>
           </ul>
           <div className="mt-6">
