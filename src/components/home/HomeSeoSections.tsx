@@ -189,20 +189,20 @@ export function WhyChooseUsSection() {
 
 const galleryPhotos = [
   {
-    src: "/images/home/rice_currt.png",
-    alt: "Traditional Sri Lankan rice and curry spread prepared in Negombo",
+    src: "/images/home/rice_currt.webp",
+    alt: "Plate of rice surrounded by vegetable curries and side dishes",
   },
   {
-    src: "/images/home/sambola.png",
-    alt: "Freshly pounded coconut sambol with lime and chili",
+    src: "/images/home/sambola.webp",
+    alt: "Bowl of orange coconut sambol with a serving spoon",
   },
   {
-    src: "/images/home/batumoju.png",
-    alt: "Authentic Sri Lankan brinjal moju",
+    src: "/images/home/batumoju.webp",
+    alt: "Eggplant moju with sliced chilies and greens in a white bowl",
   },
   {
-    src: "/images/home/chicken.png",
-    alt: "Slow-simmered Sri Lankan chicken curry in clay pot",
+    src: "/images/home/chicken.webp",
+    alt: "Bowl of red chicken curry with herbs and spices",
   },
 ];
 

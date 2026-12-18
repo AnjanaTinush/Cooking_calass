@@ -50,7 +50,7 @@ export function MobileNav({ useWhiteText }: { useWhiteText: boolean }) {
       {isOpen && (
         <nav
           aria-label="Mobile navigation"
-          className="absolute inset-x-0 top-full border-t border-brand/10 bg-background px-6 py-4 shadow-lg"
+          className="absolute inset-x-0 top-full max-h-[calc(100dvh-5rem)] overflow-y-auto border-t border-brand/10 bg-background px-6 py-4 shadow-lg"
           id="mobile-navigation"
         >
           <ul className="mx-auto flex max-w-6xl flex-col gap-1">

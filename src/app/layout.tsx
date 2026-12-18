@@ -1,24 +1,27 @@
 
 import type { Metadata } from "next";
-import { Geist_Mono, Poppins } from "next/font/google";
+import localFont from "next/font/local";
 import { GoogleTagManager } from "@next/third-parties/google";
 
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { WhatsAppFloatingButton } from "@/components/home/WhatsAppFloatingButton";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { siteDescription, siteName, siteUrl } from "@/data/site";
+import { localBusiness, socialMetadata } from "@/lib/seo";
 
 import "./globals.css";
 
-const poppins = Poppins({
+const poppins = localFont({
+  src: [
+    { path: "./fonts/poppins-400.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/poppins-500.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/poppins-600.woff2", weight: "600", style: "normal" },
+    { path: "./fonts/poppins-700.woff2", weight: "700", style: "normal" },
+  ],
   variable: "--font-poppins",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+  display: "swap",
+  adjustFontFallback: "Arial",
 });
 
 // Google Tag Manager Container ID
@@ -31,30 +34,20 @@ export const metadata: Metadata = {
     template: `%s | ${siteName}`,
   },
   description: siteDescription,
-  openGraph: {
-    type: "website",
-    url: siteUrl,
-    siteName,
-    title: siteName,
-    description: siteDescription,
-  },
-  twitter: {
-    card: "summary",
-    title: siteName,
-    description: siteDescription,
-  },
+  ...socialMetadata(siteName, siteDescription, "/"),
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${poppins.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${poppins.variable} h-full antialiased`}
     >
       <body
         className="flex min-h-full flex-col font-sans"
         suppressHydrationWarning
       >
+        <JsonLd data={localBusiness} />
         <Header />
 
         <main className="flex-1">{children}</main>

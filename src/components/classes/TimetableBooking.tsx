@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState, useSyncExternalStore, type FormEvent } from "react";
+import { sendGTMEvent } from "@next/third-parties/google";
 import { Button, buttonStyles } from "@/components/ui/Button";
 import { Field, Input, Textarea } from "@/components/ui/FormFields";
 import { LocationPicker } from "@/components/reservation/LocationPicker";
@@ -304,13 +305,7 @@ export function TimetableBooking() {
     });
 
     // Google Tag Manager - Booking Success Tracking
-    if (typeof window !== "undefined") {
-      window.dataLayer = window.dataLayer || [];
-
-      window.dataLayer.push({
-        event: "booking_success",
-      });
-    }
+    sendGTMEvent({ event: "booking_success" });
 
     setSubmittedRequest({
       dateLabel: formatColomboDateLabel(selectedDateKey),
@@ -354,15 +349,15 @@ export function TimetableBooking() {
 
         <div className="grid gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:items-start">
           {/* Compact Month Calendar */}
-          <div className="rounded-3xl bg-[#f7f8f6] p-5 sm:p-6">
-            <div className="flex items-center justify-between">
+          <div className="min-w-0 rounded-3xl bg-[#f7f8f6] p-3 sm:p-6">
+            <div className="flex items-center justify-between gap-2">
               <h3 className="text-base font-semibold text-brand sm:text-lg">
                 {formatMonthYearLabel(viewYear, viewMonth)}
               </h3>
               <div className="flex items-center gap-2">
                 <button
                   aria-label="Previous month"
-                  className="inline-flex size-10 items-center justify-center rounded-full border border-brand/20 text-brand transition hover:bg-brand/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-40"
+                  className="inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-brand/20 text-brand transition hover:bg-brand/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-40"
                   disabled={!canGoPrevMonth}
                   onClick={handlePrevMonth}
                   type="button"
@@ -371,7 +366,7 @@ export function TimetableBooking() {
                 </button>
                 <button
                   aria-label="Next month"
-                  className="inline-flex size-10 items-center justify-center rounded-full border border-brand/20 text-brand transition hover:bg-brand/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                  className="inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-brand/20 text-brand transition hover:bg-brand/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
                   onClick={handleNextMonth}
                   type="button"
                 >
@@ -382,12 +377,12 @@ export function TimetableBooking() {
 
             <div
               aria-label="Calendar days"
-              className="mt-4 grid grid-cols-7 grid-rows-[auto_repeat(6,2.5rem)] gap-1 text-center sm:grid-rows-[auto_repeat(6,2.75rem)]"
+              className="mt-4 grid grid-cols-7 grid-rows-[auto_repeat(6,2.75rem)] gap-0.5 sm:gap-1 text-center sm:grid-rows-[auto_repeat(6,2.75rem)]"
               role="grid"
             >
               {WEEKDAYS.map((day) => (
                 <div
-                  className="py-2 text-xs font-semibold uppercase tracking-wider text-muted"
+                  className="py-2 text-[11px] font-semibold uppercase sm:text-xs sm:tracking-wider text-muted"
                   key={day}
                   role="columnheader"
                 >
@@ -421,7 +416,7 @@ export function TimetableBooking() {
                   <button
                     aria-label={formatColomboDateLabel(cell.dateKey)}
                     aria-pressed={isSelected}
-                    className={`relative m-auto flex aspect-square w-full max-w-10 items-center justify-center rounded-full text-sm font-medium transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand sm:max-w-11 ${
+                    className={`relative m-auto flex h-11 w-full max-w-11 items-center justify-center rounded-full text-sm font-medium transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand sm:max-w-11 ${
                       isDisabled
                         ? "cursor-not-allowed text-muted/40 line-through"
                         : isSelected
@@ -544,7 +539,7 @@ export function TimetableBooking() {
       {/* SECTION 3: COMPLETE THE BOOKING */}
       <section
         aria-labelledby="complete-booking-heading"
-        className="rounded-3xl bg-[#f7f8f6] p-6 sm:p-8"
+        className="min-w-0 rounded-3xl bg-[#f7f8f6] p-3 sm:p-8"
       >
         <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
           {/* Compact Summary + Guest Count */}
@@ -566,7 +561,7 @@ export function TimetableBooking() {
               submit your request.
             </p>
 
-            <dl className="mt-6 space-y-3 rounded-2xl bg-white p-5 text-sm">
+            <dl className="mt-6 space-y-3 rounded-2xl bg-white p-3 text-sm sm:p-5">
               <div className="flex justify-between gap-4">
                 <dt className="text-muted">Date</dt>
                 <dd className="font-semibold text-brand text-right">
@@ -585,14 +580,14 @@ export function TimetableBooking() {
                   {selectedSession.timeLabel}
                 </dd>
               </div>
-              <div className="flex items-center justify-between gap-4 border-t border-brand/10 pt-3">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-brand/10 pt-3">
                 <dt className="font-medium text-foreground">
                   Guests <span className="text-xs text-muted">(min. {MIN_BOOKING_GUESTS})</span>
                 </dt>
                 <dd className="flex items-center gap-2">
                   <button
                     aria-label="Decrease guest count"
-                    className="inline-flex size-9 items-center justify-center rounded-full border border-brand/25 bg-white font-semibold text-brand transition hover:bg-brand/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-40"
+                    className="inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-brand/25 bg-white font-semibold text-brand transition hover:bg-brand/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-40"
                     disabled={guests <= MIN_BOOKING_GUESTS}
                     onClick={() => handleGuestChange(guests - 1)}
                     type="button"
@@ -601,7 +596,7 @@ export function TimetableBooking() {
                   </button>
                   <input
                     aria-label="Number of guests"
-                    className="w-12 rounded-lg border border-brand/20 bg-white py-1 text-center text-sm font-semibold text-brand focus:border-brand focus:outline-none"
+                    className="h-11 w-12 rounded-lg border border-brand/20 bg-white py-1 text-center text-sm font-semibold text-brand focus:border-brand focus:outline-none"
                     min={MIN_BOOKING_GUESTS}
                     onChange={(e) => handleGuestChange(Number(e.target.value))}
                     type="number"
@@ -609,7 +604,7 @@ export function TimetableBooking() {
                   />
                   <button
                     aria-label="Increase guest count"
-                    className="inline-flex size-9 items-center justify-center rounded-full border border-brand/25 bg-white font-semibold text-brand transition hover:bg-brand/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                    className="inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-brand/25 bg-white font-semibold text-brand transition hover:bg-brand/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
                     onClick={() => handleGuestChange(guests + 1)}
                     type="button"
                   >
@@ -659,14 +654,14 @@ export function TimetableBooking() {
               </div>
             ) : (
               <form
-                className="space-y-4 rounded-2xl bg-white p-5 sm:p-6"
+                className="min-w-0 space-y-4 rounded-2xl bg-white p-3 sm:p-6"
                 onSubmit={handleSubmit}
               >
                 <h3 className="text-lg font-semibold text-brand">
                   Your Details
                 </h3>
 
-                <div className="grid gap-4 sm:grid-cols-2">
+                <div className="grid min-w-0 gap-4 sm:grid-cols-2">
                   <Field id="booking-name" label="Your name">
                     <Input
                       autoComplete="name"

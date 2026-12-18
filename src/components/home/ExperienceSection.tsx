@@ -88,7 +88,7 @@ export function ExperienceSection() {
             className="h-auto w-full rounded-2xl object-cover shadow-sm"
             height={764}
             sizes="(min-width: 1280px) 540px, (min-width: 1024px) 44vw, 90vw"
-            src="/images/home/rise_curry_2.png"
+            src="/images/home/rise_curry_2.webp"
             width={1248}
           />
         </div>

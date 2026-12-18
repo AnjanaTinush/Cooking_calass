@@ -74,7 +74,7 @@ export const WHAT_YOULL_COOK: CookDishItem[] = [
     name: "Fragrant Red or White Rice",
     description:
       "Fluffy, aromatic Sri Lankan heirloom red rice or fragrant white rice steamed to perfection, forming the comforting base for every curry and sambol on your plate.",
-    image: "/images/home/rice_currt.png",
+    image: "/images/home/rice_currt.webp",
     alt: "Sri Lankan steamed rice served with curries",
   },
   {
@@ -82,7 +82,7 @@ export const WHAT_YOULL_COOK: CookDishItem[] = [
     name: "Six Traditional Vegetable Curries",
     description:
       "A vibrant spread of six seasonal vegetable curries—including creamy dhal, tempered beetroot, pumpkin, and okra—slow-cooked in clay pots with fresh coconut milk and curry leaves.",
-    image: "/images/home/rise_curry_2.png",
+    image: "/images/home/rise_curry_2.webp",
     alt: "Assortment of traditional Sri Lankan vegetable curries in clay pots",
   },
   {
@@ -90,7 +90,7 @@ export const WHAT_YOULL_COOK: CookDishItem[] = [
     name: "Sri Lankan Fish or Chicken Curry",
     description:
       "Choose between rich, dark-roasted Sri Lankan chicken curry or tangy southern-style Malu Ambul Thiyal (sour fish curry) simmered with goraka, black pepper, and pandan.",
-    image: "/images/home/chicken.png",
+    image: "/images/home/chicken.webp",
     alt: "Traditional Sri Lankan chicken curry simmered with dark spices",
   },
   {
@@ -98,7 +98,7 @@ export const WHAT_YOULL_COOK: CookDishItem[] = [
     name: "Fresh Pol Sambol (Coconut Sambol)",
     description:
       "Freshly grated coconut hand-pounded on a traditional stone with red chilies, shallots, lime juice, and Maldive fish for a bright, zesty kick.",
-    image: "/images/home/sambola.png",
+    image: "/images/home/sambola.webp",
     alt: "Fresh Sri Lankan coconut sambol in a serving bowl",
   },
   {
@@ -106,7 +106,7 @@ export const WHAT_YOULL_COOK: CookDishItem[] = [
     name: "Brinjal Moju & Crisp Papadam",
     description:
       "Sweet, tangy, caramelized eggplant pickle tempered with mustard seeds and vinegar, served alongside golden, crisp lentil papadams for irresistible crunch.",
-    image: "/images/home/batumoju.png",
+    image: "/images/home/batumoju.webp",
     alt: "Traditional Sri Lankan Brinjal Moju caramelized eggplant dish",
   },
   {
@@ -114,7 +114,7 @@ export const WHAT_YOULL_COOK: CookDishItem[] = [
     name: "Traditional Sri Lankan Dessert",
     description:
       "Finish your feast with a classic local sweet—such as creamy curd with kithul treacle or warm coconut-jaggery treats—paired with a cup of Ceylon tea.",
-    image: "/images/home/rice_currt.png",
+    image: "/images/home/rice_currt.webp",
     alt: "Traditional Sri Lankan meal spread",
   },
 ];
@@ -128,18 +128,18 @@ export type ColomboNowParts = {
   dateKey: string; // YYYY-MM-DD
 };
 
-export function getColomboNowParts(now: Date = new Date()): ColomboNowParts {
-  const formatter = new Intl.DateTimeFormat("en-GB", {
-    timeZone: "Asia/Colombo",
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-    hour: "2-digit",
-    minute: "2-digit",
-    hour12: false,
-  });
+const colomboClockFormatter = new Intl.DateTimeFormat("en-GB", {
+  timeZone: "Asia/Colombo",
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+  hour: "2-digit",
+  minute: "2-digit",
+  hour12: false,
+});
 
-  const parts = formatter.formatToParts(now);
+export function getColomboNowParts(now: Date = new Date()): ColomboNowParts {
+  const parts = colomboClockFormatter.formatToParts(now);
   const map: Record<string, string> = {};
   for (const part of parts) {
     if (part.type !== "literal") {
@@ -179,24 +179,28 @@ export function addDaysToDateKey(dateKey: string, days: number): string {
   );
 }
 
+const colomboDateFormatter = new Intl.DateTimeFormat("en-GB", {
+  timeZone: "Asia/Colombo",
+  weekday: "long",
+  day: "numeric",
+  month: "long",
+});
+
 export function formatColomboDateLabel(dateKey: string): string {
   const [y, m, d] = dateKey.split("-").map(Number);
   const utc = new Date(Date.UTC(y, m - 1, d, 12, 0, 0));
-  return new Intl.DateTimeFormat("en-GB", {
-    timeZone: "Asia/Colombo",
-    weekday: "long",
-    day: "numeric",
-    month: "long",
-  }).format(utc);
+  return colomboDateFormatter.format(utc);
 }
+
+const monthYearFormatter = new Intl.DateTimeFormat("en-GB", {
+  timeZone: "Asia/Colombo",
+  month: "long",
+  year: "numeric",
+});
 
 export function formatMonthYearLabel(year: number, month: number): string {
   const utc = new Date(Date.UTC(year, month - 1, 15, 12, 0, 0));
-  return new Intl.DateTimeFormat("en-GB", {
-    timeZone: "Asia/Colombo",
-    month: "long",
-    year: "numeric",
-  }).format(utc);
+  return monthYearFormatter.format(utc);
 }
 
 export function isSessionDisabledForDate(

@@ -4,11 +4,12 @@ import Link from "next/link";
 import { AboutSeoSections } from "@/components/about/AboutSeoSections";
 import { ClientMomentsFeed } from "@/components/about/ClientMomentsFeed";
 import { businessInfo, getLocationLabel } from "@/data/business";
-import { siteName } from "@/data/site";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { businessId, breadcrumbSchema, socialMetadata } from "@/lib/seo";
 
 const townLabel = getLocationLabel();
 
-const pageTitle = "About Us | Authentic Sri Lankan Cooking Experience in Negombo";
+const pageTitle = "Meet Your Local Cooking Host in Negombo";
 const pageDescription =
   "Meet your local cooking host in Negombo and discover the stories, ingredients and traditions behind authentic Sri Lankan cuisine.";
 
@@ -17,20 +18,7 @@ export const metadata: Metadata = {
     absolute: pageTitle,
   },
   description: pageDescription,
-  alternates: {
-    canonical: "/about",
-  },
-  openGraph: {
-    title: `${pageTitle} | ${siteName}`,
-    description: pageDescription,
-    url: "/about",
-    type: "website",
-  },
-  twitter: {
-    card: "summary",
-    title: `${pageTitle} | ${siteName}`,
-    description: pageDescription,
-  },
+  ...socialMetadata(pageTitle, pageDescription, "/about/"),
 };
 
 export default function AboutPage() {
@@ -39,30 +27,24 @@ export default function AboutPage() {
     "@type": "AboutPage",
     name: pageTitle,
     description: pageDescription,
-    mainEntity: {
-      "@type": "CookingSchool",
-      name: siteName,
-      description: pageDescription,
-      areaServed: townLabel,
-    },
+    mainEntity: { "@id": businessId },
   };
 
   return (
     <div className="bg-white">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <JsonLd data={jsonLd} />
+      <JsonLd data={breadcrumbSchema({ name: "About Us", path: "/about/" })} />
       {/* 1. HERO BANNER */}
       <section
         aria-labelledby="about-hero-heading"
         className="relative overflow-hidden bg-brand pb-16 pt-32 text-center text-white sm:pb-20 sm:pt-40"
       >
         <Image
-          src="/images/home/rise_curry_2.png"
-          alt="Traditional Sri Lankan rice and curry spread"
+          src="/images/home/rise_curry_2.webp"
+          alt=""
           fill
-          priority
+          loading="eager"
+          fetchPriority="high"
           className="object-cover opacity-20"
         />
         <div
@@ -158,8 +140,8 @@ export default function AboutPage() {
             {/* Top image */}
             <div className="relative h-32 w-56 self-start overflow-hidden rounded-2xl border-4 border-white shadow-md sm:h-36 sm:w-64">
               <Image
-                src="/images/home/rice_currt.png"
-                alt="Traditional Sri Lankan rice and curry"
+                src="/images/home/rice_currt.webp"
+                alt="Plate of rice surrounded by vegetable curries and side dishes"
                 fill
                 className="object-cover"
               />
@@ -169,8 +151,8 @@ export default function AboutPage() {
             <div className="relative h-48 w-64 self-center overflow-visible sm:h-52 sm:w-72">
               <div className="relative h-full w-full overflow-hidden rounded-2xl border-4 border-white shadow-lg">
                 <Image
-                  src="/images/home/rise_curry_2.png"
-                  alt="Cooking traditional curries in clay pots"
+                  src="/images/home/rise_curry_2.webp"
+                  alt="Rice and curry served on a banana leaf in a woven basket"
                   fill
                   className="object-cover"
                 />
@@ -200,8 +182,8 @@ export default function AboutPage() {
             {/* Bottom image */}
             <div className="relative h-32 w-56 self-start overflow-hidden rounded-2xl border-4 border-white shadow-md sm:h-36 sm:w-64">
               <Image
-                src="/images/home/sambola.png"
-                alt="Freshly ground coconut sambol"
+                src="/images/home/sambola.webp"
+                alt="Bowl of orange coconut sambol with a serving spoon"
                 fill
                 className="object-cover"
               />
@@ -250,8 +232,8 @@ export default function AboutPage() {
         className="relative overflow-hidden bg-brand py-20 text-center text-white sm:py-24"
       >
         <Image
-          src="/images/home/batumoju.png"
-          alt="Sri Lankan culinary ingredients and dishes"
+          src="/images/home/batumoju.webp"
+          alt=""
           fill
           className="object-cover opacity-20"
         />
@@ -295,8 +277,8 @@ export default function AboutPage() {
           <div className="relative mx-auto w-full max-w-[460px] pb-12">
             <div className="relative h-44 w-56 overflow-hidden rounded-2xl border-4 border-white shadow-md sm:h-48 sm:w-64">
               <Image
-                src="/images/home/chicken.png"
-                alt="Traditional Sri Lankan chicken curry"
+                src="/images/home/chicken.webp"
+                alt="Bowl of red chicken curry with herbs and spices"
                 fill
                 className="object-cover"
               />
@@ -304,8 +286,8 @@ export default function AboutPage() {
 
             <div className="relative -mt-12 ml-auto h-64 w-72 overflow-hidden rounded-2xl border-4 border-white shadow-lg sm:h-72 sm:w-80">
               <Image
-                src="/images/home/batumoju.png"
-                alt="Sri Lankan eggplant moju dish"
+                src="/images/home/batumoju.webp"
+                alt="Eggplant moju with sliced chilies and greens in a white bowl"
                 fill
                 className="object-cover"
               />
@@ -530,21 +512,21 @@ export default function AboutPage() {
               role: "Travelers from Australia",
               quote:
                 "The highlight of our trip! Everything was hands-on, from scraping fresh coconut to cooking curries in clay pots.",
-              avatar: "/images/home/rice_currt.png",
+              avatar: "/images/home/rice_currt.webp",
             },
             {
               name: "Marco Rossi",
               role: "Food Lover from Italy",
               quote:
                 "Warm hospitality and incredible flavors. I finally understand how to balance Sri Lankan spices at home.",
-              avatar: "/images/home/chicken.png",
+              avatar: "/images/home/chicken.webp",
             },
             {
               name: "Chloe Bennett",
               role: "Guest from United Kingdom",
               quote:
                 "Such a welcoming home kitchen. The eggplant moju and coconut sambol were the best dishes we tasted in Sri Lanka.",
-              avatar: "/images/home/sambola.png",
+              avatar: "/images/home/sambola.webp",
             },
           ].map((item) => (
             <article
@@ -554,7 +536,7 @@ export default function AboutPage() {
               <div className="relative h-16 w-16 overflow-hidden rounded-full border-2 border-accent/40">
                 <Image
                   src={item.avatar}
-                  alt={`${item.name} cooking class dish`}
+                  alt=""
                   fill
                   className="object-cover"
                 />
@@ -594,20 +576,20 @@ export default function AboutPage() {
               {
                 name: businessInfo.hostName ?? "Lead Kitchen Host",
                 role: "Traditional Clay-Pot Chef",
-                image: "/images/home/rise_curry_2.png",
-                alt: "Lead kitchen host preparing traditional Sri Lankan curries",
+                image: "/images/home/rise_curry_2.webp",
+                alt: "Rice and curry served on a banana leaf in a woven basket",
               },
               {
                 name: "Spice & Market Guide",
                 role: "Local Produce Specialist",
-                image: "/images/home/batumoju.png",
-                alt: "Fresh Sri Lankan vegetables and spices prepared for class",
+                image: "/images/home/batumoju.webp",
+                alt: "Eggplant moju with sliced chilies and greens in a white bowl",
               },
               {
                 name: "Home Hospitality Team",
                 role: "Guest Experience & Table Host",
-                image: "/images/home/sambola.png",
-                alt: "Freshly ground coconut sambol served in our home kitchen",
+                image: "/images/home/sambola.webp",
+                alt: "Bowl of orange coconut sambol with a serving spoon",
               },
             ].map((chef) => (
               <article

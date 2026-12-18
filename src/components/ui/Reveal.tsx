@@ -67,8 +67,8 @@ export function Reveal({
 
   const motionClass = prefersReducedMotion
     ? ""
-    : `transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-        isVisible ? "translate-x-0 translate-y-0 scale-100 opacity-100" : hiddenTransform
+    : `motion-safe:transition-[transform,opacity] motion-safe:duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        isVisible ? "translate-x-0 translate-y-0 scale-100 opacity-100" : `max-sm:transform-none max-sm:opacity-100 motion-reduce:transform-none motion-reduce:opacity-100 ${hiddenTransform}`
       }`;
 
   return (

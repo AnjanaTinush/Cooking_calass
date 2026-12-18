@@ -18,7 +18,6 @@
   --color-accent: var(--accent);
   --color-muted: var(--muted);
   --font-sans: var(--font-poppins);
-  --font-mono: var(--font-geist-mono);
 }
 
 * {
@@ -56,7 +55,6 @@ body {
   .home-sections > section {
     scroll-margin-top: 5rem;
     scroll-snap-align: start;
-    scroll-snap-stop: always;
   }
 
   body > footer {
@@ -71,4 +69,10 @@ a {
 ::selection {
   background: #e7c7a6;
   color: #243127;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

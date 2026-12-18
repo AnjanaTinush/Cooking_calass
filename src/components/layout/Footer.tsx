@@ -31,7 +31,7 @@ export function Footer() {
 
   return (
     <footer
-      className="mt-8 rounded-t-[2rem] text-white"
+      className="mt-8 rounded-t-[2rem] pb-16 text-white sm:pb-0"
       style={{ backgroundColor: siteColors.brand }}
     >
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-14">
@@ -39,10 +39,10 @@ export function Footer() {
           <div className="min-w-0">
             <Link href="/" aria-label={`${siteName} home`} className="inline-block">
               <Image
-                src="/logo.png"
+                src="/logo.webp"
                 alt={siteName}
-                width={220}
-                height={68}
+                width={440}
+                height={293}
                 className="h-14 w-auto object-contain brightness-0 invert sm:h-16"
               />
             </Link>

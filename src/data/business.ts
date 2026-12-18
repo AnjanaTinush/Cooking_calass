@@ -34,6 +34,10 @@ export const businessInfo = {
   // TODO: Supply verified full street address.
   address: null as string | null,
 
+  // TODO: Supply verified business coordinates and opening hours.
+  coordinates: null as { latitude: number; longitude: number } | null,
+  openingHours: [] as string[],
+
   // TODO: Supply exact meeting point if guests wait/meet the host somewhere specific.
   meetingPoint: null as string | null,
 

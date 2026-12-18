@@ -6,33 +6,22 @@ import { ContactSeoSections } from "@/components/contact/ContactSeoSections";
 import { GoogleMapSection } from "@/components/contact/GoogleMapSection";
 import { businessInfo, getLocationLabel, whatsappHref } from "@/data/business";
 import { siteName } from "@/data/site";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbSchema, socialMetadata } from "@/lib/seo";
 import { DAILY_SESSIONS } from "@/data/timetable";
 
 const townLabel = getLocationLabel();
 
-const pageTitle = "Contact & Location | Negombo Cooking Class, Sri Lanka";
+const pageTitle = "Contact & Book Your Negombo Cooking Class";
 const pageDescription =
-  "Contact Negombo Cooking Class for bookings, directions and special requests. Find our location in Negombo, Sri Lanka, or connect with us on WhatsApp.";
+  "Contact Negombo Cooking Class for bookings, directions, and dietary requests. Find our Negombo kitchen location or message us on WhatsApp.";
 
 export const metadata: Metadata = {
   title: {
     absolute: pageTitle,
   },
   description: pageDescription,
-  alternates: {
-    canonical: "/contact",
-  },
-  openGraph: {
-    title: pageTitle,
-    description: pageDescription,
-    url: "/contact",
-    type: "website",
-  },
-  twitter: {
-    card: "summary",
-    title: pageTitle,
-    description: pageDescription,
-  },
+  ...socialMetadata(pageTitle, pageDescription, "/contact/"),
 };
 
 export default function ContactPage() {
@@ -45,16 +34,18 @@ export default function ContactPage() {
 
   return (
     <div className="bg-background">
+      <JsonLd data={breadcrumbSchema({ name: "Contact Us", path: "/contact/" })} />
       {/* 1. HERO BANNER (Matches About Us style) */}
       <section
         aria-labelledby="contact-hero-heading"
         className="relative overflow-hidden bg-brand pb-16 pt-32 text-center text-white sm:pb-20 sm:pt-40"
       >
         <Image
-          src="/images/home/rice_currt.png"
-          alt="Traditional Sri Lankan rice and curry spread"
+          src="/images/home/rice_currt.webp"
+          alt=""
           fill
-          priority
+          loading="eager"
+          fetchPriority="high"
           className="object-cover opacity-20"
         />
         <div

@@ -2,81 +2,20 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useState } from "react";
 import { buttonStyles } from "@/components/ui/Button";
 import { siteColors } from "@/data/colors";
 import type { HomeDish } from "@/data/dishes";
 
 const ORBIT_RADIUS_PERCENT = 50;
-const AUTOPLAY_INTERVAL_MS = 3000;
 
 export function HeroOrbit({ dishes }: { dishes: HomeDish[] }) {
   const count = dishes.length;
   const angleStep = 360 / count;
 
   const [step, setStep] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
-  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
-  const [isInView, setIsInView] = useState(true);
-  const [isTabVisible, setIsTabVisible] = useState(true);
-
-  const sectionRef = useRef<HTMLElement>(null);
-
   const activeIndex = ((step % count) + count) % count;
   const prevIndex = (((step - 1) % count) + count) % count;
-  const activeDish = dishes[activeIndex];
-
-  useEffect(() => {
-    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const updateMotionPreference = () => {
-      const reduced = mediaQuery.matches;
-      setPrefersReducedMotion(reduced);
-      if (reduced) {
-        setIsPaused(true);
-      }
-    };
-
-    updateMotionPreference();
-    mediaQuery.addEventListener("change", updateMotionPreference);
-    return () => mediaQuery.removeEventListener("change", updateMotionPreference);
-  }, []);
-
-  useEffect(() => {
-    const handleVisibilityChange = () => {
-      setIsTabVisible(!document.hidden);
-    };
-
-    handleVisibilityChange();
-    document.addEventListener("visibilitychange", handleVisibilityChange);
-    return () =>
-      document.removeEventListener("visibilitychange", handleVisibilityChange);
-  }, []);
-
-  useEffect(() => {
-    const node = sectionRef.current;
-    if (!node) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        setIsInView(entry.isIntersecting);
-      },
-      { threshold: 0.15 },
-    );
-
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, []);
-
-  // Autoplay animation disabled so the hero section remains static on load.
-
-  const handleNext = useCallback(() => {
-    setStep((prev) => prev + 1);
-  }, []);
-
-  const handlePrev = useCallback(() => {
-    setStep((prev) => prev - 1);
-  }, []);
-
   const handleSelectDish = useCallback(
     (targetIndex: number) => {
       const current = ((step % count) + count) % count;
@@ -90,17 +29,11 @@ export function HeroOrbit({ dishes }: { dishes: HomeDish[] }) {
     [count, step],
   );
 
-  const orbitTransitionClass = prefersReducedMotion
-    ? "transition-none"
-    : "transition-transform duration-[1400ms] ease-in-out";
-
-  const wheelTransitionClass = prefersReducedMotion
-    ? "transition-none"
-    : "transition-all duration-[1100ms] ease-in-out";
+  const orbitTransitionClass = "motion-safe:transition-transform motion-safe:duration-300 ease-in-out";
+  const wheelTransitionClass = "motion-safe:transition-[transform,opacity] motion-safe:duration-300 ease-in-out";
 
   return (
     <section
-      ref={sectionRef}
       aria-label="Sri Lankan cooking class introduction"
       className="relative flex min-h-[100dvh] items-center overflow-hidden pt-20"
       style={{ backgroundColor: siteColors.background }}
@@ -110,9 +43,9 @@ export function HeroOrbit({ dishes }: { dishes: HomeDish[] }) {
         aria-hidden="true"
         alt=""
         className="pointer-events-none absolute right-[-24px] top-1/2 hidden h-auto w-[720px] -translate-y-1/2 xl:right-[-24px] xl:w-[780px] lg:block"
-        height={1536}
-        src="/images/home/herobg.png"
-        width={1536}
+        height={1254}
+        src="/images/home/herobg.webp"
+        width={1254}
       />
 
       {/* Desktop concentric right-side stage: shifted right so top-right & bottom-right corners have zero white space */}
@@ -150,14 +83,15 @@ export function HeroOrbit({ dishes }: { dishes: HomeDish[] }) {
                     isActive ? "opacity-100" : "pointer-events-none opacity-0"
                   }`}
                   style={{
-                    transform: prefersReducedMotion ? undefined : wheelTransform,
+                    transform: wheelTransform,
                   }}
                 >
                   <Image
                     alt={dish.alt}
                     className="object-cover"
                     fill
-                    priority={index === 0}
+                    loading={index === 0 ? "eager" : "lazy"}
+                    fetchPriority={index === 0 ? "high" : "auto"}
                     sizes="440px"
                     src={dish.image}
                   />
@@ -225,7 +159,7 @@ export function HeroOrbit({ dishes }: { dishes: HomeDish[] }) {
       </div>
 
       {/* Main Content Container */}
-      <div className="relative z-10 mx-auto grid w-full max-w-7xl gap-10 px-4 py-10 sm:px-6 sm:py-16 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:px-4 lg:py-20">
+      <div className="relative z-10 mx-auto grid w-full max-w-7xl gap-6 px-4 py-8 sm:gap-10 sm:px-6 sm:py-16 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:px-4 lg:py-20">
         {/* Left Column: Fixed Headline, Description, CTAs, and Controls */}
         <div>
           <p
@@ -235,7 +169,7 @@ export function HeroOrbit({ dishes }: { dishes: HomeDish[] }) {
             COOK LIKE A LOCAL
           </p>
           <h1
-            className="mt-4 max-w-xl text-4xl font-semibold leading-[1.12] tracking-tight sm:text-5xl lg:text-[3.35rem]"
+            className="mt-4 max-w-xl text-[clamp(2rem,8vw,2.5rem)] font-semibold leading-[1.12] tracking-tight sm:text-5xl lg:text-[3.35rem]"
             style={{ color: siteColors.brand }}
           >
             Authentic Sri Lankan Cooking Class in Negombo
@@ -267,7 +201,7 @@ export function HeroOrbit({ dishes }: { dishes: HomeDish[] }) {
 
         {/* Mobile / Tablet Visual (concentric and kept cleanly inside viewport) */}
         <div className="relative flex items-center justify-center lg:hidden">
-          <div className="relative aspect-square w-[300px] max-w-full sm:w-[390px]">
+          <div className="relative aspect-square w-[268px] max-w-[calc(100%_-_3rem)] sm:w-[390px]">
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 rounded-full border-2 border-dashed"
@@ -299,7 +233,7 @@ export function HeroOrbit({ dishes }: { dishes: HomeDish[] }) {
                   <div
                     key={dish.id}
                     aria-hidden={!isActive}
-                    className={`absolute inset-0 overflow-hidden rounded-full transition-all duration-700 ease-out ${
+                    className={`absolute inset-0 overflow-hidden rounded-full motion-safe:transition-[transform,opacity] motion-safe:duration-300 ease-out ${
                       isActive
                         ? "scale-100 opacity-100"
                         : "pointer-events-none scale-95 opacity-0"
@@ -309,6 +243,8 @@ export function HeroOrbit({ dishes }: { dishes: HomeDish[] }) {
                       alt={dish.alt}
                       className="object-cover"
                       fill
+                      loading={index === 0 ? "eager" : "lazy"}
+                      fetchPriority={index === 0 ? "high" : "auto"}
                       sizes="(min-width: 640px) 260px, 200px"
                       src={dish.image}
                     />

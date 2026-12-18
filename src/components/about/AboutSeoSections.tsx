@@ -157,11 +157,11 @@ export function AboutSeoSections() {
           <Reveal direction="left">
             <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-brand/10 bg-white shadow-xs">
               <Image
-                alt="Inside our traditional Sri Lankan kitchen in Negombo"
+                alt="Plate of rice surrounded by vegetable curries and side dishes"
                 className="object-cover transition-transform duration-500 hover:scale-105"
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
-                src="/images/home/rice_currt.png"
+                src="/images/home/rice_currt.webp"
               />
             </div>
           </Reveal>

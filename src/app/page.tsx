@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { socialMetadata } from "@/lib/seo";
 import { ExperienceSection } from "@/components/home/ExperienceSection";
 import { HeroOrbit } from "@/components/home/HeroOrbit";
 import { HomeSections } from "@/components/home/HomeSections";
@@ -16,12 +17,14 @@ import { PopularFoods } from "@/components/home/PopularFoods";
 import { cookingClasses } from "@/data/classes";
 import { heroOrbitDishes, popularFoodDishes } from "@/data/dishes";
 
+const pageTitle = "Negombo Cooking Class – Authentic Sri Lankan Experience";
+const pageDescription =
+  "Discover authentic Sri Lankan cuisine with a hands-on cooking class in Negombo. Learn traditional recipes and book your local cooking experience.";
+
 export const metadata: Metadata = {
-  title: {
-    absolute: "Sri Lankan Cooking Class in Negombo | Cook Like a Local",
-  },
-  description:
-    "Discover authentic Sri Lankan cooking in Negombo. Learn traditional recipes, explore local spices and enjoy a hands-on cooking experience. Book your class today.",
+  title: { absolute: pageTitle },
+  description: pageDescription,
+  ...socialMetadata(pageTitle, pageDescription, "/"),
 };
 
 export default function HomePage() {

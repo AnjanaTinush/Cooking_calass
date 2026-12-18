@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { cookingClasses } from "@/data/classes";
+import { siteName } from "@/data/site";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbSchema, socialMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
   return cookingClasses.map(({ slug }) => ({ slug }));
@@ -17,6 +20,11 @@ export async function generateMetadata({
     ? {
         title: cookingClass.title,
         description: cookingClass.description,
+        ...socialMetadata(
+          `${cookingClass.title} | ${siteName}`,
+          cookingClass.description,
+          `/classes/${cookingClass.slug}/`,
+        ),
       }
     : { title: "Class not found" };
 }
@@ -33,6 +41,12 @@ export default async function ClassDetailPage({
 
   return (
     <article className="mx-auto max-w-4xl px-6 py-14 sm:py-20">
+      <JsonLd
+        data={breadcrumbSchema(
+          { name: "Cooking Class Timetable", path: "/classes/" },
+          { name: cookingClass.title, path: `/classes/${cookingClass.slug}/` },
+        )}
+      />
       <Link
         className="text-sm font-semibold text-brand underline decoration-brand/30 underline-offset-4"
         href="/classes"

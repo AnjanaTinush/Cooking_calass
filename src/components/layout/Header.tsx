@@ -18,7 +18,7 @@ export function Header() {
   const useWhiteText = pathname !== "/";
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 bg-transparent">
+    <header className={`fixed inset-x-0 top-0 z-50 ${useWhiteText ? "bg-brand" : "bg-background"}`}>
       <div className="mx-auto grid h-20 max-w-7xl grid-cols-[1fr_auto] items-center px-4 sm:px-6 md:grid-cols-[1fr_auto_1fr]">
         <Link
           aria-label={`${siteName} home`}
@@ -28,11 +28,11 @@ export function Header() {
           href="/"
         >
           <Image
-            src="/logo.png"
+            src="/logo.webp"
             alt={siteName}
-            width={220}
-            height={68}
-            priority
+            width={440}
+            height={293}
+            loading="eager"
             className={`h-14 w-auto object-contain sm:h-16 ${
               useWhiteText ? "brightness-0 invert" : ""
             }`}
@@ -41,7 +41,7 @@ export function Header() {
 
         <nav
           aria-label="Main navigation"
-          className="hidden items-center justify-center gap-8 md:flex"
+          className="hidden items-center justify-center gap-4 md:flex lg:gap-8"
         >
           {navLinks.map((link) => (
             <Link

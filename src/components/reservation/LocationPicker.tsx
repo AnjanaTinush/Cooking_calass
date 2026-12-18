@@ -103,6 +103,7 @@ export function LocationPicker({
   const inputRef = useRef<HTMLInputElement>(null);
   const onChangeRef = useRef(onChange);
   const [isMapsReady, setIsMapsReady] = useState(false);
+  const [wantsMaps, setWantsMaps] = useState(false);
   const [mapLink, setMapLink] = useState("");
 
   useEffect(() => {
@@ -110,6 +111,7 @@ export function LocationPicker({
   }, [onChange]);
 
   useEffect(() => {
+    if (!wantsMaps) return;
     let cancelled = false;
     let placeListener: { remove: () => void } | undefined;
 
@@ -148,7 +150,7 @@ export function LocationPicker({
       cancelled = true;
       placeListener?.remove();
     };
-  }, []);
+  }, [wantsMaps]);
 
   function handleChange(nextValue: string) {
     onChange(nextValue);
@@ -162,13 +164,14 @@ export function LocationPicker({
 
   return (
     <div className="space-y-2">
-      <div className="flex flex-col gap-2 sm:flex-row">
+      <div className="flex min-w-0 flex-col gap-2 lg:flex-row lg:items-end">
         <Input
           ref={inputRef}
           id={id}
           list={isMapsReady ? undefined : `${id}-suggestions`}
           name={name}
           onChange={(event) => handleChange(event.target.value)}
+          onFocus={() => setWantsMaps(true)}
           placeholder={placeholder}
           value={value}
         />
@@ -189,6 +192,7 @@ export function LocationPicker({
           {isLocating ? "Locating..." : "Use my location"}
         </Button>
       </div>
+      <div className="min-h-5">
       {value && hasMapUrl && (
         <a
           className="inline-block text-xs font-medium text-brand underline decoration-brand/30 underline-offset-4 hover:decoration-brand"
@@ -199,7 +203,8 @@ export function LocationPicker({
           Open selected location on Google Maps
         </a>
       )}
-      <p className="text-xs text-muted">
+      </div>
+      <p className="min-h-8 text-xs text-muted">
         {isMapsReady
           ? "Start typing to choose a location suggested by Google Maps."
           : "Add a hotel name, map link, or use your current location for pickup."}

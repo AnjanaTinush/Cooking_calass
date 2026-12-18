@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbSchema, socialMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { TimetableSeoSections } from "@/components/timetable/TimetableSeoSections";
 import { getLocationLabel } from "@/data/business";
@@ -12,15 +14,14 @@ import {
 
 const townLabel = getLocationLabel();
 
+const pageTitle = "Cooking Class Schedule & Booking | Negombo Cooking Class";
+const pageDescription =
+  "Explore Sri Lankan cooking class schedules, available sessions, menus and packages in Negombo. Choose your preferred time and reserve your cooking experience.";
+
 export const metadata: Metadata = {
-  title: {
-    absolute: "Cooking Class Schedule & Booking | Negombo Cooking Class",
-  },
-  description:
-    "Explore Sri Lankan cooking class schedules, available sessions, menus and packages in Negombo. Choose your preferred time and reserve your cooking experience.",
-  alternates: {
-    canonical: "/timetable",
-  },
+  title: { absolute: pageTitle },
+  description: pageDescription,
+  ...socialMetadata(pageTitle, pageDescription, "/timetable/"),
 };
 
 const sessionHighlights = {
@@ -51,6 +52,7 @@ const weekdays = [
 export default function TimetablePage() {
   return (
     <div className="bg-white">
+      <JsonLd data={breadcrumbSchema({ name: "Cooking Class Schedule", path: "/timetable/" })} />
       {/* 1. HERO BANNER WITH TORN-PAPER BOTTOM EDGE */}
       <section
         aria-labelledby="timetable-hero-heading"
@@ -196,7 +198,7 @@ export default function TimetablePage() {
         aria-labelledby="weekly-schedule-heading"
         className="mx-auto max-w-6xl px-4 pb-20 sm:px-6 sm:pb-24"
       >
-        <div className="rounded-3xl border border-brand/10 bg-white p-6 shadow-[0_12px_40px_rgba(36,49,39,0.06)] sm:p-8">
+        <div className="min-w-0 rounded-3xl border border-brand/10 bg-white p-3 shadow-[0_12px_40px_rgba(36,49,39,0.06)] sm:p-8">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-accent">
@@ -217,13 +219,13 @@ export default function TimetablePage() {
             </Link>
           </div>
 
-          <div className="mt-6 overflow-x-auto">
-            <table className="w-full min-w-[26rem] border-collapse text-left text-sm">
+          <div className="mt-6">
+            <table className="w-full table-fixed border-collapse text-left text-xs sm:text-sm">
               <thead>
                 <tr className="border-b border-brand/15 text-xs uppercase tracking-wider text-muted">
-                  <th className="py-3 pr-4 font-semibold" scope="col">Day</th>
+                  <th className="py-3 pr-1 font-semibold sm:pr-4" scope="col">Day</th>
                   {DAILY_SESSIONS.map((session) => (
-                    <th className="py-3 pl-4 font-semibold" key={session.id} scope="col">
+                    <th className="py-3 pl-1 font-semibold sm:pl-4" key={session.id} scope="col">
                       {session.name}
                     </th>
                   ))}
@@ -232,11 +234,11 @@ export default function TimetablePage() {
               <tbody className="divide-y divide-brand/10">
                 {weekdays.map((day) => (
                   <tr key={day} className="hover:bg-[#f4efe4]/50">
-                    <th className="py-3.5 pr-4 font-semibold text-brand" scope="row">
+                    <th className="py-3.5 pr-1 font-semibold break-words sm:pr-4 text-brand" scope="row">
                       {day}
                     </th>
                     {DAILY_SESSIONS.map((session) => (
-                      <td className="py-3.5 pl-4 text-foreground" key={session.id}>
+                      <td className="py-3.5 pl-1 text-foreground break-words sm:pl-4" key={session.id}>
                         {day === "Sunday" ? "By Reservation" : session.timeLabel}
                       </td>
                     ))}
