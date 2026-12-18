@@ -13,7 +13,7 @@ export function ClassCard({ cookingClass }: { cookingClass: CookingClass }) {
       <p className="mt-3 flex-1 leading-7 text-muted">
         {cookingClass.description}
       </p>
-      <Link
+      <Link prefetch={false}
         className="mt-5 inline-flex font-semibold text-brand underline decoration-brand/30 underline-offset-4 hover:decoration-brand"
         href={`/classes/${cookingClass.slug}`}
       >

@@ -39,7 +39,7 @@ function loadGoogleMapsPlaces() {
   const apiKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY;
   const mapsWindow = window as GoogleMapsWindow;
 
-  if (!apiKey || apiKey === "your_google_maps_api_key") {
+  if (!apiKey || apiKey === "your_google_maps_api_key" || apiKey === "AIzaSySampleKeyReplaceWithOriginalKey") {
     return Promise.reject(new Error("Google Maps API key is not configured."));
   }
 
@@ -69,8 +69,12 @@ function loadGoogleMapsPlaces() {
       const script = document.createElement("script");
       script.async = true;
       script.dataset.cookingClassGoogleMaps = "true";
-      script.src = `https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(apiKey)}&libraries=places&callback=${callbackName}`;
-      script.onerror = () => reject(new Error("Google Maps failed to load."));
+      script.src = `https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(apiKey)}&libraries=places&loading=async&callback=${callbackName}`;
+      script.onerror = () => {
+        script.remove();
+        delete mapsWindow[callbackName];
+        reject(new Error("Google Maps failed to load."));
+      };
       document.head.appendChild(script);
     }).catch((error) => {
       mapsLoader = null;

@@ -1,7 +1,7 @@
 
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import { GoogleTagManager } from "@next/third-parties/google";
+import Script from "next/script";
 
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
@@ -57,7 +57,18 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <WhatsAppFloatingButton />
 
         {/* Google Tag Manager */}
-        {GTM_ID && <GoogleTagManager gtmId={GTM_ID} />}
+        {GTM_ID && (
+          <>
+            <Script id="gtm-init" strategy="afterInteractive">
+              {"window.dataLayer = window.dataLayer || []; window.dataLayer.push({'gtm.start': Date.now(), event: 'gtm.js'});"}
+            </Script>
+            <Script
+              id="gtm-script"
+              src={`https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(GTM_ID)}`}
+              strategy="lazyOnload"
+            />
+          </>
+        )}
       </body>
     </html>
   );

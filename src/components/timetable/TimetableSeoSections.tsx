@@ -99,7 +99,7 @@ export function TimetableSeoSections({
                     </ul>
                   </div>
                   <div className="mt-6 pt-4 border-t border-brand/10">
-                    <Link
+                    <Link prefetch={false}
                       className={`${buttonStyles} w-full bg-brand text-center text-white hover:bg-[#294231]`}
                       href="/classes"
                     >
@@ -259,7 +259,7 @@ export function TimetableSeoSections({
               unforgettable Sri Lankan cooking experience.
             </p>
             <div className="mt-7 flex justify-center">
-              <Link
+              <Link prefetch={false}
                 className={`${buttonStyles} bg-brand text-white hover:bg-[#294231]`}
                 href="/classes"
               >

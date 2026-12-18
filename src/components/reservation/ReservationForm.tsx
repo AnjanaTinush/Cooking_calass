@@ -154,7 +154,7 @@ export function ReservationForm() {
           will confirm availability with you directly.
         </p>
         <div className="flex flex-wrap gap-3 pt-2">
-          <Link
+          <Link prefetch={false}
             className={`${buttonStyles} bg-brand text-white hover:bg-[#294231]`}
             href="/contact"
           >
@@ -292,7 +292,7 @@ export function ReservationForm() {
         >
           {isSubmitting ? "Sending request..." : "Request a Booking"}
         </Button>
-        <Link
+        <Link prefetch={false}
           className="text-sm font-medium text-brand underline decoration-brand/30 underline-offset-4 hover:decoration-brand"
           href="/classes"
         >

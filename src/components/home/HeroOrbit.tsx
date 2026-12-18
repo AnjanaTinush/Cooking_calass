@@ -44,6 +44,9 @@ export function HeroOrbit({ dishes }: { dishes: HomeDish[] }) {
         alt=""
         className="pointer-events-none absolute right-[-24px] top-1/2 hidden h-auto w-[720px] -translate-y-1/2 xl:right-[-24px] xl:w-[780px] lg:block"
         height={1254}
+        loading="eager"
+        fetchPriority="high"
+        sizes="(min-width: 1280px) 780px, (min-width: 1024px) 720px, 1px"
         src="/images/home/herobg.webp"
         width={1254}
       />
@@ -86,15 +89,15 @@ export function HeroOrbit({ dishes }: { dishes: HomeDish[] }) {
                     transform: wheelTransform,
                   }}
                 >
-                  <Image
+                  {(isActive || (step !== 0 && isOutgoing)) && <Image
                     alt={dish.alt}
                     className="object-cover"
                     fill
                     loading={index === 0 ? "eager" : "lazy"}
                     fetchPriority={index === 0 ? "high" : "auto"}
-                    sizes="440px"
+                    sizes="(min-width: 1024px) 440px, (min-width: 640px) 260px, 200px"
                     src={dish.image}
-                  />
+                  />}
                 </div>
               );
             })}
@@ -143,13 +146,13 @@ export function HeroOrbit({ dishes }: { dishes: HomeDish[] }) {
                     tabIndex={isVisibleOnLeft ? 0 : -1}
                     type="button"
                   >
-                    <Image
+                    {isVisibleOnLeft && <Image
                       alt=""
                       className="object-cover"
                       fill
-                      sizes="64px"
+                      sizes="(min-width: 1024px) 64px, 56px"
                       src={dish.image}
-                    />
+                    />}
                   </button>
                 </div>
               );
@@ -181,13 +184,13 @@ export function HeroOrbit({ dishes }: { dishes: HomeDish[] }) {
           </p>
 
           <div className="mt-6 flex flex-wrap gap-3">
-            <Link
+            <Link prefetch={false}
               className={`${buttonStyles} bg-brand text-white hover:bg-[#294231]`}
               href="/classes"
             >
               Book Now
             </Link>
-            <Link
+            <Link prefetch={false}
               className={`${buttonStyles} border border-brand/25 bg-white text-brand hover:bg-brand/5`}
               href="/classes"
             >
@@ -239,15 +242,15 @@ export function HeroOrbit({ dishes }: { dishes: HomeDish[] }) {
                         : "pointer-events-none scale-95 opacity-0"
                     }`}
                   >
-                    <Image
+                    {isActive && <Image
                       alt={dish.alt}
                       className="object-cover"
                       fill
                       loading={index === 0 ? "eager" : "lazy"}
                       fetchPriority={index === 0 ? "high" : "auto"}
-                      sizes="(min-width: 640px) 260px, 200px"
+                      sizes="(min-width: 1024px) 440px, (min-width: 640px) 260px, 200px"
                       src={dish.image}
-                    />
+                    />}
                   </div>
                 );
               })}
@@ -299,13 +302,13 @@ export function HeroOrbit({ dishes }: { dishes: HomeDish[] }) {
                       tabIndex={isVisibleOnLeft ? 0 : -1}
                       type="button"
                     >
-                      <Image
+                      {isVisibleOnLeft && <Image
                         alt=""
                         className="object-cover"
                         fill
-                        sizes="56px"
+                        sizes="(min-width: 1024px) 64px, 56px"
                         src={dish.image}
-                      />
+                      />}
                     </button>
                   </div>
                 );

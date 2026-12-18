@@ -7,7 +7,7 @@
   --primary: #1E5629;
   --primary-dark: #133A1B;
   --primary-light: #E8F2E8;
-  --accent: #c67842;
+  --accent: #975028;
   --muted: #5a6b5c;
 }
 
@@ -16,6 +16,8 @@
   --color-foreground: var(--foreground);
   --color-brand: var(--brand);
   --color-accent: var(--accent);
+  --color-accent-light: #edc19d;
+  --color-surface: #ffffff;
   --color-muted: var(--muted);
   --font-sans: var(--font-poppins);
 }
@@ -75,4 +77,24 @@ a {
   html {
     scroll-behavior: auto;
   }
+}
+
+/* Native scroll-linked movement is optional and never hides prerendered content. */
+@supports (animation-timeline: view()) {
+  @media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+    .reveal-on-scroll {
+      animation: reveal-entry linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 85%;
+      --reveal-start: translateY(12px);
+    }
+    .reveal-on-scroll[data-reveal-direction="left"] { --reveal-start: translateX(-12px); }
+    .reveal-on-scroll[data-reveal-direction="right"] { --reveal-start: translateX(12px); }
+    .reveal-on-scroll[data-reveal-direction="scale"] { --reveal-start: scale(0.98); }
+  }
+}
+
+@keyframes reveal-entry {
+  from { transform: var(--reveal-start); }
+  to { transform: none; }
 }

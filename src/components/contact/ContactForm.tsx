@@ -156,7 +156,7 @@ export function ContactForm() {
           {isSending ? "Sending message..." : "Send Message"}
         </Button>
         <Button
-          className="w-full border-transparent bg-[#25D366] text-white hover:bg-[#1ebe5d] sm:w-auto"
+          className="w-full border-transparent bg-[#087f3d] text-white hover:bg-[#076632] sm:w-auto"
           disabled={isSending}
           onClick={handleWhatsApp}
           type="button"

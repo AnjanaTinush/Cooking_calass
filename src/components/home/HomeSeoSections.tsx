@@ -1,5 +1,3 @@
-"use client";
-
 import Image from "next/image";
 import Link from "next/link";
 import { buttonStyles } from "@/components/ui/Button";
@@ -70,7 +68,7 @@ export function CookingPackagesSection({
               Explore Our Sri Lankan Cooking Classes
             </h2>
           </div>
-          <Link
+          <Link prefetch={false}
             className="text-sm font-semibold text-brand underline-offset-4 hover:underline"
             href="/classes"
           >
@@ -100,13 +98,13 @@ export function CookingPackagesSection({
                   </p>
                 </div>
                 <div className="mt-6 flex items-center gap-3 pt-4 border-t border-brand/10">
-                  <Link
+                  <Link prefetch={false}
                     className={`${buttonStyles} flex-1 bg-brand text-center text-white hover:bg-[#294231]`}
                     href="/classes"
                   >
                     Book Class
                   </Link>
-                  <Link
+                  <Link prefetch={false}
                     className="text-sm font-semibold text-brand hover:underline"
                     href={`/classes/${pkg.slug}`}
                   >
@@ -349,7 +347,7 @@ export function LocationSection() {
             <li>• Tuk-tuk &amp; taxi drop-off right at our gate</li>
           </ul>
           <div className="mt-6">
-            <Link
+            <Link prefetch={false}
               className={`${buttonStyles} border border-brand/25 bg-white text-brand hover:bg-brand/5`}
               href="/contact"
             >
@@ -452,7 +450,7 @@ export function FinalCtaSection() {
             unforgettable flavors and memories.
           </p>
           <div className="mt-7 flex justify-center">
-            <Link
+            <Link prefetch={false}
               className={`${buttonStyles} bg-brand text-white hover:bg-[#294231]`}
               href="/classes"
             >

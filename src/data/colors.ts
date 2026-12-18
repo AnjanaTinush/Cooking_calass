@@ -5,7 +5,7 @@ export const siteColors = {
   brandHover: "#133A1B",
   secondaryBrand: "#1B4D24",
   primaryLight: "#E8F2E8",
-  accent: "#c67842",
+  accent: "#975028",
   highlight: "#edc19d",
   highlightHover: "#f4d5ba",
   muted: "#5a6b5c",

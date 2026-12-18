@@ -74,7 +74,7 @@ export function ExperienceSection() {
             ))}
           </ol>
 
-          <Link
+          <Link prefetch={false}
             className={`${buttonStyles} mt-5 bg-brand text-center text-white hover:bg-[#294231]`}
             href="/classes"
           >

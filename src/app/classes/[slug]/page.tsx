@@ -47,7 +47,7 @@ export default async function ClassDetailPage({
           { name: cookingClass.title, path: `/classes/${cookingClass.slug}/` },
         )}
       />
-      <Link
+      <Link prefetch={false}
         className="text-sm font-semibold text-brand underline decoration-brand/30 underline-offset-4"
         href="/classes"
       >
@@ -74,7 +74,7 @@ export default async function ClassDetailPage({
           availability.
         </p>
       </div>
-      <Link
+      <Link prefetch={false}
         className="mt-8 inline-flex rounded-full bg-brand px-5 py-3 font-semibold text-white hover:bg-[#294231]"
         href="/classes"
       >

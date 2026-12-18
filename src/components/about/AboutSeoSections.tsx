@@ -262,7 +262,7 @@ export function AboutSeoSections() {
               reserve your spot at the table.
             </p>
             <div className="mt-7 flex justify-center">
-              <Link
+              <Link prefetch={false}
                 className={`${buttonStyles} bg-brand text-white hover:bg-[#294231]`}
                 href="/classes"
               >

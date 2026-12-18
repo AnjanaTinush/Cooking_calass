@@ -78,10 +78,10 @@ export default function TimetablePage() {
             dinner class for ${PRICE_PER_GUEST} USD per person ({MIN_BOOKING_GUESTS}–{MAX_BOOKING_GUESTS} guests, no hidden charges).
           </p>
           <p className="mt-5 text-xs font-medium tracking-wide text-white/80 sm:text-sm">
-            <Link href="/" className="hover:text-white hover:underline">
+            <Link prefetch={false} href="/" className="hover:text-white hover:underline">
               Home
             </Link>{" "}
-            <span className="mx-1.5 text-accent">&gt;&gt;</span>{" "}
+            <span className="mx-1.5 text-accent-light">&gt;&gt;</span>{" "}
             <span className="text-white">Timetable</span>
           </p>
         </div>
@@ -176,7 +176,7 @@ export default function TimetablePage() {
                 </div>
 
                 <div className="mt-7">
-                  <Link
+                  <Link prefetch={false}
                     href="/classes"
                     className={`inline-flex w-full items-center justify-center rounded-full px-5 py-2.5 text-xs font-semibold transition-colors ${
                       featured
@@ -211,9 +211,9 @@ export default function TimetablePage() {
                 Weekly Class Timetable
               </h2>
             </div>
-            <Link
+            <Link prefetch={false}
               href="/classes"
-              className="rounded-full bg-accent px-6 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#b56a36]"
+              className="rounded-full bg-accent px-6 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#7c3e1d]"
             >
               Book a Class
             </Link>

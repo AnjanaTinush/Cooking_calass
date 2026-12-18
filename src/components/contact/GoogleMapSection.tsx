@@ -8,7 +8,7 @@ export function GoogleMapSection({
   locationLabel,
 }: GoogleMapSectionProps) {
   const apiKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY;
-  if (!apiKey || apiKey === "AIzaSySampleKeyReplaceWithOriginalKey") return null;
+  if (!apiKey || apiKey === "AIzaSySampleKeyReplaceWithOriginalKey" || apiKey === "your_google_maps_api_key") return null;
 
   const params = new URLSearchParams({ key: apiKey, q: locationQuery });
 

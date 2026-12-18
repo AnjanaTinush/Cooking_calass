@@ -56,7 +56,7 @@ export function MobileNav({ useWhiteText }: { useWhiteText: boolean }) {
           <ul className="mx-auto flex max-w-6xl flex-col gap-1">
             {links.map((link) => (
               <li key={link.href}>
-                <Link
+                <Link prefetch={false}
                   className="block rounded-lg px-3 py-3 font-medium text-foreground transition hover:bg-brand/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
                   href={link.href}
                   onClick={() => setIsOpen(false)}
@@ -66,7 +66,7 @@ export function MobileNav({ useWhiteText }: { useWhiteText: boolean }) {
               </li>
             ))}
             <li>
-              <Link
+              <Link prefetch={false}
                 className="mt-2 block min-h-11 rounded-full bg-brand px-4 py-3 text-center font-semibold text-white transition hover:bg-[#294231] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
                 href="/classes"
                 onClick={() => setIsOpen(false)}

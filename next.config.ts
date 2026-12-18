@@ -4,7 +4,10 @@ const nextConfig: NextConfig = {
   output: "export",
   trailingSlash: true,
   images: {
-    unoptimized: true,
+    loader: "custom",
+    loaderFile: "./src/lib/image-loader.ts",
+    imageSizes: [96, 192, 320],
+    deviceSizes: [480, 640, 800, 1000, 1280, 1600],
   },
   turbopack: {
     root: process.cwd(),

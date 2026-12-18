@@ -43,6 +43,7 @@ export default function AboutPage() {
           src="/images/home/rise_curry_2.webp"
           alt=""
           fill
+          sizes="100vw"
           loading="eager"
           fetchPriority="high"
           className="object-cover opacity-20"
@@ -65,10 +66,10 @@ export default function AboutPage() {
             down through generations.
           </p>
           <p className="mt-5 text-xs font-medium tracking-wide text-white/80 sm:text-sm">
-            <Link href="/" className="hover:text-white hover:underline">
+            <Link prefetch={false} href="/" className="hover:text-white hover:underline">
               Home
             </Link>{" "}
-            <span className="mx-1.5 text-accent">&gt;&gt;</span>{" "}
+            <span className="mx-1.5 text-accent-light">&gt;&gt;</span>{" "}
             <span className="text-white">About Us</span>
           </p>
         </div>
@@ -125,7 +126,7 @@ export default function AboutPage() {
             </div>
 
             <div className="mt-8">
-              <Link
+              <Link prefetch={false}
                 href="/classes"
                 className="inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-[#294231]"
               >
@@ -143,6 +144,7 @@ export default function AboutPage() {
                 src="/images/home/rice_currt.webp"
                 alt="Plate of rice surrounded by vegetable curries and side dishes"
                 fill
+                sizes="(min-width: 1024px) 40vw, 90vw"
                 className="object-cover"
               />
             </div>
@@ -154,6 +156,7 @@ export default function AboutPage() {
                   src="/images/home/rise_curry_2.webp"
                   alt="Rice and curry served on a banana leaf in a woven basket"
                   fill
+                  sizes="(min-width: 1024px) 40vw, 90vw"
                   className="object-cover"
                 />
               </div>
@@ -185,6 +188,7 @@ export default function AboutPage() {
                 src="/images/home/sambola.webp"
                 alt="Bowl of orange coconut sambol with a serving spoon"
                 fill
+                sizes="(min-width: 1024px) 40vw, 90vw"
                 className="object-cover"
               />
             </div>
@@ -235,6 +239,7 @@ export default function AboutPage() {
           src="/images/home/batumoju.webp"
           alt=""
           fill
+          sizes="100vw"
           className="object-cover opacity-20"
         />
         <div
@@ -243,7 +248,7 @@ export default function AboutPage() {
         />
 
         <div className="relative mx-auto max-w-3xl px-4 sm:px-6">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent-light">
             Discover Our Kitchen
           </p>
           <h2
@@ -257,7 +262,7 @@ export default function AboutPage() {
             every step is hands-on, unhurried, and unforgettable.
           </p>
           <div className="mt-7">
-            <Link
+            <Link prefetch={false}
               href="/classes"
               className="inline-flex items-center gap-2 rounded-full border border-white/60 px-6 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-white hover:text-brand"
             >
@@ -280,6 +285,7 @@ export default function AboutPage() {
                 src="/images/home/chicken.webp"
                 alt="Bowl of red chicken curry with herbs and spices"
                 fill
+                sizes="(min-width: 1024px) 40vw, 90vw"
                 className="object-cover"
               />
             </div>
@@ -289,6 +295,7 @@ export default function AboutPage() {
                 src="/images/home/batumoju.webp"
                 alt="Eggplant moju with sliced chilies and greens in a white bowl"
                 fill
+                sizes="(min-width: 1024px) 40vw, 90vw"
                 className="object-cover"
               />
             </div>
@@ -538,6 +545,7 @@ export default function AboutPage() {
                   src={item.avatar}
                   alt=""
                   fill
+                  sizes="64px"
                   className="object-cover"
                 />
               </div>
@@ -601,6 +609,7 @@ export default function AboutPage() {
                     src={chef.image}
                     alt={chef.alt}
                     fill
+                    sizes="(min-width: 1024px) 40vw, 90vw"
                     className="object-cover"
                   />
                 </div>

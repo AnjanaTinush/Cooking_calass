@@ -44,6 +44,7 @@ export default function ContactPage() {
           src="/images/home/rice_currt.webp"
           alt=""
           fill
+          sizes="100vw"
           loading="eager"
           fetchPriority="high"
           className="object-cover opacity-20"
@@ -67,10 +68,10 @@ export default function ContactPage() {
           </p>
 
           <p className="mt-5 text-xs font-medium tracking-wide text-white/80 sm:text-sm">
-            <Link href="/" className="hover:text-white hover:underline">
+            <Link prefetch={false} href="/" className="hover:text-white hover:underline">
               Home
             </Link>{" "}
-            <span className="mx-1.5 text-accent">&gt;&gt;</span>{" "}
+            <span className="mx-1.5 text-accent-light">&gt;&gt;</span>{" "}
             <span className="text-white">Contact Us</span>
           </p>
         </div>

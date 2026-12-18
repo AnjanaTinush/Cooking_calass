@@ -37,12 +37,13 @@ export function Footer() {
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-14">
         <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-[1.35fr_0.8fr_1fr_0.75fr]">
           <div className="min-w-0">
-            <Link href="/" aria-label={`${siteName} home`} className="inline-block">
+            <Link prefetch={false} href="/" aria-label={`${siteName} home`} className="inline-block">
               <Image
                 src="/logo.webp"
                 alt={siteName}
                 width={440}
                 height={293}
+                sizes="96px"
                 className="h-14 w-auto object-contain brightness-0 invert sm:h-16"
               />
             </Link>
@@ -65,7 +66,7 @@ export function Footer() {
                 </a>
               </li>
             </ul>
-            <Link
+            <Link prefetch={false}
               className="mt-5 inline-flex min-h-10 items-center justify-center rounded-full px-4 py-2 text-sm font-semibold transition hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#edc19d]"
               href="/classes#timetable"
               style={{
@@ -88,7 +89,7 @@ export function Footer() {
             <ul className="mt-3 space-y-2 text-sm">
               {quickLinks.map(({ href, label }) => (
                 <li key={href}>
-                  <Link className={linkStyles} href={href}>
+                  <Link prefetch={false} className={linkStyles} href={href}>
                     {label}
                   </Link>
                 </li>

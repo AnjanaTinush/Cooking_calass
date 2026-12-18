@@ -28,7 +28,7 @@ export function UpcomingClasses({
           <p className="mt-2 max-w-2xl text-base leading-7 text-muted">
             Sessions are scheduled in advance by arrangement. Choose a class
             below to request your preferred date, or{" "}
-            <Link
+            <Link prefetch={false}
               className="font-medium text-brand underline decoration-brand/30 underline-offset-4 hover:decoration-brand"
               href="/contact"
             >
@@ -38,7 +38,7 @@ export function UpcomingClasses({
           </p>
         </div>
 
-        <Link
+        <Link prefetch={false}
           className="shrink-0 font-semibold text-brand underline decoration-brand/30 underline-offset-4 hover:decoration-brand focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
           href="/classes"
         >
@@ -70,7 +70,7 @@ export function UpcomingClasses({
               <span className="text-sm font-medium text-foreground/80">
                 By arrangement
               </span>
-              <Link
+              <Link prefetch={false}
                 className={`${buttonStyles} bg-brand text-white hover:bg-[#294231]`}
                 href="/classes"
               >

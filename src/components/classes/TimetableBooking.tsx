@@ -644,7 +644,7 @@ export function TimetableBooking() {
                   immediate help, please contact us on WhatsApp.
                 </p>
                 <div className="mt-5 flex flex-wrap gap-3">
-                  <Link
+                  <Link prefetch={false}
                     className={`${buttonStyles} bg-brand text-white hover:bg-[#294231]`}
                     href="/contact"
                   >
@@ -748,7 +748,7 @@ export function TimetableBooking() {
                     {isSubmitting ? "Sending request..." : "Continue with Email"}
                   </Button>
                   <Button
-                    className="w-full border-transparent bg-[#25D366] text-white hover:bg-[#1ebe5d] sm:w-auto"
+                    className="w-full border-transparent bg-[#087f3d] text-white hover:bg-[#076632] sm:w-auto"
                     disabled={isSubmitting || Boolean(isSelectedSessionDisabled)}
                     onClick={handleWhatsAppBooking}
                     type="button"

@@ -1,0 +1,922 @@
+{
+  "/images/abuotUs/guest/IMG_0006-thumb.webp": {
+    "width": 400,
+    "hash": "5b02625faa0d",
+    "variantWidths": [
+      96,
+      192,
+      320
+    ]
+  },
+  "/images/abuotUs/guest/IMG_0006.webp": {
+    "width": 800,
+    "hash": "656c204c88ec",
+    "variantWidths": [
+      96,
+      192,
+      320,
+      480,
+      640
+    ]
+  },
+  "/images/abuotUs/guest/IMG_0007-thumb.webp": {
+    "width": 400,
+    "hash": "b332eb342642",
+    "variantWidths": [
+      96,
+      192,
+      320
+    ]
+  },
+  "/images/abuotUs/guest/IMG_0007.webp": {
+    "width": 800,
+    "hash": "f68a3974388e",
+    "variantWidths": [
+      96,
+      192,
+      320,
+      480,
+      640
+    ]
+  },
+  "/images/abuotUs/guest/IMG_0008-thumb.webp": {
+    "width": 400,
+    "hash": "e567dbacd827",
+    "variantWidths": [
+      96,
+      192,
+      320
+    ]
+  },
+  "/images/abuotUs/guest/IMG_0008.webp": {
+    "width": 800,
+    "hash": "bf159a89eea7",
+    "variantWidths": [
+      96,
+      192,
+      320,
+      480,
+      640
+    ]
+  },
+  "/images/abuotUs/guest/IMG_0010-thumb.webp": {
+    "width": 400,
+    "hash": "fab161a517e7",
+    "variantWidths": [
+      96,
+      192,
+      320
+    ]
+  },
+  "/images/abuotUs/guest/IMG_0010.webp": {
+    "width": 800,
+    "hash": "4db195341568",
+    "variantWidths": [
+      96,
+      192,
+      320,
+      480,
+      640
+    ]
+  },
+  "/images/abuotUs/guest/IMG_0078-thumb.webp": {
+    "width": 400,
+    "hash": "0b82efe96544",
+    "variantWidths": [
+      96,
+      192,
+      320
+    ]
+  },
+  "/images/abuotUs/guest/IMG_0078.webp": {
+    "width": 800,
+    "hash": "8688c6f1d913",
+    "variantWidths": [
+      96,
+      192,
+      320,
+      480,
+      640
+    ]
+  },
+  "/images/abuotUs/guest/IMG_0155-thumb.webp": {
+    "width": 400,
+    "hash": "0b204ad426b6",
+    "variantWidths": [
+      96,
+      192,
+      320
+    ]
+  },
+  "/images/abuotUs/guest/IMG_0155.webp": {
+    "width": 800,
+    "hash": "6d7d34771388",
+    "variantWidths": [
+      96,
+      192,
+      320,
+      480,
+      640
+    ]
+  },
+  "/images/abuotUs/guest/IMG_0156-thumb.webp": {
+    "width": 400,
+    "hash": "bbd78909db0e",
+    "variantWidths": [
+      96,
+      192,
+      320
+    ]
+  },
+  "/images/abuotUs/guest/IMG_0156.webp": {
+    "width": 720,
+    "hash": "9aa0cc5935bc",
+    "variantWidths": [
+      96,
+      192,
+      320,
+      480,
+      640
+    ]
+  },
+  "/images/abuotUs/guest/IMG_0159-thumb.webp": {
+    "width": 400,
+    "hash": "b1f909ce0cf8",
+    "variantWidths": [
+      96,
+      192,
+      320
+    ]
+  },
+  "/images/abuotUs/guest/IMG_0159.webp": {
+    "width": 800,
+    "hash": "2fe4a2c2065f",
+    "variantWidths": [
+      96,
+      192,
+      320,
+      480,
+      640
+    ]
+  },
+  "/images/abuotUs/guest/IMG_0161-thumb.webp": {
+    "width": 400,
+    "hash": "cb056d92bbcc",
+    "variantWidths": [
+      96,
+      192,
+      320
+    ]
+  },
+  "/images/abuotUs/guest/IMG_0161.webp": {
+    "width": 720,
+    "hash": "95f1cce79aca",
+    "variantWidths": [
+      96,
+      192,
+      320,
+      480,
+      640
+    ]
+  },
+  "/images/abuotUs/guest/IMG_0162-thumb.webp": {
+    "width": 400,
+    "hash": "596faedfe30b",
+    "variantWidths": [
+      96,
+      192,
+      320
+    ]
+  },
+  "/images/abuotUs/guest/IMG_0162.webp": {
+    "width": 720,
+    "hash": "19869afbf8d6",
+    "variantWidths": [
+      96,
+      192,
+      320,
+      480,
+      640
+    ]
+  },
+  "/images/abuotUs/guest/IMG_0163-thumb.webp": {
+    "width": 400,
+    "hash": "6ac4852a5308",
+    "variantWidths": [
+      96,
+      192,
+      320
+    ]
+  },
+  "/images/abuotUs/guest/IMG_0163.webp": {
+    "width": 720,
+    "hash": "48e70e7b957a",
+    "variantWidths": [
+      96,
+      192,
+      320,
+      480,
+      640
+    ]
+  },
+  "/images/abuotUs/guest/IMG_0164-thumb.webp": {
+    "width": 400,
+    "hash": "89c3fbb89a59",
+    "variantWidths": [
+      96,
+      192,
+      320
+    ]
+  },
+  "/images/abuotUs/guest/IMG_0164.webp": {
+    "width": 720,
+    "hash": "fc1c4d2fc1a7",
+    "variantWidths": [
+      96,
+      192,
+      320,
+      480,
+      640
+    ]
+  },
+  "/images/abuotUs/guest/IMG_7011-thumb.webp": {
+    "width": 400,
+    "hash": "bc7b25c78fee",
+    "variantWidths": [
+      96,
+      192,
+      320
+    ]
+  },
+  "/images/abuotUs/guest/IMG_7011.webp": {
+    "width": 800,
+    "hash": "06e2b295f461",
+    "variantWidths": [
+      96,
+      192,
+      320,
+      480,
+      640
+    ]
+  },
+  "/images/abuotUs/guest/IMG_7020-thumb.webp": {
+    "width": 400,
+    "hash": "41149ce2cd4d",
+    "variantWidths": [
+      96,
+      192,
+      320
+    ]
+  },
+  "/images/abuotUs/guest/IMG_7020.webp": {
+    "width": 800,
+    "hash": "622541a7eaf4",
+    "variantWidths": [
+      96,
+      192,
+      320,
+      480,
+      640
+    ]
+  },
+  "/images/abuotUs/guest/IMG_7067-thumb.webp": {
+    "width": 400,
+    "hash": "187f77c4ce43",
+    "variantWidths": [
+      96,
+      192,
+      320
+    ]
+  },
+  "/images/abuotUs/guest/IMG_7067.webp": {
+    "width": 800,
+    "hash": "cc8eb3300ed3",
+    "variantWidths": [
+      96,
+      192,
+      320,
+      480,
+      640
+    ]
+  },
+  "/images/abuotUs/guest/IMG_7256-thumb.webp": {
+    "width": 400,
+    "hash": "e22f08674b70",
+    "variantWidths": [
+      96,
+      192,
+      320
+    ]
+  },
+  "/images/abuotUs/guest/IMG_7256.webp": {
+    "width": 800,
+    "hash": "2d851fcecefe",
+    "variantWidths": [
+      96,
+      192,
+      320,
+      480,
+      640
+    ]
+  },
+  "/images/abuotUs/guest/IMG_8297-thumb.webp": {
+    "width": 400,
+    "hash": "d3b6c0c5e6d4",
+    "variantWidths": [
+      96,
+      192,
+      320
+    ]
+  },
+  "/images/abuotUs/guest/IMG_8297.webp": {
+    "width": 800,
+    "hash": "9a503dffd7f4",
+    "variantWidths": [
+      96,
+      192,
+      320,
+      480,
+      640
+    ]
+  },
+  "/images/abuotUs/guest/IMG_8300-thumb.webp": {
+    "width": 400,
+    "hash": "372845489e43",
+    "variantWidths": [
+      96,
+      192,
+      320
+    ]
+  },
+  "/images/abuotUs/guest/IMG_8300.webp": {
+    "width": 800,
+    "hash": "206632981201",
+    "variantWidths": [
+      96,
+      192,
+      320,
+      480,
+      640
+    ]
+  },
+  "/images/abuotUs/guest/IMG_8301-thumb.webp": {
+    "width": 400,
+    "hash": "c109e51ec71a",
+    "variantWidths": [
+      96,
+      192,
+      320
+    ]
+  },
+  "/images/abuotUs/guest/IMG_8301.webp": {
+    "width": 800,
+    "hash": "5cd892970387",
+    "variantWidths": [
+      96,
+      192,
+      320,
+      480,
+      640
+    ]
+  },
+  "/images/abuotUs/guest/IMG_8302-thumb.webp": {
+    "width": 400,
+    "hash": "8ae26e582d3e",
+    "variantWidths": [
+      96,
+      192,
+      320
+    ]
+  },
+  "/images/abuotUs/guest/IMG_8302.webp": {
+    "width": 800,
+    "hash": "153391193b0e",
+    "variantWidths": [
+      96,
+      192,
+      320,
+      480,
+      640
+    ]
+  },
+  "/images/abuotUs/guest/IMG_8347-thumb.webp": {
+    "width": 400,
+    "hash": "5429b48aac8b",
+    "variantWidths": [
+      96,
+      192,
+      320
+    ]
+  },
+  "/images/abuotUs/guest/IMG_8347.webp": {
+    "width": 800,
+    "hash": "93d9c59ba51c",
+    "variantWidths": [
+      96,
+      192,
+      320,
+      480,
+      640
+    ]
+  },
+  "/images/abuotUs/guest/IMG_9199-thumb.webp": {
+    "width": 400,
+    "hash": "670f4eb2fa2c",
+    "variantWidths": [
+      96,
+      192,
+      320
+    ]
+  },
+  "/images/abuotUs/guest/IMG_9199.webp": {
+    "width": 800,
+    "hash": "51c82741ecdd",
+    "variantWidths": [
+      96,
+      192,
+      320,
+      480,
+      640
+    ]
+  },
+  "/images/abuotUs/guest/IMG_9282-thumb.webp": {
+    "width": 400,
+    "hash": "516e72bb8aef",
+    "variantWidths": [
+      96,
+      192,
+      320
+    ]
+  },
+  "/images/abuotUs/guest/IMG_9282.webp": {
+    "width": 800,
+    "hash": "07ed7c4051e5",
+    "variantWidths": [
+      96,
+      192,
+      320,
+      480,
+      640
+    ]
+  },
+  "/images/abuotUs/guest/IMG_9284-thumb.webp": {
+    "width": 400,
+    "hash": "cd81e215d964",
+    "variantWidths": [
+      96,
+      192,
+      320
+    ]
+  },
+  "/images/abuotUs/guest/IMG_9284.webp": {
+    "width": 800,
+    "hash": "c0ef7451dcc5",
+    "variantWidths": [
+      96,
+      192,
+      320,
+      480,
+      640
+    ]
+  },
+  "/images/abuotUs/guest/IMG_9418-thumb.webp": {
+    "width": 400,
+    "hash": "a3352adbd632",
+    "variantWidths": [
+      96,
+      192,
+      320
+    ]
+  },
+  "/images/abuotUs/guest/IMG_9418.webp": {
+    "width": 800,
+    "hash": "8d5bc63f50dc",
+    "variantWidths": [
+      96,
+      192,
+      320,
+      480,
+      640
+    ]
+  },
+  "/images/abuotUs/guest/IMG_9420-thumb.webp": {
+    "width": 400,
+    "hash": "76e3fafa9495",
+    "variantWidths": [
+      96,
+      192,
+      320
+    ]
+  },
+  "/images/abuotUs/guest/IMG_9420.webp": {
+    "width": 800,
+    "hash": "a9a67a6a597e",
+    "variantWidths": [
+      96,
+      192,
+      320,
+      480,
+      640
+    ]
+  },
+  "/images/abuotUs/guest/IMG_9436-thumb.webp": {
+    "width": 400,
+    "hash": "76c6983302ad",
+    "variantWidths": [
+      96,
+      192,
+      320
+    ]
+  },
+  "/images/abuotUs/guest/IMG_9436.webp": {
+    "width": 800,
+    "hash": "89a506852176",
+    "variantWidths": [
+      96,
+      192,
+      320,
+      480,
+      640
+    ]
+  },
+  "/images/abuotUs/guest/IMG_9488-thumb.webp": {
+    "width": 400,
+    "hash": "3eb583678aa5",
+    "variantWidths": [
+      96,
+      192,
+      320
+    ]
+  },
+  "/images/abuotUs/guest/IMG_9488.webp": {
+    "width": 800,
+    "hash": "905e1f5715c7",
+    "variantWidths": [
+      96,
+      192,
+      320,
+      480,
+      640
+    ]
+  },
+  "/images/abuotUs/guest/IMG_9489-thumb.webp": {
+    "width": 400,
+    "hash": "6c45f0cf34ce",
+    "variantWidths": [
+      96,
+      192,
+      320
+    ]
+  },
+  "/images/abuotUs/guest/IMG_9489.webp": {
+    "width": 800,
+    "hash": "b8653c1fd99f",
+    "variantWidths": [
+      96,
+      192,
+      320,
+      480,
+      640
+    ]
+  },
+  "/images/abuotUs/guest/IMG_9572-thumb.webp": {
+    "width": 400,
+    "hash": "88e3cd032e39",
+    "variantWidths": [
+      96,
+      192,
+      320
+    ]
+  },
+  "/images/abuotUs/guest/IMG_9572.webp": {
+    "width": 800,
+    "hash": "bb8714ce1dd7",
+    "variantWidths": [
+      96,
+      192,
+      320,
+      480,
+      640
+    ]
+  },
+  "/images/abuotUs/guest/IMG_9645-thumb.webp": {
+    "width": 400,
+    "hash": "d7a0b2f4f83a",
+    "variantWidths": [
+      96,
+      192,
+      320
+    ]
+  },
+  "/images/abuotUs/guest/IMG_9645.webp": {
+    "width": 800,
+    "hash": "df555287351e",
+    "variantWidths": [
+      96,
+      192,
+      320,
+      480,
+      640
+    ]
+  },
+  "/images/abuotUs/guest/IMG_9708-thumb.webp": {
+    "width": 400,
+    "hash": "713197b17725",
+    "variantWidths": [
+      96,
+      192,
+      320
+    ]
+  },
+  "/images/abuotUs/guest/IMG_9708.webp": {
+    "width": 800,
+    "hash": "522f8a6945e2",
+    "variantWidths": [
+      96,
+      192,
+      320,
+      480,
+      640
+    ]
+  },
+  "/images/abuotUs/guest/IMG_9820-thumb.webp": {
+    "width": 400,
+    "hash": "0d692be490cc",
+    "variantWidths": [
+      96,
+      192,
+      320
+    ]
+  },
+  "/images/abuotUs/guest/IMG_9820.webp": {
+    "width": 800,
+    "hash": "33296c3a44bf",
+    "variantWidths": [
+      96,
+      192,
+      320,
+      480,
+      640
+    ]
+  },
+  "/images/abuotUs/guest/IMG_9823-thumb.webp": {
+    "width": 400,
+    "hash": "019f03c74dd9",
+    "variantWidths": [
+      96,
+      192,
+      320
+    ]
+  },
+  "/images/abuotUs/guest/IMG_9823.webp": {
+    "width": 800,
+    "hash": "8bcfac8c1630",
+    "variantWidths": [
+      96,
+      192,
+      320,
+      480,
+      640
+    ]
+  },
+  "/images/dishes/BeetrootCurry.webp": {
+    "width": 480,
+    "hash": "8c4baca5d093",
+    "variantWidths": [
+      96,
+      192,
+      320
+    ]
+  },
+  "/images/dishes/ChickenCurry.webp": {
+    "width": 601,
+    "hash": "da6bdd6a578f",
+    "variantWidths": [
+      96,
+      192,
+      320,
+      480
+    ]
+  },
+  "/images/dishes/CoconutSambol.webp": {
+    "width": 554,
+    "hash": "dd4d9a0f9bcf",
+    "variantWidths": [
+      96,
+      192,
+      320,
+      480
+    ]
+  },
+  "/images/dishes/DhalCurry.webp": {
+    "width": 554,
+    "hash": "1fc446b4d8ce",
+    "variantWidths": [
+      96,
+      192,
+      320,
+      480
+    ]
+  },
+  "/images/dishes/DrumstickCurry.webp": {
+    "width": 530,
+    "hash": "b10312bacc86",
+    "variantWidths": [
+      96,
+      192,
+      320,
+      480
+    ]
+  },
+  "/images/dishes/EggplantMoju.webp": {
+    "width": 495,
+    "hash": "aa0f02f2578c",
+    "variantWidths": [
+      96,
+      192,
+      320,
+      480
+    ]
+  },
+  "/images/dishes/FriedBitterGourd.webp": {
+    "width": 452,
+    "hash": "2c295ce7897d",
+    "variantWidths": [
+      96,
+      192,
+      320
+    ]
+  },
+  "/images/dishes/GotuKolaSalad.webp": {
+    "width": 399,
+    "hash": "bd1682cb9d2e",
+    "variantWidths": [
+      96,
+      192,
+      320
+    ]
+  },
+  "/images/dishes/MukunuWennaMallung.webp": {
+    "width": 480,
+    "hash": "ed82fee7cd23",
+    "variantWidths": [
+      96,
+      192,
+      320
+    ]
+  },
+  "/images/dishes/MushroomCurry.webp": {
+    "width": 480,
+    "hash": "6db893274372",
+    "variantWidths": [
+      96,
+      192,
+      320
+    ]
+  },
+  "/images/dishes/PotataCurry.webp": {
+    "width": 335,
+    "hash": "d2f89a875a19",
+    "variantWidths": [
+      96,
+      192,
+      320
+    ]
+  },
+  "/images/dishes/PumpkinCurry.webp": {
+    "width": 452,
+    "hash": "c08e9e856a50",
+    "variantWidths": [
+      96,
+      192,
+      320
+    ]
+  },
+  "/images/dishes/SpicyFishCurry.webp": {
+    "width": 554,
+    "hash": "3867c9920785",
+    "variantWidths": [
+      96,
+      192,
+      320,
+      480
+    ]
+  },
+  "/images/dishes/SweetPotatoCurry.webp": {
+    "width": 452,
+    "hash": "2fbc7bd695bf",
+    "variantWidths": [
+      96,
+      192,
+      320
+    ]
+  },
+  "/images/dishes/TurkeyBerryCurry.webp": {
+    "width": 453,
+    "hash": "2727ef9ceb23",
+    "variantWidths": [
+      96,
+      192,
+      320
+    ]
+  },
+  "/images/dishes/jackfruitcurry.webp": {
+    "width": 768,
+    "hash": "bc5448266d40",
+    "variantWidths": [
+      96,
+      192,
+      320,
+      480,
+      640
+    ]
+  },
+  "/images/dishes/papadum.webp": {
+    "width": 500,
+    "hash": "2969a458df7a",
+    "variantWidths": [
+      96,
+      192,
+      320,
+      480
+    ]
+  },
+  "/images/home/batumoju.webp": {
+    "width": 1000,
+    "hash": "0b1daea5a412",
+    "variantWidths": [
+      96,
+      192,
+      320,
+      480,
+      640,
+      800
+    ]
+  },
+  "/images/home/chicken.webp": {
+    "width": 1000,
+    "hash": "8282def73d65",
+    "variantWidths": [
+      96,
+      192,
+      320,
+      480,
+      640,
+      800
+    ]
+  },
+  "/images/home/herobg.webp": {
+    "width": 1254,
+    "hash": "665cb68bfbaa",
+    "variantWidths": [
+      96,
+      192,
+      320,
+      480,
+      640,
+      800,
+      1000
+    ]
+  },
+  "/images/home/rice_currt.webp": {
+    "width": 600,
+    "hash": "1e8b8fc3ceb0",
+    "variantWidths": [
+      96,
+      192,
+      320,
+      480
+    ]
+  },
+  "/images/home/rise_curry_2.webp": {
+    "width": 1000,
+    "hash": "f30741cb077b",
+    "variantWidths": [
+      96,
+      192,
+      320,
+      480,
+      640,
+      800
+    ]
+  },
+  "/images/home/sambola.webp": {
+    "width": 600,
+    "hash": "87321effbe29",
+    "variantWidths": [
+      96,
+      192,
+      320,
+      480
+    ]
+  },
+  "/logo.webp": {
+    "width": 440,
+    "hash": "89c7396b47ac",
+    "variantWidths": [
+      96,
+      192,
+      320
+    ]
+  }
+}

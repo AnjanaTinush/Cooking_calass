@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useState } from "react";
 import { buttonStyles } from "@/components/ui/Button";
 import type { HomeDish } from "@/data/dishes";
 
@@ -54,45 +54,8 @@ function getRandomGalleryLayout(id: string) {
   return galleryLayouts[Math.abs(hash) % galleryLayouts.length];
 }
 
-function subscribeReducedMotion(callback: () => void) {
-  const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-  mediaQuery.addEventListener("change", callback);
-  return () => mediaQuery.removeEventListener("change", callback);
-}
-
-function getReducedMotionSnapshot() {
-  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-}
-
 export function PopularFoods({ dishes }: { dishes: HomeDish[] }) {
-  const galleryRef = useRef<HTMLDivElement>(null);
-  const [hasEntered, setHasEntered] = useState(false);
   const [visibleCount, setVisibleCount] = useState(5);
-  const prefersReducedMotion = useSyncExternalStore(
-    subscribeReducedMotion,
-    getReducedMotionSnapshot,
-    () => false,
-  );
-
-  useEffect(() => {
-    if (prefersReducedMotion) return;
-
-    const node = galleryRef.current;
-    if (!node) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setHasEntered(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.12 },
-    );
-
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, [prefersReducedMotion]);
 
   return (
     <section
@@ -118,31 +81,16 @@ export function PopularFoods({ dishes }: { dishes: HomeDish[] }) {
         </div>
 
         <div
-          ref={galleryRef}
           className="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:auto-rows-[90px] lg:grid-flow-dense lg:grid-cols-6"
         >
           {dishes.slice(0, visibleCount).map((dish, index) => {
-            const isVisible = prefersReducedMotion || hasEntered;
             const layout =
               featuredGalleryLayouts[index] ?? getRandomGalleryLayout(dish.id);
 
             return (
               <article
                 key={dish.id}
-                className={`group relative block overflow-hidden rounded-2xl bg-brand shadow-sm lg:mb-0 ${layout.card} ${
-                  prefersReducedMotion
-                    ? ""
-                    : "transition-all duration-700 ease-out"
-                } ${
-                  isVisible
-                    ? "translate-y-0 scale-100 opacity-100"
-                    : "translate-y-8 scale-[0.97] opacity-0"
-                }`}
-                style={
-                  prefersReducedMotion
-                    ? undefined
-                    : { transitionDelay: `${index * 110}ms` }
-                }
+                className={`group relative block overflow-hidden rounded-2xl bg-brand shadow-sm lg:mb-0 ${layout.card}`}
               >
                 <div
                   className={`relative w-full ${layout.image} lg:h-full lg:aspect-auto`}
@@ -151,7 +99,7 @@ export function PopularFoods({ dishes }: { dishes: HomeDish[] }) {
                     alt={dish.alt}
                     className="object-cover transition duration-700 ease-out group-hover:scale-110"
                     fill
-                    sizes="(min-width: 1024px) 33vw, 50vw"
+                    sizes="(min-width: 1024px) 33vw, (min-width: 640px) 25vw, 50vw"
                     src={dish.image}
                   />
                 </div>
@@ -172,7 +120,7 @@ export function PopularFoods({ dishes }: { dishes: HomeDish[] }) {
               Load more dishes
             </button>
           ) : (
-            <Link
+            <Link prefetch={false}
               className={`${buttonStyles} bg-brand text-white hover:bg-[#294231]`}
               href="/classes"
             >
