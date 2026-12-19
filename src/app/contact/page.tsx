@@ -9,12 +9,13 @@ import { siteName } from "@/data/site";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbSchema, socialMetadata } from "@/lib/seo";
 import { DAILY_SESSIONS } from "@/data/timetable";
+import { buttonStyles } from "@/components/ui/Button";
 
 const townLabel = getLocationLabel();
 
-const pageTitle = "Contact & Book Your Negombo Cooking Class";
+const pageTitle = "Contact Us | Negombo Cooking Class Sri Lanka";
 const pageDescription =
-  "Contact Negombo Cooking Class for bookings, directions, and dietary requests. Find our Negombo kitchen location or message us on WhatsApp.";
+  "Looking for a cooking class near Colombo airport? Contact our Negombo kitchen for bookings, directions, transport enquiries and dietary requests.";
 
 export const metadata: Metadata = {
   title: {
@@ -63,8 +64,9 @@ export default function ContactPage() {
           </h1>
 
           <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-white/85 sm:text-base">
-            Have a question before you book? Message us about dietary
-            requirements, group sizes, or how to find our kitchen in {townLabel}.
+            Looking for a cooking class near Colombo airport? Message us about
+            bookings, dietary requirements, group sizes or directions to our
+            kitchen in {townLabel}.
           </p>
 
           <p className="mt-5 text-xs font-medium tracking-wide text-white/80 sm:text-sm">
@@ -200,6 +202,9 @@ export default function ContactPage() {
             <p className="mt-3 text-sm text-muted">
               All times are in Sri Lanka. Sunday classes are by reservation.
             </p>
+            <Link href="/classes/#timetable" className={`${buttonStyles} mt-5 bg-brand text-white hover:bg-[#294231]`}>
+              Book Your Cooking Class
+            </Link>
 
             <GoogleMapSection
               locationQuery={mapQuery}

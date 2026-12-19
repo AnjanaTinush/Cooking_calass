@@ -2,6 +2,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import Script from "next/script";
+import { GoogleAnalytics } from "@next/third-parties/google";
 
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
@@ -26,6 +27,7 @@ const poppins = localFont({
 
 // Google Tag Manager Container ID
 const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID;
+const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
 
 export const metadata: Metadata = {
   metadataBase: siteUrl,
@@ -41,6 +43,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       className={`${poppins.variable} h-full antialiased`}
     >
       <body
@@ -69,6 +72,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             />
           </>
         )}
+        {!GTM_ID && GA_ID && <GoogleAnalytics gaId={GA_ID} />}
       </body>
     </html>
   );

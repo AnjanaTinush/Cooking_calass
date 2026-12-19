@@ -11,28 +11,32 @@ export type GalleryPhoto = {
 export const businessInfo = {
   town: "Negombo",
 
-  // TODO: Supply verified host name.
-  hostName: null as string | null,
+  // Host details from the business's Airbnb experience listing.
+  hostName: "Nuwan Sameera and Erangi",
 
   // TODO: Supply a verified sentence about how the host learned to cook (e.g., who taught them or first dish).
   hostLearningStory: null as string | null,
 
   // TODO: Supply one short, verified family recipe or kitchen tradition example, if available.
-  familyTradition: null as string | null,
+  familyTradition: "Nuwan and Erangi share recipes from their family and teach guests to prepare traditional rice and curry in their Katunayake home.",
 
-  // TODO: Supply a real portrait photo of the host in their kitchen (e.g., { src: "/images/about/host.jpg", alt: "..." }).
+  // Add the owner's verified portrait at /images/home/sri-lankan-cooking-host.webp when supplied.
   hostPortrait: null as { src: string; alt: string } | null,
 
-  // TODO: Supply real photos of the kitchen, host cooking, and food preparation.
-  kitchenGallery: [] as GalleryPhoto[],
+  // Original class photos from the existing guest gallery.
+  kitchenGallery: [
+    { src: "/images/home/negombo-cooking-class.webp", alt: "Two guests preparing vegetable curries in clay pots at Negombo Cooking Class", caption: "Hands-on cooking" },
+    { src: "/images/home/traditional-sri-lankan-spices.webp", alt: "Turmeric, lentils and fresh vegetables ready to cook in Sri Lankan clay pots", caption: "Local ingredients and spices" },
+    { src: "/images/home/sri-lankan-rice-and-curry.webp", alt: "Traditional Sri Lankan rice and vegetable curries served in clay pots", caption: "Our traditional rice and curry feast" },
+  ] as GalleryPhoto[],
 
   whatsappNumber: (
     process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "+94 77 980 8899"
   ).replace(/\D/g, ""),
   email: "negombocookingclass@gmail.com",
 
-  // TODO: Supply verified full street address.
-  address: null as string | null,
+  address: "No. 401/B7, Saranathissa Mawatha, Andiambalama, Katunayake, Negombo 11450",
+  airportDistance: "about 2 km (approximately 10 minutes by road, depending on traffic)",
 
   // TODO: Supply verified business coordinates and opening hours.
   coordinates: null as { latitude: number; longitude: number } | null,
@@ -61,6 +65,35 @@ export const businessInfo = {
 };
 
 export const whatsappHref = `https://wa.me/${businessInfo.whatsappNumber}`;
+
+export const hostListingUrl = "https://www.airbnb.com.sg/experiences/3117240";
+
+export const guestReviews = [
+  {
+    name: "Alice",
+    country: "Australia",
+    date: "June 2026",
+    quote: "Clear concise instructions on spices.",
+    source: "Airbnb",
+    href: hostListingUrl,
+  },
+  {
+    name: "Sue",
+    country: "Australia",
+    date: "April 2026",
+    quote: "All in a very friendly and relaxed environment.",
+    source: "Airbnb",
+    href: hostListingUrl,
+  },
+  {
+    name: "Allipascal",
+    country: "United Kingdom",
+    date: "May 2025",
+    quote: "What a fantastic experience! We have all learnt so much.",
+    source: "Tripadvisor",
+    href: "https://www.tripadvisor.co.uk/Attraction_Review-g297897-d14904620-Reviews-Negombo_Cooking_Class-Negombo_Western_Province.html",
+  },
+];
 
 export const reviewAndBookingLinks = [
   {

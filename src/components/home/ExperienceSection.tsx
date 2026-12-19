@@ -43,7 +43,7 @@ export function ExperienceSection() {
             className="mt-2 text-2xl font-semibold tracking-tight text-brand sm:text-4xl"
             id="experience-heading"
           >
-            Your Sri Lankan Cooking Experience
+            What You Will Learn
           </h2>
           <p className="mt-2 text-sm leading-6 text-muted sm:text-base">
             Cook with a local host in a relaxed, small-group setting. Hands-on
@@ -76,20 +76,20 @@ export function ExperienceSection() {
 
           <Link prefetch={false}
             className={`${buttonStyles} mt-5 bg-brand text-center text-white hover:bg-[#294231]`}
-            href="/classes"
+            href="/classes/"
           >
-            View Lunch &amp; Dinner Class Times
+            View Class Timetable
           </Link>
         </div>
 
         <div className="mx-auto w-full max-w-md lg:max-w-[540px] lg:justify-self-end">
           <Image
-            alt="Sri Lankan rice and curry served on a banana leaf"
+            alt="Two guests preparing traditional Sri Lankan vegetable curries in clay pots"
             className="h-auto w-full rounded-2xl object-cover shadow-sm"
-            height={764}
+            height={1067}
             sizes="(min-width: 1280px) 540px, (min-width: 1024px) 44vw, 90vw"
-            src="/images/home/rise_curry_2.webp"
-            width={1248}
+            src="/images/home/negombo-cooking-class.webp"
+            width={800}
           />
         </div>
       </div>

@@ -30,7 +30,7 @@ export function FaqAccordion({
   const headingId = `${id}-heading`;
 
   return (
-    <section aria-labelledby={headingId} className={className} id={id}>
+    <section aria-labelledby={headingId} className={`scroll-mt-24 ${className}`} id={id}>
       <div className="mx-auto max-w-3xl px-4 sm:px-6">
         <Reveal className="text-center">
           <p
@@ -58,27 +58,27 @@ export function FaqAccordion({
             return (
               <Reveal key={item.q} delayMs={idx * 40}>
                 <div className="rounded-2xl border border-brand/10 bg-white shadow-xs">
-                  <button
-                    aria-expanded={isOpen}
-                    className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left font-semibold text-brand"
-                    onClick={() => setOpenIndex(isOpen ? null : idx)}
-                    type="button"
-                  >
-                    <h3 className="text-base font-semibold text-brand">
-                      {item.q}
-                    </h3>
-                    <span
-                      aria-hidden="true"
-                      className="shrink-0 text-xl leading-none text-muted"
+                  <h3>
+                    <button
+                      aria-expanded={isOpen}
+                      className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left font-semibold text-brand"
+                      onClick={() => setOpenIndex(isOpen ? null : idx)}
+                      type="button"
                     >
-                      {isOpen ? "−" : "+"}
-                    </span>
-                  </button>
-                  {isOpen && (
-                    <div className="px-5 pb-4 text-sm leading-6 text-muted">
-                      {item.a}
-                    </div>
-                  )}
+                      <span className="text-base font-semibold text-brand">
+                        {item.q}
+                      </span>
+                      <span
+                        aria-hidden="true"
+                        className="shrink-0 text-xl leading-none text-muted"
+                      >
+                        {isOpen ? "−" : "+"}
+                      </span>
+                    </button>
+                  </h3>
+                  <div hidden={!isOpen} className="px-5 pb-4 text-sm leading-6 text-muted">
+                    {item.a}
+                  </div>
                 </div>
               </Reveal>
             );

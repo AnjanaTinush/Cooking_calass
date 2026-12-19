@@ -3,15 +3,17 @@ import Image from "next/image";
 import Link from "next/link";
 import { AboutSeoSections } from "@/components/about/AboutSeoSections";
 import { ClientMomentsFeed } from "@/components/about/ClientMomentsFeed";
-import { businessInfo, getLocationLabel } from "@/data/business";
+import { ReviewsSection } from "@/components/home/HomeSeoSections";
+import { businessInfo, getLocationLabel, hostListingUrl } from "@/data/business";
+import { MIN_BOOKING_GUESTS, MAX_BOOKING_GUESTS, PRICE_PER_GUEST } from "@/data/timetable";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { businessId, breadcrumbSchema, socialMetadata } from "@/lib/seo";
 
 const townLabel = getLocationLabel();
 
-const pageTitle = "Meet Your Local Cooking Host in Negombo";
+const pageTitle = "Meet Your Local Cooking Host | Negombo Cooking Class";
 const pageDescription =
-  "Meet your local cooking host in Negombo and discover the stories, ingredients and traditions behind authentic Sri Lankan cuisine.";
+  "Meet your local host in Negombo and discover a Sri Lankan cooking class experience filled with traditional recipes, local spices and warm hospitality.";
 
 export const metadata: Metadata = {
   title: {
@@ -61,9 +63,9 @@ export default function AboutPage() {
             Our Sri Lankan Cooking Story
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-white/85 sm:text-base">
-            Welcome to our home kitchen in {townLabel}. We share authentic Sri
-            Lankan recipes, fresh market spices, and warm hospitality passed
-            down through generations.
+            Join us in our home kitchen in {townLabel} for a Sri Lankan cooking
+            class experience shaped by family recipes, fresh market spices and
+            warm local hospitality.
           </p>
           <p className="mt-5 text-xs font-medium tracking-wide text-white/80 sm:text-sm">
             <Link prefetch={false} href="/" className="hover:text-white hover:underline">
@@ -101,27 +103,27 @@ export default function AboutPage() {
             <div className="mt-7 grid grid-cols-2 gap-x-6 gap-y-5">
               <div>
                 <p className="text-2xl font-bold text-foreground sm:text-3xl">
-                  1,500+
+                  ${PRICE_PER_GUEST}
                 </p>
-                <p className="mt-0.5 text-xs text-muted">Happy Guests</p>
+                <p className="mt-0.5 text-xs text-muted">USD per Person</p>
               </div>
               <div>
                 <p className="text-2xl font-bold text-foreground sm:text-3xl">
-                  98%
+                  3–4 hrs
                 </p>
-                <p className="mt-0.5 text-xs text-muted">5-Star Reviews</p>
+                <p className="mt-0.5 text-xs text-muted">Class Duration</p>
               </div>
               <div>
                 <p className="text-2xl font-bold text-foreground sm:text-3xl">
-                  Top Rated
+                  {MIN_BOOKING_GUESTS}–{MAX_BOOKING_GUESTS}
                 </p>
-                <p className="mt-0.5 text-xs text-muted">Local Experience</p>
+                <p className="mt-0.5 text-xs text-muted">Guests per Class</p>
               </div>
               <div>
                 <p className="text-2xl font-bold text-foreground sm:text-3xl">
-                  7+
+                  6
                 </p>
-                <p className="mt-0.5 text-xs text-muted">Traditional Dishes</p>
+                <p className="mt-0.5 text-xs text-muted">Vegetable Curries</p>
               </div>
             </div>
 
@@ -130,7 +132,7 @@ export default function AboutPage() {
                 href="/classes"
                 className="inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-[#294231]"
               >
-                <span>Learn More</span>
+                <span>View Class Timetable</span>
                 <span aria-hidden="true">→</span>
               </Link>
             </div>
@@ -141,8 +143,8 @@ export default function AboutPage() {
             {/* Top image */}
             <div className="relative h-32 w-56 self-start overflow-hidden rounded-2xl border-4 border-white shadow-md sm:h-36 sm:w-64">
               <Image
-                src="/images/home/rice_currt.webp"
-                alt="Plate of rice surrounded by vegetable curries and side dishes"
+                src="/images/home/traditional-sri-lankan-spices.webp"
+                alt="Fresh vegetables, lentils and turmeric prepared in traditional clay bowls"
                 fill
                 sizes="(min-width: 1024px) 40vw, 90vw"
                 className="object-cover"
@@ -153,8 +155,8 @@ export default function AboutPage() {
             <div className="relative h-48 w-64 self-center overflow-visible sm:h-52 sm:w-72">
               <div className="relative h-full w-full overflow-hidden rounded-2xl border-4 border-white shadow-lg">
                 <Image
-                  src="/images/home/rise_curry_2.webp"
-                  alt="Rice and curry served on a banana leaf in a woven basket"
+                  src="/images/home/sri-lankan-rice-and-curry.webp"
+                  alt="Rice and a selection of Sri Lankan curries served in clay pots"
                   fill
                   sizes="(min-width: 1024px) 40vw, 90vw"
                   className="object-cover"
@@ -223,9 +225,6 @@ export default function AboutPage() {
               </li>
             </ul>
 
-            <p className="mt-6 text-[11px] text-muted">
-              * Based on guest feedback and local cooking class reviews.
-            </p>
           </div>
         </div>
       </section>
@@ -263,10 +262,10 @@ export default function AboutPage() {
           </p>
           <div className="mt-7">
             <Link prefetch={false}
-              href="/classes"
+              href="/classes/#timetable"
               className="inline-flex items-center gap-2 rounded-full border border-white/60 px-6 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-white hover:text-brand"
             >
-              <span>Discover More</span>
+              <span>Book Your Cooking Class</span>
             </Link>
           </div>
         </div>
@@ -495,136 +494,30 @@ export default function AboutPage() {
       {/* 6. SEPARATE CLIENT MOMENTS FEED */}
       <ClientMomentsFeed townLabel={townLabel} />
 
-      {/* 7. WHAT OUR CUSTOMERS SAY */}
-      <section
-        aria-labelledby="testimonials-heading"
-        className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24"
-      >
-        <div className="mx-auto max-w-2xl text-center">
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-accent">
-            Guest Stories
-          </p>
-          <h2
-            id="testimonials-heading"
-            className="mt-2 text-3xl font-bold tracking-tight text-brand sm:text-4xl"
-          >
-            What Our Customers Say
+      <ReviewsSection />
+
+      <section aria-labelledby="chefs-heading" className="bg-[#f8faf8] py-16 sm:py-24">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6">
+          <h2 id="chefs-heading" className="text-center text-3xl font-bold tracking-tight text-brand sm:text-4xl">
+            Meet Our Wonderful Hosts
           </h2>
-        </div>
-
-        <div className="mt-12 grid gap-6 md:grid-cols-3">
-          {[
-            {
-              name: "Sarah & Liam",
-              role: "Travelers from Australia",
-              quote:
-                "The highlight of our trip! Everything was hands-on, from scraping fresh coconut to cooking curries in clay pots.",
-              avatar: "/images/home/rice_currt.webp",
-            },
-            {
-              name: "Marco Rossi",
-              role: "Food Lover from Italy",
-              quote:
-                "Warm hospitality and incredible flavors. I finally understand how to balance Sri Lankan spices at home.",
-              avatar: "/images/home/chicken.webp",
-            },
-            {
-              name: "Chloe Bennett",
-              role: "Guest from United Kingdom",
-              quote:
-                "Such a welcoming home kitchen. The eggplant moju and coconut sambol were the best dishes we tasted in Sri Lanka.",
-              avatar: "/images/home/sambola.webp",
-            },
-          ].map((item) => (
-            <article
-              key={item.name}
-              className="flex flex-col items-center rounded-2xl border border-brand/10 bg-white p-7 text-center shadow-sm"
-            >
-              <div className="relative h-16 w-16 overflow-hidden rounded-full border-2 border-accent/40">
-                <Image
-                  src={item.avatar}
-                  alt=""
-                  fill
-                  sizes="64px"
-                  className="object-cover"
-                />
+          <div className="mt-10 rounded-3xl border border-brand/10 bg-white p-6 sm:p-10">
+            {businessInfo.hostPortrait && (
+              <div className="relative mb-6 aspect-[4/3] max-w-md overflow-hidden rounded-2xl">
+                <Image src={businessInfo.hostPortrait.src} alt={businessInfo.hostPortrait.alt} fill sizes="(max-width: 640px) 90vw, 448px" className="object-cover" />
               </div>
-              <p className="mt-5 text-sm leading-relaxed text-muted">
-                &ldquo;{item.quote}&rdquo;
-              </p>
-              <div className="mt-5">
-                <p className="text-sm font-bold text-foreground">{item.name}</p>
-                <p className="text-xs text-muted">{item.role}</p>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      {/* 8. MEET OUR WONDERFUL CHEFS / HOSTS */}
-      <section
-        aria-labelledby="chefs-heading"
-        className="bg-[#f8faf8] py-16 sm:py-24"
-      >
-        <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="mx-auto max-w-2xl text-center">
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-accent">
-              Cooking With Classic Spices
+            )}
+            <h3 className="text-2xl font-semibold text-brand">{businessInfo.hostName}</h3>
+            <p className="mt-4 text-base leading-7 text-muted">
+              {businessInfo.familyTradition} Learn how to prepare vegetables, extract coconut milk,
+              and balance spices while Erangi guides you through the cooking process.
             </p>
-            <h2
-              id="chefs-heading"
-              className="mt-2 text-3xl font-bold tracking-tight text-brand sm:text-4xl"
-            >
-              Meet Our Wonderful Hosts
-            </h2>
-          </div>
-
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {[
-              {
-                name: businessInfo.hostName ?? "Lead Kitchen Host",
-                role: "Traditional Clay-Pot Chef",
-                image: "/images/home/rise_curry_2.webp",
-                alt: "Rice and curry served on a banana leaf in a woven basket",
-              },
-              {
-                name: "Spice & Market Guide",
-                role: "Local Produce Specialist",
-                image: "/images/home/batumoju.webp",
-                alt: "Eggplant moju with sliced chilies and greens in a white bowl",
-              },
-              {
-                name: "Home Hospitality Team",
-                role: "Guest Experience & Table Host",
-                image: "/images/home/sambola.webp",
-                alt: "Bowl of orange coconut sambol with a serving spoon",
-              },
-            ].map((chef) => (
-              <article
-                key={chef.name}
-                className="overflow-hidden rounded-2xl border border-brand/10 bg-white shadow-sm"
-              >
-                <div className="relative aspect-[4/3] w-full overflow-hidden">
-                  <Image
-                    src={chef.image}
-                    alt={chef.alt}
-                    fill
-                    sizes="(min-width: 1024px) 40vw, 90vw"
-                    className="object-cover"
-                  />
-                </div>
-                <div className="p-5">
-                  <h3 className="text-base font-bold text-foreground">
-                    {chef.name}
-                  </h3>
-                  <p className="mt-1 text-xs text-muted">{chef.role}</p>
-                </div>
-              </article>
-            ))}
+            <a href={hostListingUrl} target="_blank" rel="noopener noreferrer" className="mt-5 inline-block text-sm font-semibold text-brand underline">
+              Read more about your hosts on Airbnb
+            </a>
           </div>
         </div>
       </section>
-
       <AboutSeoSections />
     </div>
   );

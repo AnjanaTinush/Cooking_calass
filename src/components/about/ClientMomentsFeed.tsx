@@ -87,7 +87,7 @@ const guestPhotos = [
   {
     src: "/images/abuotUs/guest/IMG_8297.webp",
     thumbnail: "/images/abuotUs/guest/IMG_8297-thumb.webp",
-    alt: "Three guests holding a basket of fresh vegetables in the kitchen",
+    alt: "Family of four holding a basket of fresh vegetables in the kitchen",
   },
   {
     src: "/images/abuotUs/guest/IMG_8300.webp",
@@ -117,12 +117,12 @@ const guestPhotos = [
   {
     src: "/images/abuotUs/guest/IMG_9282.webp",
     thumbnail: "/images/abuotUs/guest/IMG_9282-thumb.webp",
-    alt: "A child in an apron grating coconut at the kitchen counter",
+    alt: "A child in an apron stirring rice in a clay pot",
   },
   {
     src: "/images/abuotUs/guest/IMG_9284.webp",
     thumbnail: "/images/abuotUs/guest/IMG_9284-thumb.webp",
-    alt: "Guests serving themselves from dishes on the dining table",
+    alt: "A family chopping vegetables together at the kitchen table",
   },
   {
     src: "/images/abuotUs/guest/IMG_9418.webp",

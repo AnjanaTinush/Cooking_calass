@@ -8,6 +8,8 @@ import {
   FaqSection,
   FinalCtaSection,
   IntroductionSection,
+  HostSection,
+  TimetableSection,
   LocationSection,
   PhotoGallerySection,
   ReviewsSection,
@@ -17,9 +19,9 @@ import { PopularFoods } from "@/components/home/PopularFoods";
 import { cookingClasses } from "@/data/classes";
 import { heroOrbitDishes, popularFoodDishes } from "@/data/dishes";
 
-const pageTitle = "Negombo Cooking Class – Authentic Sri Lankan Experience";
+const pageTitle = "Negombo Cooking Class | Authentic Sri Lankan Cooking";
 const pageDescription =
-  "Discover authentic Sri Lankan cuisine with a hands-on cooking class in Negombo. Learn traditional recipes and book your local cooking experience.";
+  "Discover authentic Sri Lankan cooking in Negombo. Learn traditional recipes with local hosts and enjoy a hands-on cooking experience. Book your class today.";
 
 export const metadata: Metadata = {
   title: { absolute: pageTitle },
@@ -32,12 +34,14 @@ export default function HomePage() {
     <HomeSections>
       <HeroOrbit dishes={heroOrbitDishes} />
       <IntroductionSection />
-      <CookingPackagesSection cookingClasses={cookingClasses} />
-      <PopularFoods dishes={popularFoodDishes} />
-      <WhyChooseUsSection />
       <ExperienceSection />
-      <PhotoGallerySection />
+      <PopularFoods dishes={popularFoodDishes} />
+      <HostSection />
+      <TimetableSection />
+      <CookingPackagesSection cookingClasses={cookingClasses} />
+      <WhyChooseUsSection />
       <ReviewsSection />
+      <PhotoGallerySection />
       <LocationSection />
       <FaqSection />
       <FinalCtaSection />

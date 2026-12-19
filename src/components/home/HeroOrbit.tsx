@@ -6,6 +6,7 @@ import { useCallback, useState } from "react";
 import { buttonStyles } from "@/components/ui/Button";
 import { siteColors } from "@/data/colors";
 import type { HomeDish } from "@/data/dishes";
+import { PRICE_PER_GUEST, MIN_BOOKING_GUESTS, MAX_BOOKING_GUESTS } from "@/data/timetable";
 
 const ORBIT_RADIUS_PERCENT = 50;
 
@@ -186,19 +187,19 @@ export function HeroOrbit({ dishes }: { dishes: HomeDish[] }) {
           <div className="mt-6 flex flex-wrap gap-3">
             <Link prefetch={false}
               className={`${buttonStyles} bg-brand text-white hover:bg-[#294231]`}
-              href="/classes"
+              href="/classes/#timetable"
             >
-              Book Now
+              Book Your Cooking Class
             </Link>
             <Link prefetch={false}
               className={`${buttonStyles} border border-brand/25 bg-white text-brand hover:bg-brand/5`}
-              href="/classes"
+              href="/#timetable"
             >
-              View Class Times
+              View Class Timetable
             </Link>
           </div>
           <p className="mt-3 text-sm leading-6 text-muted">
-            Daily lunch and dinner classes · Groups of 2 or more
+            ${PRICE_PER_GUEST} USD per person · 3–4 hours · {MIN_BOOKING_GUESTS}–{MAX_BOOKING_GUESTS} guests
           </p>
         </div>
 

@@ -4,6 +4,7 @@ import { buttonStyles } from "@/components/ui/Button";
 import { FaqAccordion, type FaqItem } from "@/components/ui/FaqAccordion";
 import { Reveal } from "@/components/ui/Reveal";
 import { siteColors } from "@/data/colors";
+import { businessInfo, hostListingUrl } from "@/data/business";
 
 const values = [
   {
@@ -88,11 +89,9 @@ export function AboutSeoSections() {
                 Meet Your Local Cooking Host
               </h2>
               <p className="mt-3 text-sm leading-6 text-muted sm:text-base">
-                Your host has spent decades perfecting traditional Sri Lankan
-                dishes in Negombo, Sri Lanka. With patience, humor, and deep
-                knowledge of local spices, every class feels like cooking with
-                family.
+                {businessInfo.familyTradition} Erangi guides guests through vegetable preparation, coconut milk and curry techniques alongside Nuwan.
               </p>
+              <a href={hostListingUrl} target="_blank" rel="noopener noreferrer" className="mt-3 inline-block text-sm font-semibold text-brand underline">Meet the hosts on Airbnb</a>
             </div>
           </Reveal>
         </div>
@@ -157,11 +156,11 @@ export function AboutSeoSections() {
           <Reveal direction="left">
             <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-brand/10 bg-white shadow-xs">
               <Image
-                alt="Plate of rice surrounded by vegetable curries and side dishes"
+                alt="Fresh vegetables, lentils and turmeric in traditional clay cooking pots"
                 className="object-cover transition-transform duration-500 hover:scale-105"
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
-                src="/images/home/rice_currt.webp"
+                src="/images/home/traditional-sri-lankan-spices.webp"
               />
             </div>
           </Reveal>
@@ -261,13 +260,14 @@ export function AboutSeoSections() {
               Explore our daily morning and evening classes in Negombo and
               reserve your spot at the table.
             </p>
-            <div className="mt-7 flex justify-center">
+            <div className="mt-7 flex flex-wrap justify-center gap-3">
               <Link prefetch={false}
                 className={`${buttonStyles} bg-brand text-white hover:bg-[#294231]`}
-                href="/classes"
+                href="/classes/#timetable"
               >
-                View Classes
+                Book Your Cooking Class
               </Link>
+              <Link href="/classes/" className={`${buttonStyles} border border-brand/25 bg-white text-brand hover:bg-brand/5`}>View Class Timetable</Link>
             </div>
           </Reveal>
         </div>

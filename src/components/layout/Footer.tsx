@@ -13,7 +13,8 @@ const quickLinks = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About" },
   { href: "/classes", label: "Timetable" },
-  { href: "/classes", label: "Book a Class" },
+  { href: "/classes/#timetable", label: "Book Your Cooking Class" },
+  { href: "/#faq", label: "FAQ" },
   { href: "/contact", label: "Contact Us" },
 ];
 
@@ -74,7 +75,7 @@ export function Footer() {
                 color: siteColors.foreground,
               }}
             >
-              Reserve a Class
+              Book Your Cooking Class
             </Link>
           </div>
 

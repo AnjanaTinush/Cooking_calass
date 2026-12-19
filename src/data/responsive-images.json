@@ -878,6 +878,17 @@
       1000
     ]
   },
+  "/images/home/negombo-cooking-class.webp": {
+    "width": 800,
+    "hash": "4db195341568",
+    "variantWidths": [
+      96,
+      192,
+      320,
+      480,
+      640
+    ]
+  },
   "/images/home/rice_currt.webp": {
     "width": 600,
     "hash": "1e8b8fc3ceb0",
@@ -908,6 +919,28 @@
       192,
       320,
       480
+    ]
+  },
+  "/images/home/sri-lankan-rice-and-curry.webp": {
+    "width": 800,
+    "hash": "cc8eb3300ed3",
+    "variantWidths": [
+      96,
+      192,
+      320,
+      480,
+      640
+    ]
+  },
+  "/images/home/traditional-sri-lankan-spices.webp": {
+    "width": 720,
+    "hash": "9aa0cc5935bc",
+    "variantWidths": [
+      96,
+      192,
+      320,
+      480,
+      640
     ]
   },
   "/logo.webp": {

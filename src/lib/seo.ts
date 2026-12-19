@@ -52,6 +52,8 @@ export const localBusiness = {
   email: businessInfo.email,
   image: [
     socialImage.url,
+    new URL("/images/home/negombo-cooking-class.webp", siteUrl).href,
+    new URL("/images/home/sri-lankan-rice-and-curry.webp", siteUrl).href,
     new URL("/images/abuotUs/guest/IMG_9708.webp", siteUrl).href,
   ],
   sameAs: socialLinks.map(({ href }) => href),

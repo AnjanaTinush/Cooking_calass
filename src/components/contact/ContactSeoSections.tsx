@@ -3,7 +3,7 @@
 import { buttonStyles } from "@/components/ui/Button";
 import { FaqAccordion, type FaqItem } from "@/components/ui/FaqAccordion";
 import { Reveal } from "@/components/ui/Reveal";
-import { whatsappHref } from "@/data/business";
+import { businessInfo, whatsappHref } from "@/data/business";
 import { siteColors } from "@/data/colors";
 
 const contactFaqs: FaqItem[] = [
@@ -67,7 +67,7 @@ export function ContactSeoSections() {
                 How to Reach Our Cooking Class
               </h2>
               <ul className="mt-3 space-y-2 text-sm leading-6 text-muted">
-                <li>• 5 mins from Colombo international Airport (CMB) — ideal if you&apos;re looking for a cooking class near Negombo Airport</li>
+                <li>• Colombo International Airport (CMB): {businessInfo.airportDistance}</li>
                 <li>• 20 mins from Negombo Beach hotels</li>
                 <li>• 10 mins from Negombo city &amp; lagoon</li>
               </ul>

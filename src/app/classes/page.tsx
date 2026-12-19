@@ -7,10 +7,13 @@ import { TimetableBooking } from "@/components/classes/TimetableBooking";
 import { WhatsIncluded } from "@/components/classes/WhatsIncluded";
 import { WhatYoullCook } from "@/components/classes/WhatYoullCook";
 import { Reveal } from "@/components/ui/Reveal";
+import { buttonStyles } from "@/components/ui/Button";
+import { whatsappHref } from "@/data/business";
+import { MIN_BOOKING_GUESTS, MAX_BOOKING_GUESTS, PRICE_PER_GUEST } from "@/data/timetable";
 
-const pageTitle = "Negombo Cooking Class Timetable & Booking";
+const pageTitle = "Sri Lankan Cooking Classes & Timetable in Negombo";
 const pageDescription =
-  "View daily Sri Lankan lunch and dinner cooking class times in Negombo, pick a date, and book your hands-on culinary experience.";
+  "Explore hands-on cooking classes in Negombo, view lunch and dinner session times, enquire about private groups and book your preferred date.";
 
 export const metadata: Metadata = {
   title: { absolute: pageTitle },
@@ -46,12 +49,17 @@ export default function ClassesPage() {
             id="classes-hero-heading"
             className="text-4xl font-bold tracking-tight text-white sm:text-5xl md:text-6xl"
           >
-            Cooking Class Timetable
+            Cooking Classes in Negombo
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-white/85 sm:text-base">
             Choose a lunch or dinner class and learn to cook traditional Sri
             Lankan dishes with fresh local ingredients.
           </p>
+          <p className="mt-3 text-sm font-semibold text-white">${PRICE_PER_GUEST} USD per person · 3–4 hours · {MIN_BOOKING_GUESTS}–{MAX_BOOKING_GUESTS} guests</p>
+          <div className="mt-6 flex flex-wrap justify-center gap-3">
+            <Link href="#timetable" className={`${buttonStyles} bg-white text-brand hover:bg-white/90`}>Book Your Cooking Class</Link>
+            <Link href="/#faq" className={`${buttonStyles} border border-white/50 text-white hover:bg-white/10`}>Frequently Asked Questions</Link>
+          </div>
           <p className="mt-5 text-xs font-medium tracking-wide text-white/80 sm:text-sm">
             <Link prefetch={false} href="/" className="hover:text-white hover:underline">
               Home
@@ -65,6 +73,22 @@ export default function ClassesPage() {
       {/* 2. CHOOSE YOUR DATE AND CLASS + 3. COMPLETE THE BOOKING + 4. WHAT'S INCLUDED + 5. WHAT YOU'LL COOK */}
       <div className="mx-auto max-w-7xl space-y-16 px-4 py-12 sm:px-6 sm:py-16">
         <Reveal>
+          <section aria-labelledby="private-classes-heading" id="private-classes" className="scroll-mt-24 rounded-3xl border border-brand/15 bg-white p-6 sm:p-8">
+            <h2 id="private-classes-heading" className="text-2xl font-semibold text-brand sm:text-3xl">
+              Private Cooking Classes in Negombo
+            </h2>
+            <p className="mt-3 max-w-3xl text-sm leading-7 text-muted sm:text-base">
+              Visiting as a couple, family or small group? Enquire about a private
+              hands-on session for {MIN_BOOKING_GUESTS} to {MAX_BOOKING_GUESTS} guests.
+              Tell us your preferred date, group size and dietary needs so we can
+              discuss availability and tailor your cooking experience.
+            </p>
+            <a href={whatsappHref} className={`${buttonStyles} mt-5 bg-brand text-white hover:bg-[#294231]`}>
+              Enquire About a Private Class
+            </a>
+          </section>
+        </Reveal>
+        <Reveal>
           <TimetableBooking />
         </Reveal>
         <Reveal>
@@ -73,6 +97,10 @@ export default function ClassesPage() {
         <Reveal>
           <WhatYoullCook />
         </Reveal>
+        <div className="flex flex-wrap justify-center gap-3">
+          <Link href="#timetable" className={`${buttonStyles} bg-brand text-white hover:bg-[#294231]`}>Book Your Cooking Class</Link>
+          <Link href="/#faq" className={`${buttonStyles} border border-brand/25 bg-white text-brand hover:bg-brand/5`}>Frequently Asked Questions</Link>
+        </div>
       </div>
     </div>
   );
