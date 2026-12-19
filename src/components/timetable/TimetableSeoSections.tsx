@@ -4,7 +4,7 @@ import Link from "next/link";
 import { buttonStyles } from "@/components/ui/Button";
 import { FaqAccordion, type FaqItem } from "@/components/ui/FaqAccordion";
 import { Reveal } from "@/components/ui/Reveal";
-import type { CookingClass } from "@/data/classes";
+import { CookingPackagesSection } from "@/components/classes/CookingPackagesSection";
 import { siteColors } from "@/data/colors";
 
 const bookingFaqs: FaqItem[] = [
@@ -46,72 +46,10 @@ const bookingFaqs: FaqItem[] = [
   },
 ];
 
-export function TimetableSeoSections({
-  cookingClasses,
-}: {
-  cookingClasses: CookingClass[];
-}) {
+export function TimetableSeoSections() {
   return (
     <>
-      {/* Class Packages & Menu */}
-      <section
-        aria-labelledby="timetable-packages-heading"
-        className="bg-surface/60 py-14 sm:py-20"
-      >
-        <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <Reveal className="text-center">
-            <p
-              className="text-sm font-semibold uppercase tracking-[0.16em]"
-              style={{ color: siteColors.accent }}
-            >
-              CLASS PACKAGES
-            </p>
-            <h2
-              className="mt-2 text-3xl font-semibold tracking-tight text-brand sm:text-4xl"
-              id="timetable-packages-heading"
-            >
-              Choose Your Cooking Experience
-            </h2>
-          </Reveal>
-
-          <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
-            {cookingClasses.map((pkg, idx) => (
-              <Reveal key={pkg.slug} delayMs={idx * 90}>
-                <div className="flex h-full flex-col justify-between rounded-3xl border border-brand/10 bg-white p-6 shadow-xs transition-transform duration-300 hover:-translate-y-1">
-                  <div>
-                    <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-muted">
-                      <span>{pkg.duration}</span>
-                      <span>{pkg.level}</span>
-                    </div>
-                    <h3 className="mt-3 text-xl font-semibold text-brand">
-                      {pkg.title}
-                    </h3>
-                    <p className="mt-2 text-sm leading-6 text-muted">
-                      {pkg.description}
-                    </p>
-                    <p className="mt-4 text-xs font-semibold uppercase tracking-wider text-brand">
-                      What You&apos;ll Be Cooking
-                    </p>
-                    <ul className="mt-2 space-y-1 text-sm text-foreground/85">
-                      {pkg.menu.map((dish) => (
-                        <li key={dish}>• {dish}</li>
-                      ))}
-                    </ul>
-                  </div>
-                  <div className="mt-6 pt-4 border-t border-brand/10">
-                    <Link prefetch={false}
-                      className={`${buttonStyles} w-full bg-brand text-center text-white hover:bg-[#294231]`}
-                      href="/classes"
-                    >
-                      Book Now
-                    </Link>
-                  </div>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
+      <CookingPackagesSection />
 
       {/* Package Includes, Class Duration & Booking Process */}
       <section
@@ -154,7 +92,7 @@ export function TimetableSeoSections({
                 Plan Your Cooking Experience
               </h2>
               <p className="mt-3 text-sm leading-6 text-muted">
-                Each Sri Lankan rice and curry cooking class lasts 2.5 to 3
+                Each Sri Lankan rice and curry cooking class lasts 3 to 4
                 hours from welcome drink to dining. Whether you prefer a small
                 group or a private cooking class in Negombo, cooking class
                 booking in Negombo is quick and flexible.

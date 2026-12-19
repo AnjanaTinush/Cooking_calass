@@ -679,150 +679,122 @@
       640
     ]
   },
-  "/images/dishes/BeetrootCurry.webp": {
-    "width": 480,
-    "hash": "8c4baca5d093",
+  "/images/dishes/hero-chicken-curry.webp": {
+    "width": 320,
+    "hash": "8d817ecf0868",
     "variantWidths": [
       96,
-      192,
-      320
+      192
     ]
   },
-  "/images/dishes/ChickenCurry.webp": {
-    "width": 601,
-    "hash": "da6bdd6a578f",
+  "/images/dishes/hero-coconut-sambol.webp": {
+    "width": 320,
+    "hash": "df608485b2f6",
     "variantWidths": [
       96,
-      192,
-      320,
-      480
+      192
     ]
   },
-  "/images/dishes/CoconutSambol.webp": {
-    "width": 554,
-    "hash": "dd4d9a0f9bcf",
+  "/images/dishes/hero-dhal-curry.webp": {
+    "width": 320,
+    "hash": "17a2c3048f6e",
     "variantWidths": [
       96,
-      192,
-      320,
-      480
+      192
     ]
   },
-  "/images/dishes/DhalCurry.webp": {
-    "width": 554,
-    "hash": "1fc446b4d8ce",
+  "/images/dishes/hero-eggplant-moju.webp": {
+    "width": 320,
+    "hash": "29017f550e92",
     "variantWidths": [
       96,
-      192,
-      320,
-      480
+      192
     ]
   },
-  "/images/dishes/DrumstickCurry.webp": {
-    "width": 530,
-    "hash": "b10312bacc86",
+  "/images/dishes/hero-fish-curry.webp": {
+    "width": 320,
+    "hash": "25b54e012bda",
     "variantWidths": [
       96,
-      192,
-      320,
-      480
+      192
     ]
   },
-  "/images/dishes/EggplantMoju.webp": {
-    "width": 495,
-    "hash": "aa0f02f2578c",
+  "/images/dishes/hero-papadam.webp": {
+    "width": 320,
+    "hash": "e4c494b459a8",
     "variantWidths": [
       96,
-      192,
-      320,
-      480
+      192
     ]
   },
-  "/images/dishes/FriedBitterGourd.webp": {
-    "width": 452,
-    "hash": "2c295ce7897d",
-    "variantWidths": [
-      96,
-      192,
-      320
-    ]
-  },
-  "/images/dishes/GotuKolaSalad.webp": {
-    "width": 399,
-    "hash": "bd1682cb9d2e",
-    "variantWidths": [
-      96,
-      192,
-      320
-    ]
-  },
-  "/images/dishes/MukunuWennaMallung.webp": {
-    "width": 480,
-    "hash": "ed82fee7cd23",
-    "variantWidths": [
-      96,
-      192,
-      320
-    ]
-  },
-  "/images/dishes/MushroomCurry.webp": {
-    "width": 480,
-    "hash": "6db893274372",
-    "variantWidths": [
-      96,
-      192,
-      320
-    ]
-  },
-  "/images/dishes/PotataCurry.webp": {
-    "width": 335,
-    "hash": "d2f89a875a19",
-    "variantWidths": [
-      96,
-      192,
-      320
-    ]
-  },
-  "/images/dishes/PumpkinCurry.webp": {
-    "width": 452,
-    "hash": "c08e9e856a50",
-    "variantWidths": [
-      96,
-      192,
-      320
-    ]
-  },
-  "/images/dishes/SpicyFishCurry.webp": {
-    "width": 554,
-    "hash": "3867c9920785",
+  "/images/dishes/hero-rice-and-curry.webp": {
+    "width": 1254,
+    "hash": "f608c02a0a98",
     "variantWidths": [
       96,
       192,
       320,
-      480
+      480,
+      640,
+      800,
+      1000
     ]
   },
-  "/images/dishes/SweetPotatoCurry.webp": {
-    "width": 452,
-    "hash": "2fbc7bd695bf",
+  "/images/dishes/mashroom.webp": {
+    "width": 1254,
+    "hash": "8e566117b57e",
     "variantWidths": [
       96,
       192,
-      320
+      320,
+      480,
+      640,
+      800,
+      1000
     ]
   },
-  "/images/dishes/TurkeyBerryCurry.webp": {
-    "width": 453,
-    "hash": "2727ef9ceb23",
+  "/images/dishes/negombo-cooking-class-dinner.webp": {
+    "width": 1280,
+    "hash": "6dbe0a82d7c3",
     "variantWidths": [
       96,
       192,
-      320
+      320,
+      480,
+      640,
+      800,
+      1000
     ]
   },
-  "/images/dishes/jackfruitcurry.webp": {
-    "width": 768,
-    "hash": "bc5448266d40",
+  "/images/dishes/negombo-cooking-class-lunch.webp": {
+    "width": 1280,
+    "hash": "ce90cf22a301",
+    "variantWidths": [
+      96,
+      192,
+      320,
+      480,
+      640,
+      800,
+      1000
+    ]
+  },
+  "/images/dishes/polos.webp": {
+    "width": 1254,
+    "hash": "8272a24c26a2",
+    "variantWidths": [
+      96,
+      192,
+      320,
+      480,
+      640,
+      800,
+      1000
+    ]
+  },
+  "/images/dishes/popular-beetroot-curry.webp": {
+    "width": 800,
+    "hash": "a08cbac6a199",
     "variantWidths": [
       96,
       192,
@@ -831,14 +803,204 @@
       640
     ]
   },
-  "/images/dishes/papadum.webp": {
-    "width": 500,
-    "hash": "2969a458df7a",
+  "/images/dishes/popular-carrot-curry.webp": {
+    "width": 800,
+    "hash": "0e20e9f82d11",
     "variantWidths": [
       96,
       192,
       320,
-      480
+      480,
+      640
+    ]
+  },
+  "/images/dishes/popular-chicken-curry.webp": {
+    "width": 800,
+    "hash": "6fab5f5ee6fc",
+    "variantWidths": [
+      96,
+      192,
+      320,
+      480,
+      640
+    ]
+  },
+  "/images/dishes/popular-coconut-pancakes.webp": {
+    "width": 800,
+    "hash": "83c27e3e7071",
+    "variantWidths": [
+      96,
+      192,
+      320,
+      480,
+      640
+    ]
+  },
+  "/images/dishes/popular-coconut-sambol.webp": {
+    "width": 800,
+    "hash": "88adc63717f1",
+    "variantWidths": [
+      96,
+      192,
+      320,
+      480,
+      640
+    ]
+  },
+  "/images/dishes/popular-dhal-curry.webp": {
+    "width": 800,
+    "hash": "0e371bfd9997",
+    "variantWidths": [
+      96,
+      192,
+      320,
+      480,
+      640
+    ]
+  },
+  "/images/dishes/popular-eggplant-curry.webp": {
+    "width": 800,
+    "hash": "050a85afba28",
+    "variantWidths": [
+      96,
+      192,
+      320,
+      480,
+      640
+    ]
+  },
+  "/images/dishes/popular-eggplant-moju.webp": {
+    "width": 800,
+    "hash": "8f28fa6c966a",
+    "variantWidths": [
+      96,
+      192,
+      320,
+      480,
+      640
+    ]
+  },
+  "/images/dishes/popular-fish-curry.webp": {
+    "width": 800,
+    "hash": "7954eeb63228",
+    "variantWidths": [
+      96,
+      192,
+      320,
+      480,
+      640
+    ]
+  },
+  "/images/dishes/popular-gotukola-sambol.webp": {
+    "width": 800,
+    "hash": "a5138545073f",
+    "variantWidths": [
+      96,
+      192,
+      320,
+      480,
+      640
+    ]
+  },
+  "/images/dishes/popular-green-bean-curry.webp": {
+    "width": 800,
+    "hash": "0990f0bb6d90",
+    "variantWidths": [
+      96,
+      192,
+      320,
+      480,
+      640
+    ]
+  },
+  "/images/dishes/popular-jackfruit-curry.webp": {
+    "width": 800,
+    "hash": "8f848228af5e",
+    "variantWidths": [
+      96,
+      192,
+      320,
+      480,
+      640
+    ]
+  },
+  "/images/dishes/popular-mushroom-curry.webp": {
+    "width": 800,
+    "hash": "c3f37d765da0",
+    "variantWidths": [
+      96,
+      192,
+      320,
+      480,
+      640
+    ]
+  },
+  "/images/dishes/popular-okra-curry.webp": {
+    "width": 800,
+    "hash": "ad5a2a681f18",
+    "variantWidths": [
+      96,
+      192,
+      320,
+      480,
+      640
+    ]
+  },
+  "/images/dishes/popular-papadam.webp": {
+    "width": 800,
+    "hash": "4d466ca5e3d7",
+    "variantWidths": [
+      96,
+      192,
+      320,
+      480,
+      640
+    ]
+  },
+  "/images/dishes/popular-potato-curry.webp": {
+    "width": 800,
+    "hash": "a4a848294b85",
+    "variantWidths": [
+      96,
+      192,
+      320,
+      480,
+      640
+    ]
+  },
+  "/images/dishes/popular-pumpkin-curry.webp": {
+    "width": 800,
+    "hash": "10062ceb6f3a",
+    "variantWidths": [
+      96,
+      192,
+      320,
+      480,
+      640
+    ]
+  },
+  "/images/dishes/popular-turkey-berry-curry.webp": {
+    "width": 800,
+    "hash": "f78c657c487e",
+    "variantWidths": [
+      96,
+      192,
+      320,
+      480,
+      640
+    ]
+  },
+  "/images/dishes/wattakka.webp": {
+    "width": 1254,
+    "hash": "82c62d4663a1",
+    "variantWidths": [
+      96,
+      192,
+      320,
+      480,
+      640,
+      800,
+      1000
     ]
   },
   "/images/home/batumoju.webp": {

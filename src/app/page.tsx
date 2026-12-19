@@ -4,7 +4,6 @@ import { ExperienceSection } from "@/components/home/ExperienceSection";
 import { HeroOrbit } from "@/components/home/HeroOrbit";
 import { HomeSections } from "@/components/home/HomeSections";
 import {
-  CookingPackagesSection,
   FaqSection,
   FinalCtaSection,
   IntroductionSection,
@@ -16,8 +15,8 @@ import {
   WhyChooseUsSection,
 } from "@/components/home/HomeSeoSections";
 import { PopularFoods } from "@/components/home/PopularFoods";
-import { cookingClasses } from "@/data/classes";
-import { heroOrbitDishes, popularFoodDishes } from "@/data/dishes";
+import { CookingPackagesSection } from "@/components/classes/CookingPackagesSection";
+import { heroFeastDish, heroOrbitDishes, popularFoodDishes } from "@/data/dishes";
 
 const pageTitle = "Negombo Cooking Class | Authentic Sri Lankan Cooking";
 const pageDescription =
@@ -32,17 +31,17 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <HomeSections>
-      <HeroOrbit dishes={heroOrbitDishes} />
+      <HeroOrbit centerDish={heroFeastDish} dishes={heroOrbitDishes} />
       <IntroductionSection />
       <ExperienceSection />
       <PopularFoods dishes={popularFoodDishes} />
       <HostSection />
       <TimetableSection />
-      <CookingPackagesSection cookingClasses={cookingClasses} />
+      <CookingPackagesSection />
       <WhyChooseUsSection />
-      <ReviewsSection />
       <PhotoGallerySection />
       <LocationSection />
+      <ReviewsSection />
       <FaqSection />
       <FinalCtaSection />
     </HomeSections>

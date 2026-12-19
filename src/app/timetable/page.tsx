@@ -4,7 +4,6 @@ import { breadcrumbSchema, socialMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { TimetableSeoSections } from "@/components/timetable/TimetableSeoSections";
 import { getLocationLabel } from "@/data/business";
-import { cookingClasses } from "@/data/classes";
 import {
   DAILY_SESSIONS,
   MAX_BOOKING_GUESTS,
@@ -249,13 +248,13 @@ export default function TimetablePage() {
           </div>
 
           <p className="mt-5 text-xs text-muted">
-            Available classes: {cookingClasses.map((c) => c.title).join(" · ")}.
+            Available classes: {DAILY_SESSIONS.map((session) => session.name).join(" · ")}.
             {" "}{MIN_BOOKING_GUESTS} to {MAX_BOOKING_GUESTS} guests per booking · No hidden charges · Recipes emailed after class.
           </p>
         </div>
       </section>
 
-      <TimetableSeoSections cookingClasses={cookingClasses} />
+      <TimetableSeoSections />
     </div>
   );
 }

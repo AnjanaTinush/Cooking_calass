@@ -32,7 +32,7 @@ export default function ClassesPage() {
       >
         <Image
           src="/images/home/rice_currt.webp"
-          alt=""
+          alt="Sri Lankan rice, dhal and vegetable curries with crisp papadam, prepared in a Negombo cooking class"
           fill
           sizes="100vw"
           loading="eager"

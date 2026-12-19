@@ -37,8 +37,8 @@ export function MobileNav({ useWhiteText }: { useWhiteText: boolean }) {
         aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
         className={`inline-flex size-11 items-center justify-center rounded-full border transition focus-visible:outline-2 focus-visible:outline-offset-2 ${
           useWhiteText
-            ? "border-white/40 text-white hover:bg-white/10 focus-visible:outline-white"
-            : "border-brand/20 text-brand hover:bg-brand/5 focus-visible:outline-brand"
+            ? "border-white/60 text-white [text-shadow:0_1px_4px_#133a1b] hover:bg-white/10 focus-visible:outline-white"
+            : "border-brand/40 text-brand [text-shadow:0_0_4px_#fff,0_0_2px_#fff] hover:bg-brand/5 focus-visible:outline-brand"
         }`}
         onClick={() => setIsOpen((open) => !open)}
         type="button"

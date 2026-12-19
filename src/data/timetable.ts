@@ -83,7 +83,7 @@ export const WHAT_YOULL_COOK: CookDishItem[] = [
     description:
       "A vibrant spread of six seasonal vegetable curries—including creamy dhal, tempered beetroot, pumpkin, and okra—slow-cooked in clay pots with fresh coconut milk and curry leaves.",
     image: "/images/home/rise_curry_2.webp",
-    alt: "Assortment of traditional Sri Lankan vegetable curries in clay pots",
+    alt: "Traditional Sri Lankan yellow rice and curries served on a banana leaf",
   },
   {
     id: "fish-or-chicken",

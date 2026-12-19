@@ -43,7 +43,7 @@ export default function AboutPage() {
       >
         <Image
           src="/images/home/rise_curry_2.webp"
-          alt=""
+          alt="Sri Lankan yellow rice and traditional curries served on a banana leaf in a woven basket"
           fill
           sizes="100vw"
           loading="eager"
@@ -63,7 +63,7 @@ export default function AboutPage() {
             Our Sri Lankan Cooking Story
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-white/85 sm:text-base">
-            Join us in our home kitchen in {townLabel} for a Sri Lankan cooking
+            Join us in {townLabel} for an authentic Sri Lankan cooking
             class experience shaped by family recipes, fresh market spices and
             warm local hospitality.
           </p>
@@ -213,7 +213,7 @@ export default function AboutPage() {
               </li>
               <li className="flex items-center gap-2.5">
                 <span className="h-2 w-2 rounded-full bg-accent" />
-                <span>Warm, Welcoming Home Kitchen</span>
+                <span>Warm, Welcoming Cooking Class</span>
               </li>
               <li className="flex items-center gap-2.5">
                 <span className="h-2 w-2 rounded-full bg-accent" />
@@ -236,7 +236,7 @@ export default function AboutPage() {
       >
         <Image
           src="/images/home/batumoju.webp"
-          alt=""
+          alt="Caramelized Sri Lankan eggplant moju with curry leaves and traditional side dishes"
           fill
           sizes="100vw"
           className="object-cover opacity-20"

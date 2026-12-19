@@ -3,7 +3,6 @@ import Link from "next/link";
 import { buttonStyles } from "@/components/ui/Button";
 import { FaqAccordion, type FaqItem } from "@/components/ui/FaqAccordion";
 import { Reveal } from "@/components/ui/Reveal";
-import type { CookingClass } from "@/data/classes";
 import { siteColors } from "@/data/colors";
 import { businessInfo, guestReviews, whatsappHref } from "@/data/business";
 import { DAILY_SESSIONS, PRICE_PER_GUEST, MIN_BOOKING_GUESTS, MAX_BOOKING_GUESTS } from "@/data/timetable";
@@ -30,7 +29,7 @@ export function IntroductionSection() {
             Discover the Taste of Sri Lanka
           </h2>
           <p className="mt-4 text-base leading-7 text-muted sm:text-lg">
-            Step into a welcoming home kitchen in Negombo, Sri Lanka. Grind
+            Join us at Negombo Cooking Class in Sri Lanka. Grind
             fresh spices, simmer traditional curries in clay pots, and enjoy a
             rice and curry feast you have prepared yourself. Discover the local
             flavours and everyday food traditions of the island.
@@ -54,7 +53,7 @@ export function HostSection() {
           </div>
         )}
         <p className="mt-4 text-base leading-7 text-muted sm:text-lg">
-          Your hosts, {businessInfo.hostName}, welcome you into their home kitchen.{" "}
+          Your hosts, {businessInfo.hostName}, welcome you to Negombo Cooking Class.{" "}
           Learn how Sri Lankan families prepare their everyday meals, discover
           the ingredients behind each recipe and ask questions as you cook together.
         </p>
@@ -89,85 +88,6 @@ export function TimetableSection() {
         <Link prefetch={false} href="/classes/#timetable" className={`${buttonStyles} mt-6 bg-brand text-white hover:bg-[#294231]`}>
           Book Your Cooking Class
         </Link>
-      </div>
-    </section>
-  );
-}
-
-export function CookingPackagesSection({
-  cookingClasses,
-}: {
-  cookingClasses: CookingClass[];
-}) {
-  return (
-    <section
-      aria-labelledby="packages-heading"
-      className="bg-background py-14 sm:py-20"
-      id="packages"
-    >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <Reveal className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <p
-              className="text-sm font-semibold uppercase tracking-[0.16em]"
-              style={{ color: siteColors.accent }}
-            >
-              COOKING PACKAGES
-            </p>
-            <h2
-              className="mt-2 text-3xl font-semibold tracking-tight text-brand sm:text-4xl"
-              id="packages-heading"
-            >
-              Explore Our Sri Lankan Cooking Classes
-            </h2>
-          </div>
-          <Link prefetch={false}
-            className="text-sm font-semibold text-brand underline-offset-4 hover:underline"
-            href="/classes"
-          >
-            Compare all packages →
-          </Link>
-        </Reveal>
-
-        <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {cookingClasses.slice(0, 3).map((pkg, idx) => (
-            <Reveal key={pkg.slug} delayMs={idx * 100}>
-              <article className="group flex h-full flex-col justify-between rounded-3xl border border-brand/10 bg-white p-6 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
-                <div>
-                  <div className="flex items-center justify-between gap-2 text-xs font-semibold uppercase tracking-wider text-muted">
-                    <span>{pkg.duration}</span>
-                    <span
-                      className="rounded-full px-2.5 py-0.5 text-white"
-                      style={{ backgroundColor: siteColors.accent }}
-                    >
-                      {pkg.level}
-                    </span>
-                  </div>
-                  <h3 className="mt-3 text-xl font-semibold text-brand">
-                    {pkg.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-6 text-muted">
-                    {pkg.description}
-                  </p>
-                </div>
-                <div className="mt-6 flex items-center gap-3 pt-4 border-t border-brand/10">
-                  <Link prefetch={false}
-                    className={`${buttonStyles} flex-1 bg-brand text-center text-white hover:bg-[#294231]`}
-                    href="/classes/#timetable"
-                  >
-                    Book Your Cooking Class
-                  </Link>
-                  <Link prefetch={false}
-                    className="text-sm font-semibold text-brand hover:underline"
-                    href={`/classes/${pkg.slug}`}
-                  >
-                    Details
-                  </Link>
-                </div>
-              </article>
-            </Reveal>
-          ))}
-        </div>
       </div>
     </section>
   );
@@ -363,18 +283,19 @@ export function LocationSection() {
             Find Our Cooking Class in Negombo
           </h2>
           <p className="mt-3 text-base leading-7 text-muted">
-            Our kitchen in Negombo is convenient for visitors staying near
-            Negombo Beach, the lagoon or Colombo International Airport (CMB).
+            Conveniently located in Negombo, Sri Lanka, just 5 minutes from
+            Bandaranaike International Airport (CMB), and within easy reach of
+            Negombo Beach and the Negombo Lagoon.
           </p>
           <ul className="mt-4 space-y-2 text-sm text-foreground/85">
-            <li>• Accessible from Negombo Beach hotels &amp; guesthouses</li>
-            <li>• From Colombo International Airport (CMB): {businessInfo.airportDistance}</li>
+            <li>• 20 mins from Negombo Beach hotels &amp; guesthouses</li>
+            <li>• 5 mins from Colombo International Airport (CMB)</li>
             <li>• Tuk-tuk &amp; taxi drop-off right at our gate</li>
           </ul>
           <div className="mt-6">
             <Link prefetch={false}
               className={`${buttonStyles} border border-brand/25 bg-white text-brand hover:bg-brand/5`}
-              href="/contact"
+              href="/contact/"
             >
               Get Directions &amp; Contact
             </Link>
@@ -384,7 +305,7 @@ export function LocationSection() {
         <Reveal direction="right">
           <div className="rounded-3xl border border-brand/10 bg-white p-6 shadow-xs">
             <h3 className="text-lg font-semibold text-brand">
-              Negombo Home Kitchen
+              Negombo Cooking Class
             </h3>
             <p className="mt-2 text-sm leading-6 text-muted">
               {businessInfo.address}, Sri Lanka. Contact us for directions before your class.
@@ -418,7 +339,7 @@ const faqs: FaqItem[] = [
   },
   {
     q: "How far is the cooking class from Colombo Airport?",
-    a: `Our home kitchen in Katunayake is ${businessInfo.airportDistance} from Bandaranaike International Airport (CMB). Allow extra time for airport check-in if you have a flight.`,
+    a: `Negombo Cooking Class in Katunayake is ${businessInfo.airportDistance} from Bandaranaike International Airport (CMB). Allow extra time for airport check-in if you have a flight.`,
   },
   {
     q: "Can I book a private cooking class?",

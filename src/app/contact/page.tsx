@@ -43,7 +43,7 @@ export default function ContactPage() {
       >
         <Image
           src="/images/home/rice_currt.webp"
-          alt=""
+          alt="Traditional Sri Lankan rice and curry meal with papadam and vegetable sambol"
           fill
           sizes="100vw"
           loading="eager"

@@ -8,7 +8,7 @@ const steps = [
     number: "01",
     title: "Welcome & Spice Introduction",
     description:
-      "Arrive at our home kitchen and enjoy a warm welcome drink. Your host introduces fresh Sri Lankan spices, herbs, and how to balance roasted curry powders and coconut milk.",
+      "Arrive at Negombo Cooking Class and enjoy a warm welcome drink. Your host introduces fresh Sri Lankan spices, herbs, and how to balance roasted curry powders and coconut milk.",
   },
   {
     number: "02",

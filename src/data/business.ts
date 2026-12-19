@@ -36,7 +36,7 @@ export const businessInfo = {
   email: "negombocookingclass@gmail.com",
 
   address: "No. 401/B7, Saranathissa Mawatha, Andiambalama, Katunayake, Negombo 11450",
-  airportDistance: "about 2 km (approximately 10 minutes by road, depending on traffic)",
+  airportDistance: "about 2 km (approximately 5 minutes by road, depending on traffic)",
 
   // TODO: Supply verified business coordinates and opening hours.
   coordinates: null as { latitude: number; longitude: number } | null,

@@ -179,7 +179,7 @@ export function AboutSeoSections() {
               Inside Our Traditional Sri Lankan Kitchen
             </h2>
             <p className="mt-3 text-base leading-7 text-muted">
-              Our open, spotless home kitchen is equipped with traditional clay
+              At Negombo Cooking Class, our clean, open cooking space is equipped with traditional clay
               pots, stone grinders, and comfortable prep stations—blending
               authentic island tools with modern hygiene.
             </p>
