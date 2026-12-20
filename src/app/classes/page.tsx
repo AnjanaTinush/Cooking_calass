@@ -9,7 +9,7 @@ import { WhatYoullCook } from "@/components/classes/WhatYoullCook";
 import { Reveal } from "@/components/ui/Reveal";
 import { buttonStyles } from "@/components/ui/Button";
 import { whatsappHref } from "@/data/business";
-import { MIN_BOOKING_GUESTS, MAX_BOOKING_GUESTS, PRICE_PER_GUEST } from "@/data/timetable";
+import { MIN_BOOKING_GUESTS, MAX_BOOKING_GUESTS, PRICE_PER_GUEST, RICE_AND_CURRY_MENU_TEXT } from "@/data/timetable";
 
 const pageTitle = "Sri Lankan Cooking Classes & Timetable in Negombo";
 const pageDescription =
@@ -53,7 +53,7 @@ export default function ClassesPage() {
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-white/85 sm:text-base">
             Choose a lunch or dinner class and learn to cook traditional Sri
-            Lankan dishes with fresh local ingredients.
+            Lankan dishes with fresh local ingredients, including {RICE_AND_CURRY_MENU_TEXT}.
           </p>
           <p className="mt-3 text-sm font-semibold text-white">${PRICE_PER_GUEST} USD per person · 4 hours · {MIN_BOOKING_GUESTS}–{MAX_BOOKING_GUESTS} guests</p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">

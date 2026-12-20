@@ -5,7 +5,7 @@ import { AboutSeoSections } from "@/components/about/AboutSeoSections";
 import { ClientMomentsFeed } from "@/components/about/ClientMomentsFeed";
 import { ReviewsSection } from "@/components/home/HomeSeoSections";
 import { businessInfo, getLocationLabel, hostListingUrl } from "@/data/business";
-import { MIN_BOOKING_GUESTS, MAX_BOOKING_GUESTS, PRICE_PER_GUEST } from "@/data/timetable";
+import { MIN_BOOKING_GUESTS, MAX_BOOKING_GUESTS, PRICE_PER_GUEST, RICE_AND_CURRY_MENU_TEXT } from "@/data/timetable";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { businessId, breadcrumbSchema, socialMetadata } from "@/lib/seo";
 
@@ -123,8 +123,15 @@ export default function AboutPage() {
                 <p className="text-2xl font-bold text-foreground sm:text-3xl">
                   6
                 </p>
-                <p className="mt-0.5 text-xs text-muted">Vegetable Curries &amp; 1 Dessert</p>
+                <p className="mt-0.5 text-xs text-muted">Vegetable Curries</p>
               </div>
+            </div>
+
+            <div className="mt-5 rounded-2xl border border-brand/10 bg-background p-4">
+              <p className="text-xs font-semibold uppercase tracking-wide text-accent">Your Full Traditional Meal</p>
+              <p className="mt-2 text-sm leading-6 text-muted">
+                Includes {RICE_AND_CURRY_MENU_TEXT}.
+              </p>
             </div>
 
             <div className="mt-8">
@@ -350,8 +357,7 @@ export default function AboutPage() {
                     Traditional Recipes
                   </h3>
                   <p className="mt-1 text-sm leading-relaxed text-muted">
-                    Learn step-by-step techniques for rice, vegetable curries,
-                    and coconut sambol you can recreate at home.
+                    Learn to prepare {RICE_AND_CURRY_MENU_TEXT} that you can recreate at home.
                   </p>
                 </div>
               </div>
@@ -484,8 +490,8 @@ export default function AboutPage() {
               Cook &amp; Enjoy Fresh
             </h3>
             <p className="mt-2 text-xs leading-relaxed text-muted">
-              Cook 7+ authentic dishes hands-on and share a warm family meal
-              together.
+              Cook 6 vegetable curries, pol sambol, chicken or fish curry and
+              rice, then enjoy papadam and a traditional dessert together.
             </p>
           </div>
         </div>

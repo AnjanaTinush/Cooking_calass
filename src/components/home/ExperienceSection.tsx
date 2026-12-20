@@ -18,7 +18,7 @@ const steps = [
     image: "/images/abuotUs/guest/IMG_1360.webp",
     alt: "A guest stirring a curry in a traditional clay pot at the stove",
     description:
-      "Prepare multiple authentic dishes step by step—from tempering Brinjal Moju and simmering curries in clay pots to pounding fresh Pol Sambol on a traditional stone.",
+      "Prepare 6 seasonal vegetable curries and your choice of chicken or fish curry in clay pots, then pound fresh Pol Sambol on a traditional stone.",
   },
   {
     number: "03",
@@ -26,7 +26,7 @@ const steps = [
     image: "/images/abuotUs/guest/IMG_7012.webp",
     alt: "Guests sharing a freshly cooked Sri Lankan meal around the dining table",
     description:
-      "Sit down to enjoy the full rice and curry spread you cooked, served with crisp papadam and traditional dessert, plus recipe notes so you can recreate it at home.",
+      "Enjoy your red or white rice, curries and sambol with crisp papadam and 1 traditional dessert. Receive the recipes so you can recreate the meal at home.",
   },
 ];
 

@@ -7,16 +7,8 @@ import {
   MAX_BOOKING_GUESTS,
   MIN_BOOKING_GUESTS,
   PRICE_PER_GUEST,
+  RICE_AND_CURRY_MENU,
 } from "@/data/timetable";
-
-const packageMenu = [
-  "Red or white rice",
-  "Six vegetable curries",
-  "Chicken or fish curry",
-  "Coconut sambol",
-  "Papadam",
-  "Traditional dessert",
-];
 
 const packageIncludes = [
   "All ingredients and cooking provisions",
@@ -105,7 +97,7 @@ export function CookingPackagesSection() {
             <div>
               <h4 className="font-semibold text-accent">What you&apos;ll cook</h4>
               <ul className="mt-3 grid gap-x-4 gap-y-2 text-sm leading-6 text-muted sm:grid-cols-2">
-                {packageMenu.map((dish) => (
+                {RICE_AND_CURRY_MENU.map((dish) => (
                   <li key={dish} className="flex items-start gap-2">
                     <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
                     {dish}

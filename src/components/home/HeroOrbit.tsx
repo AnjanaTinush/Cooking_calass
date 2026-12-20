@@ -4,7 +4,7 @@ import type { CSSProperties } from "react";
 import { buttonStyles } from "@/components/ui/Button";
 import { siteColors } from "@/data/colors";
 import type { HomeDish } from "@/data/dishes";
-import { PRICE_PER_GUEST, MIN_BOOKING_GUESTS, MAX_BOOKING_GUESTS } from "@/data/timetable";
+import { PRICE_PER_GUEST, MIN_BOOKING_GUESTS, MAX_BOOKING_GUESTS, RICE_AND_CURRY_MENU_TEXT } from "@/data/timetable";
 
 const MOBILE_ORBIT = { centerX: 60, radius: 40, start: 270, sweep: 180 };
 const DESKTOP_ORBIT = { centerX: 89, radius: 85, start: 220, sweep: 80 };
@@ -50,8 +50,8 @@ export function HeroOrbit({
           </h1>
           <p className="mt-5 max-w-lg text-base leading-7 text-foreground/80 sm:text-lg sm:leading-8">
             Experience authentic Sri Lankan cooking in Negombo, Sri Lanka with a
-            welcoming local host. Cook traditional rice and curry with fresh
-            spices, then sit down and enjoy the meal you made.
+            welcoming local host. Cook {RICE_AND_CURRY_MENU_TEXT}, then sit down
+            and enjoy the meal you made.
           </p>
 
           <div className="mt-6 flex flex-wrap gap-3">

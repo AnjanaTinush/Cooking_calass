@@ -6,7 +6,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { siteColors } from "@/data/colors";
 import { businessInfo, whatsappHref } from "@/data/business";
 import { ReviewsCarousel } from "@/components/home/ReviewsCarousel";
-import { DAILY_SESSIONS, PRICE_PER_GUEST, MIN_BOOKING_GUESTS, MAX_BOOKING_GUESTS } from "@/data/timetable";
+import { DAILY_SESSIONS, PRICE_PER_GUEST, MIN_BOOKING_GUESTS, MAX_BOOKING_GUESTS, RICE_AND_CURRY_MENU_TEXT } from "@/data/timetable";
 
 export function IntroductionSection() {
   return (
@@ -341,7 +341,7 @@ export function LocationSection() {
 const faqs: FaqItem[] = [
   {
     q: "What is included in the cooking class?",
-    a: `For $${PRICE_PER_GUEST} USD per person, you receive all ingredients, hands-on guidance, tea or coffee, mineral water, the meal you prepare (rice, six vegetable curries, chicken or fish curry, coconut sambol, papadam and dessert), and recipes by email.`,
+    a: `For $${PRICE_PER_GUEST} USD per person, you receive all ingredients, hands-on guidance, tea or coffee, mineral water, the meal you prepare (${RICE_AND_CURRY_MENU_TEXT}), and recipes by email.`,
   },
   {
     q: "How long does the cooking class take?",

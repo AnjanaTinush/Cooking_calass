@@ -12,7 +12,7 @@ export function Reveal({ children, className = "", direction = "up", delayMs = 0
     <div
       className={`reveal-on-scroll ${className}`.trim()}
       data-reveal-direction={direction}
-      style={{ "--reveal-delay": `${Math.min(delayMs * 1.5, 420)}ms` } as CSSProperties}
+      style={{ "--reveal-delay": `${Math.min(delayMs * 1.1, 300)}ms` } as CSSProperties}
     >
       {children}
     </div>

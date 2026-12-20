@@ -4,6 +4,20 @@ export const MIN_BOOKING_GUESTS = 2;
 export const MAX_BOOKING_GUESTS = 8;
 export const PRICE_PER_GUEST = 30;
 
+export const RICE_AND_CURRY_MENU = [
+  "Red or white rice",
+  "6 vegetable curries",
+  "Pol sambol (coconut sambol)",
+  "Chicken or fish curry",
+  "Papadam",
+  "1 traditional dessert",
+];
+
+export const RICE_AND_CURRY_MENU_TEXT = new Intl.ListFormat("en", {
+  style: "long",
+  type: "conjunction",
+}).format(RICE_AND_CURRY_MENU.map((dish) => dish.toLowerCase()));
+
 export type DailySession = {
   id: SessionId;
   name: string;
@@ -51,12 +65,12 @@ export const INCLUDED_ITEMS = [
   {
     id: "meal-included",
     title: "Lunch or dinner included",
-    detail: "Sit down and enjoy the full meal you cooked at the end of class.",
+    detail: "Enjoy rice, 6 vegetable curries, pol sambol, chicken or fish curry, and papadam at the end of class.",
   },
   {
     id: "local-dessert",
-    title: "Traditional Sri Lankan dessert",
-    detail: "Finish your lunch or dinner with a delicious local Sri Lankan dessert.",
+    title: "1 traditional Sri Lankan dessert",
+    detail: "Finish your lunch or dinner with one traditional Sri Lankan dessert.",
   },
   {
     id: "recipes-emailed",
@@ -84,7 +98,7 @@ export const WHAT_YOULL_COOK: CookDishItem[] = [
   },
   {
     id: "six-curries",
-    name: "Six Traditional Vegetable Curries",
+    name: "6 Traditional Vegetable Curries",
     description:
       "A vibrant spread of six seasonal vegetable curries—including creamy dhal, tempered beetroot, pumpkin, and okra—slow-cooked in clay pots with fresh coconut milk and curry leaves.",
     image: "/images/home/rise_curry_2.webp",
@@ -92,7 +106,7 @@ export const WHAT_YOULL_COOK: CookDishItem[] = [
   },
   {
     id: "fish-or-chicken",
-    name: "Sri Lankan Fish or Chicken Curry",
+    name: "Sri Lankan Chicken or Fish Curry",
     description:
       "Choose between rich, dark-roasted Sri Lankan chicken curry or tangy southern-style Malu Ambul Thiyal (sour fish curry) simmered with goraka, black pepper, and pandan.",
     image: "/images/home/chicken.webp",
@@ -107,20 +121,20 @@ export const WHAT_YOULL_COOK: CookDishItem[] = [
     alt: "Fresh Sri Lankan coconut sambol in a serving bowl",
   },
   {
-    id: "brinjal-moju",
-    name: "Brinjal Moju & Crisp Papadam",
+    id: "papadam",
+    name: "Crisp Papadam",
     description:
-      "Sweet, tangy, caramelized eggplant pickle tempered with mustard seeds and vinegar, served alongside golden, crisp lentil papadams for irresistible crunch.",
-    image: "/images/home/batumoju.webp",
-    alt: "Traditional Sri Lankan Brinjal Moju caramelized eggplant dish",
+      "Golden, crisp papadam served alongside the fragrant rice and curries for a delicious crunch.",
+    image: "/images/dishes/hero-papadam.webp",
+    alt: "Golden Sri Lankan papadams in a clay dish",
   },
   {
     id: "dessert",
-    name: "Traditional Sri Lankan Dessert",
+    name: "1 Traditional Sri Lankan Dessert",
     description:
       "Finish your feast with a classic local sweet—such as creamy curd with kithul treacle or warm coconut-jaggery treats—paired with a cup of Ceylon tea.",
-    image: "/images/home/rice_currt.webp",
-    alt: "Traditional Sri Lankan meal spread",
+    image: "/images/dishes/popular-coconut-pancakes.webp",
+    alt: "Traditional Sri Lankan coconut-filled pancakes",
   },
 ];
 

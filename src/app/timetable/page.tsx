@@ -9,6 +9,7 @@ import {
   MAX_BOOKING_GUESTS,
   MIN_BOOKING_GUESTS,
   PRICE_PER_GUEST,
+  RICE_AND_CURRY_MENU_TEXT,
 } from "@/data/timetable";
 
 const townLabel = getLocationLabel();
@@ -27,13 +28,13 @@ const sessionHighlights = {
   lunch: [
     "$30 USD per person · 2 to 8 guests · No hidden charges",
     "Tea or coffee, mineral water & all provisions included",
-    "Cook Rice (Red or White), 6 Vegetable Curries, Chicken or Fish Curry, Coconut Sambol, Papadam & Traditional Dessert",
+    `Cook ${RICE_AND_CURRY_MENU_TEXT}`,
     "Enjoy your handmade lunch & receive all recipes by email",
   ],
   dinner: [
     "$30 USD per person · 2 to 8 guests · No hidden charges",
     "Tea or coffee, mineral water & all provisions included",
-    "Cook Rice (Red or White), 6 Vegetable Curries, Chicken or Fish Curry, Coconut Sambol, Papadam & Traditional Dessert",
+    `Cook ${RICE_AND_CURRY_MENU_TEXT}`,
     "Enjoy your handmade dinner & receive all recipes by email",
   ],
 };

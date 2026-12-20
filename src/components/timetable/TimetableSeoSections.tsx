@@ -6,6 +6,7 @@ import { FaqAccordion, type FaqItem } from "@/components/ui/FaqAccordion";
 import { Reveal } from "@/components/ui/Reveal";
 import { CookingPackagesSection } from "@/components/classes/CookingPackagesSection";
 import { siteColors } from "@/data/colors";
+import { RICE_AND_CURRY_MENU_TEXT } from "@/data/timetable";
 
 const bookingFaqs: FaqItem[] = [
   {
@@ -38,7 +39,7 @@ const bookingFaqs: FaqItem[] = [
   },
   {
     q: "What is included in the cooking class price?",
-    a: "Your $30 USD per person fee covers all provisions, tea or coffee, mineral water, hands-on instruction for Rice, 6 Vegetable Curries, Chicken or Fish Curry, Coconut Sambol, Papadam, Traditional Dessert, your meal, and emailed recipes.",
+    a: `Your $30 USD per person fee covers all provisions, tea or coffee, mineral water, hands-on instruction for ${RICE_AND_CURRY_MENU_TEXT}, your meal, and emailed recipes.`,
   },
   {
     q: "Can I cancel or reschedule my cooking class reservation?",

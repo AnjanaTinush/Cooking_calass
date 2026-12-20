@@ -8,7 +8,7 @@ import { businessInfo, getLocationLabel, whatsappHref } from "@/data/business";
 import { siteName } from "@/data/site";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbSchema, socialMetadata } from "@/lib/seo";
-import { DAILY_SESSIONS } from "@/data/timetable";
+import { DAILY_SESSIONS, RICE_AND_CURRY_MENU_TEXT } from "@/data/timetable";
 import { buttonStyles } from "@/components/ui/Button";
 
 const townLabel = getLocationLabel();
@@ -201,6 +201,9 @@ export default function ContactPage() {
             </ul>
             <p className="mt-3 text-sm text-muted">
               All times are in Sri Lanka. Sunday classes are by reservation.
+            </p>
+            <p className="mt-3 text-sm leading-6 text-muted">
+              Both sessions include {RICE_AND_CURRY_MENU_TEXT}.
             </p>
             <Link href="/classes/#timetable" className={`${buttonStyles} mt-5 bg-brand text-white hover:bg-[#294231]`}>
               Book Your Cooking Class

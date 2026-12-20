@@ -82,21 +82,23 @@ a {
 @media (prefers-reduced-motion: no-preference) {
   .reveal-on-scroll[data-scroll-revealed="true"] {
     --reveal-start: translateY(42px);
-    animation: reveal-entry 1800ms cubic-bezier(0.25, 0.46, 0.45, 0.94) var(--reveal-delay, 0ms) backwards;
+    --reveal-settle: translateY(8px);
+    animation: reveal-entry 2100ms cubic-bezier(0.18, 0.75, 0.3, 1) var(--reveal-delay, 0ms) backwards;
   }
 
-  .reveal-on-scroll[data-reveal-direction="left"] { --reveal-start: translateX(-36px); }
-  .reveal-on-scroll[data-reveal-direction="right"] { --reveal-start: translateX(36px); }
-  .reveal-on-scroll[data-reveal-direction="scale"] { --reveal-start: scale(0.92); }
+  .reveal-on-scroll[data-reveal-direction="left"] { --reveal-start: translateX(-36px); --reveal-settle: translateX(-7px); }
+  .reveal-on-scroll[data-reveal-direction="right"] { --reveal-start: translateX(36px); --reveal-settle: translateX(7px); }
+  .reveal-on-scroll[data-reveal-direction="scale"] { --reveal-start: scale(0.92); --reveal-settle: scale(0.985); }
 
   .motion-hero > * {
     --reveal-start: translateY(32px);
-    animation: reveal-entry 1600ms cubic-bezier(0.25, 0.46, 0.45, 0.94) backwards;
+    --reveal-settle: translateY(6px);
+    animation: reveal-entry 1850ms cubic-bezier(0.18, 0.75, 0.3, 1) backwards;
   }
 
-  .motion-hero > :nth-child(2) { animation-delay: 150ms; }
-  .motion-hero > :nth-child(3) { animation-delay: 300ms; }
-  .motion-hero > :nth-child(n + 4) { animation-delay: 450ms; }
+  .motion-hero > :nth-child(2) { animation-delay: 90ms; }
+  .motion-hero > :nth-child(3) { animation-delay: 180ms; }
+  .motion-hero > :nth-child(n + 4) { animation-delay: 270ms; }
 
   .motion-entrance {
     animation: rise-in 380ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
@@ -104,7 +106,8 @@ a {
 
   .motion-photo-entrance {
     --reveal-start: scale(0.92);
-    animation: reveal-entry 1850ms cubic-bezier(0.25, 0.46, 0.45, 0.94) backwards;
+    --reveal-settle: scale(0.985);
+    animation: reveal-entry 2200ms cubic-bezier(0.18, 0.75, 0.3, 1) backwards;
   }
 
   .motion-lift {
@@ -132,6 +135,7 @@ a {
 
 @keyframes reveal-entry {
   from { opacity: 0.22; transform: var(--reveal-start); }
+  35% { opacity: 0.92; transform: var(--reveal-settle); }
   to { opacity: 1; transform: none; }
 }
 

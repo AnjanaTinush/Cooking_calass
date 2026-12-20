@@ -1,3 +1,5 @@
+import { RICE_AND_CURRY_MENU } from "@/data/timetable";
+
 export type CookingClass = {
   slug: string;
   title: string;
@@ -17,7 +19,7 @@ export const cookingClasses: CookingClass[] = [
     duration: "3 hours",
     level: "All levels",
     format: "Hands-on, small group",
-    menu: ["Steamed rice", "Seasonal vegetable curries", "Coconut sambol"],
+    menu: RICE_AND_CURRY_MENU,
   },
   {
     slug: "hoppers-and-sambols",
