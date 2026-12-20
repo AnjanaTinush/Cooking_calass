@@ -16,7 +16,7 @@ export function GoogleMapSection({
     <iframe
       title={`Google Map - ${locationLabel}`}
       src={`https://www.google.com/maps/embed/v1/place?${params}`}
-      className="mt-6 h-[270px] w-full rounded-2xl border border-brand/15 sm:h-[300px]"
+      className="reveal-on-scroll mt-6 h-[270px] w-full rounded-2xl border border-brand/15 sm:h-[300px]"
       loading="lazy"
       allowFullScreen
       referrerPolicy="no-referrer-when-downgrade"

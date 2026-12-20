@@ -79,22 +79,86 @@ a {
   }
 }
 
-/* Native scroll-linked movement is optional and never hides prerendered content. */
-@supports (animation-timeline: view()) {
-  @media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
-    .reveal-on-scroll {
-      animation: reveal-entry linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 85%;
-      --reveal-start: translateY(12px);
-    }
-    .reveal-on-scroll[data-reveal-direction="left"] { --reveal-start: translateX(-12px); }
-    .reveal-on-scroll[data-reveal-direction="right"] { --reveal-start: translateX(12px); }
-    .reveal-on-scroll[data-reveal-direction="scale"] { --reveal-start: scale(0.98); }
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-on-scroll[data-scroll-revealed="true"] {
+    --reveal-start: translateY(42px);
+    animation: reveal-entry 1800ms cubic-bezier(0.25, 0.46, 0.45, 0.94) var(--reveal-delay, 0ms) backwards;
   }
+
+  .reveal-on-scroll[data-reveal-direction="left"] { --reveal-start: translateX(-36px); }
+  .reveal-on-scroll[data-reveal-direction="right"] { --reveal-start: translateX(36px); }
+  .reveal-on-scroll[data-reveal-direction="scale"] { --reveal-start: scale(0.92); }
+
+  .motion-hero > * {
+    --reveal-start: translateY(32px);
+    animation: reveal-entry 1600ms cubic-bezier(0.25, 0.46, 0.45, 0.94) backwards;
+  }
+
+  .motion-hero > :nth-child(2) { animation-delay: 150ms; }
+  .motion-hero > :nth-child(3) { animation-delay: 300ms; }
+  .motion-hero > :nth-child(n + 4) { animation-delay: 450ms; }
+
+  .motion-entrance {
+    animation: rise-in 380ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+
+  .motion-photo-entrance {
+    --reveal-start: scale(0.92);
+    animation: reveal-entry 1850ms cubic-bezier(0.25, 0.46, 0.45, 0.94) backwards;
+  }
+
+  .motion-lift {
+    transition: translate 240ms ease, box-shadow 240ms ease, background-color 240ms ease;
+  }
+
+  .motion-press:active:not(:disabled) {
+    scale: 0.97;
+  }
+
+  .motion-press { transition: scale 150ms ease, background-color 180ms ease, box-shadow 180ms ease, color 180ms ease; }
+
+  .booking-date[aria-pressed="true"]:not(:disabled),
+  .booking-session[aria-checked="true"] .booking-check {
+    animation: selection-in 280ms ease-out;
+  }
+
+  .motion-dialog { animation: photo-in 280ms ease-out backwards; }
+
+  .motion-field {
+    transition: border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+  }
+
 }
 
 @keyframes reveal-entry {
-  from { transform: var(--reveal-start); }
-  to { transform: none; }
+  from { opacity: 0.22; transform: var(--reveal-start); }
+  to { opacity: 1; transform: none; }
+}
+
+.motion-field:focus {
+  background-color: white;
+  box-shadow: 0 0 0 3px rgb(30 86 41 / 12%);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .motion-lift:hover {
+    translate: 0 -4px;
+    box-shadow: 0 12px 28px rgb(36 49 39 / 12%);
+  }
+}
+
+@keyframes rise-in {
+  from { opacity: 0.65; translate: 0 14px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@keyframes photo-in {
+  from { opacity: 0.7; scale: 0.96; }
+  to { opacity: 1; scale: 1; }
+}
+
+@keyframes selection-in {
+  0% { scale: 0.92; }
+  65% { scale: 1.05; }
+  100% { scale: 1; }
 }

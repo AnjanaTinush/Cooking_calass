@@ -333,7 +333,7 @@ export function TimetableBooking() {
     <div className="scroll-mt-24 space-y-12" id="timetable">
       {/* SECTION 2: CHOOSE YOUR DATE AND CLASS */}
       <section aria-labelledby="choose-date-class-heading">
-        <div className="mb-6">
+        <div className="reveal-on-scroll mb-6">
           <p
             className="text-sm font-semibold uppercase tracking-[0.16em]"
             style={{ color: siteColors.accent }}
@@ -350,7 +350,7 @@ export function TimetableBooking() {
 
         <div className="grid min-w-0 gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:items-start">
           {/* Compact Month Calendar */}
-          <div className="min-w-0 rounded-3xl bg-[#f7f8f6] p-3 sm:p-6">
+          <div className="reveal-on-scroll min-w-0 rounded-3xl bg-[#f7f8f6] p-3 sm:p-6" data-reveal-direction="left">
             <div className="flex items-center justify-between gap-2">
               <h3 className="text-base font-semibold text-brand sm:text-lg">
                 {formatMonthYearLabel(viewYear, viewMonth)}
@@ -417,7 +417,7 @@ export function TimetableBooking() {
                   <button
                     aria-label={formatColomboDateLabel(cell.dateKey)}
                     aria-pressed={isSelected}
-                    className={`relative m-auto flex h-11 w-full max-w-11 items-center justify-center rounded-full text-sm font-medium transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand sm:max-w-11 ${
+                    className={`booking-date motion-press relative m-auto flex h-11 w-full max-w-11 items-center justify-center rounded-full text-sm font-medium transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand sm:max-w-11 ${
                       isDisabled
                         ? "cursor-not-allowed text-muted/40 line-through"
                         : isSelected
@@ -449,7 +449,7 @@ export function TimetableBooking() {
           </div>
 
           {/* Daily Session Cards */}
-          <div className="min-w-0">
+          <div className="reveal-on-scroll min-w-0" data-reveal-direction="right">
             <div className="mb-4">
               <h3 className="text-lg font-semibold text-brand sm:text-xl">
                 {formattedSelectedDate}
@@ -479,7 +479,7 @@ export function TimetableBooking() {
                 return (
                   <button
                     aria-checked={isSelected}
-                    className={`flex w-full items-start justify-between gap-4 rounded-3xl p-5 text-left transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand sm:p-6 ${
+                    className={`booking-session motion-press flex w-full items-start justify-between gap-4 rounded-3xl p-5 text-left transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand sm:p-6 ${
                       isDisabled
                         ? "cursor-not-allowed bg-[#f7f8f6] opacity-55"
                         : isSelected
@@ -517,7 +517,7 @@ export function TimetableBooking() {
 
                     <span
                       aria-hidden="true"
-                      className={`mt-1 inline-flex size-7 shrink-0 items-center justify-center rounded-full border-2 text-sm font-bold transition ${
+                      className={`booking-check mt-1 inline-flex size-7 shrink-0 items-center justify-center rounded-full border-2 text-sm font-bold transition ${
                         isSelected
                           ? "border-brand bg-brand text-white"
                           : "border-brand/25 bg-transparent text-transparent"
@@ -544,7 +544,7 @@ export function TimetableBooking() {
       >
         <div className="grid min-w-0 gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
           {/* Compact Summary + Guest Count */}
-          <div className="min-w-0">
+          <div className="reveal-on-scroll min-w-0" data-reveal-direction="left">
             <p
               className="text-sm font-semibold uppercase tracking-[0.16em]"
               style={{ color: siteColors.accent }}
@@ -618,18 +618,18 @@ export function TimetableBooking() {
               </div>
               <div className="flex justify-between gap-4 border-t border-brand/10 pt-3">
                 <dt className="font-medium text-foreground">Total</dt>
-                <dd className="font-semibold text-brand">${guests * PRICE_PER_GUEST}</dd>
+                <dd className="motion-entrance font-semibold text-brand" key={guests}>${guests * PRICE_PER_GUEST}</dd>
               </div>
             </dl>
 
           </div>
 
           {/* Booking Details Form (reuses site form styling & fields) */}
-          <div className="min-w-0">
+          <div className="reveal-on-scroll min-w-0" data-reveal-direction="right">
             {submittedRequest ? (
               <div
                 aria-live="polite"
-                className="rounded-2xl border border-brand/20 bg-background/80 p-6"
+                className="motion-entrance rounded-2xl border border-brand/20 bg-background/80 p-6"
                 role="status"
               >
                 <p className="text-sm font-semibold uppercase tracking-[0.14em] text-accent">

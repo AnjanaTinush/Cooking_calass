@@ -44,7 +44,7 @@ export default function ClassesPage() {
           className="absolute inset-0 bg-gradient-to-b from-[#1a2a1e]/85 via-brand/85 to-brand/95"
         />
 
-        <div className="relative mx-auto max-w-3xl px-4 sm:px-6">
+        <div className="motion-hero relative mx-auto max-w-3xl px-4 sm:px-6">
           <h1
             id="classes-hero-heading"
             className="text-4xl font-bold tracking-tight text-white sm:text-5xl md:text-6xl"
@@ -55,7 +55,7 @@ export default function ClassesPage() {
             Choose a lunch or dinner class and learn to cook traditional Sri
             Lankan dishes with fresh local ingredients.
           </p>
-          <p className="mt-3 text-sm font-semibold text-white">${PRICE_PER_GUEST} USD per person · 3–4 hours · {MIN_BOOKING_GUESTS}–{MAX_BOOKING_GUESTS} guests</p>
+          <p className="mt-3 text-sm font-semibold text-white">${PRICE_PER_GUEST} USD per person · 4 hours · {MIN_BOOKING_GUESTS}–{MAX_BOOKING_GUESTS} guests</p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <Link href="#timetable" className={`${buttonStyles} bg-white text-brand hover:bg-white/90`}>Book Your Cooking Class</Link>
             <Link href="/#faq" className={`${buttonStyles} border border-white/50 text-white hover:bg-white/10`}>Frequently Asked Questions</Link>
@@ -88,16 +88,10 @@ export default function ClassesPage() {
             </a>
           </section>
         </Reveal>
-        <Reveal>
-          <TimetableBooking />
-        </Reveal>
-        <Reveal>
-          <WhatsIncluded />
-        </Reveal>
-        <Reveal>
-          <WhatYoullCook />
-        </Reveal>
-        <div className="flex flex-wrap justify-center gap-3">
+        <TimetableBooking />
+        <WhatsIncluded />
+        <WhatYoullCook />
+        <div className="reveal-on-scroll flex flex-wrap justify-center gap-3">
           <Link href="#timetable" className={`${buttonStyles} bg-brand text-white hover:bg-[#294231]`}>Book Your Cooking Class</Link>
           <Link href="/#faq" className={`${buttonStyles} border border-brand/25 bg-white text-brand hover:bg-brand/5`}>Frequently Asked Questions</Link>
         </div>

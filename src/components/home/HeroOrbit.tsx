@@ -35,7 +35,7 @@ export function HeroOrbit({
       />
 
       <div className="relative mx-auto grid w-full max-w-7xl items-center gap-6 px-4 py-8 sm:gap-10 sm:px-6 sm:py-12 lg:grid-cols-2 lg:gap-4">
-        <div>
+        <div className="motion-hero">
           <p
             className="text-sm font-semibold uppercase tracking-[0.18em]"
             style={{ color: siteColors.accent }}
@@ -69,11 +69,11 @@ export function HeroOrbit({
             </Link>
           </div>
           <p className="mt-3 text-sm leading-6 text-muted">
-            ${PRICE_PER_GUEST} USD per person · 3–4 hours · {MIN_BOOKING_GUESTS}–{MAX_BOOKING_GUESTS} guests
+            ${PRICE_PER_GUEST} USD per person · 4 hours · {MIN_BOOKING_GUESTS}–{MAX_BOOKING_GUESTS} guests
           </p>
         </div>
 
-        <figure className="relative mx-auto aspect-square w-full max-w-[540px] lg:max-w-[580px]" aria-label="Sri Lankan rice and curry with traditional side dishes">
+        <figure className="motion-photo-entrance relative mx-auto aspect-square w-full max-w-[540px] lg:max-w-[580px]" aria-label="Sri Lankan rice and curry with traditional side dishes">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute left-[20%] top-[10%] aspect-square w-[80%] rounded-full border-2 border-dashed border-brand/30 [clip-path:inset(0_50%_0_0)] lg:left-[4%] lg:top-1/2 lg:w-[170%] lg:-translate-y-1/2"

@@ -23,6 +23,8 @@
 # misc
 .DS_Store
 *.pem
+# Full-resolution guest photo originals, kept locally outside public.
+/.original-guest-photos/
 
 # debug
 npm-debug.log*

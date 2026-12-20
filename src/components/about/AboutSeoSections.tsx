@@ -154,14 +154,34 @@ export function AboutSeoSections() {
       >
         <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-2">
           <Reveal direction="left">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-brand/10 bg-white shadow-xs">
-              <Image
-                alt="Fresh vegetables, lentils and turmeric in traditional clay cooking pots"
-                className="object-cover transition-transform duration-500 hover:scale-105"
-                fill
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                src="/images/home/traditional-sri-lankan-spices.webp"
-              />
+            <div className="grid aspect-[5/4] grid-cols-[1.15fr_0.85fr] grid-rows-2 gap-2 sm:gap-3">
+              <div className="relative row-span-2 overflow-hidden rounded-2xl border border-brand/10 bg-white shadow-sm sm:rounded-3xl">
+                <Image
+                  alt="A guest preparing a traditional Sri Lankan curry at the kitchen stove"
+                  className="object-cover transition-transform duration-500 motion-safe:hover:scale-105"
+                  fill
+                  sizes="(min-width: 1024px) 27vw, 53vw"
+                  src="/images/abuotUs/guest/IMG_1278.webp"
+                />
+              </div>
+              <div className="relative overflow-hidden rounded-2xl border border-brand/10 bg-white shadow-sm sm:rounded-3xl">
+                <Image
+                  alt="Fresh vegetables and spices prepared in clay bowls for the cooking class"
+                  className="object-cover transition-transform duration-500 motion-safe:hover:scale-105"
+                  fill
+                  sizes="(min-width: 1024px) 20vw, 40vw"
+                  src="/images/abuotUs/guest/IMG_7003.webp"
+                />
+              </div>
+              <div className="relative overflow-hidden rounded-2xl border border-brand/10 bg-white shadow-sm sm:rounded-3xl">
+                <Image
+                  alt="Freshly cooked rice and traditional Sri Lankan curries served in clay bowls"
+                  className="object-cover transition-transform duration-500 motion-safe:hover:scale-105"
+                  fill
+                  sizes="(min-width: 1024px) 20vw, 40vw"
+                  src="/images/abuotUs/guest/IMG_0414.webp"
+                />
+              </div>
             </div>
           </Reveal>
 

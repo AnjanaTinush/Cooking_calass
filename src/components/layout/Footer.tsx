@@ -37,7 +37,7 @@ export function Footer() {
     >
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-14">
         <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-[1.35fr_0.8fr_1fr_0.75fr]">
-          <div className="min-w-0">
+          <div className="reveal-on-scroll min-w-0">
             <Link prefetch={false} href="/" aria-label={`${siteName} home`} className="inline-block">
               <Image
                 src="/logo.webp"
@@ -79,7 +79,7 @@ export function Footer() {
             </Link>
           </div>
 
-          <nav aria-labelledby="footer-quick-links">
+          <nav className="reveal-on-scroll" aria-labelledby="footer-quick-links">
             <h2
               className={headingStyles}
               id="footer-quick-links"
@@ -99,7 +99,7 @@ export function Footer() {
           </nav>
 
           {externalLinkGroups.map(({ title, links }) => (
-            <div key={title}>
+            <div className="reveal-on-scroll" key={title}>
               <h2 className={headingStyles} style={{ color: siteColors.highlight }}>
                 {title}
               </h2>
@@ -116,7 +116,7 @@ export function Footer() {
           ))}
         </div>
 
-        <div className="mt-10 border-t border-white/15 pt-6 text-xs text-white/75">
+        <div className="reveal-on-scroll mt-10 border-t border-white/15 pt-6 text-xs text-white/75">
           <p>© 2026 {siteName}. Sri Lanka.</p>
         </div>
       </div>

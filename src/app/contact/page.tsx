@@ -55,7 +55,7 @@ export default function ContactPage() {
           className="absolute inset-0 bg-gradient-to-b from-[#1a2a1e]/85 via-brand/85 to-brand/95"
         />
 
-        <div className="relative mx-auto max-w-3xl px-4 sm:px-6">
+        <div className="motion-hero relative mx-auto max-w-3xl px-4 sm:px-6">
           <h1
             id="contact-hero-heading"
             className="text-4xl font-bold tracking-tight text-white sm:text-5xl md:text-6xl"
@@ -86,7 +86,7 @@ export default function ContactPage() {
       >
         <div className="grid gap-8 md:grid-cols-3 md:gap-6">
           {/* Card 1: Phone / WhatsApp */}
-          <div className="relative rounded-2xl border border-dashed border-brand/35 bg-[#f4efe4] px-6 pb-6 pt-10 text-foreground">
+          <div className="motion-lift reveal-on-scroll relative rounded-2xl border border-dashed border-brand/35 bg-[#f4efe4] px-6 pb-6 pt-10 text-foreground">
             <div className="absolute -top-6 left-6 flex h-12 w-12 items-center justify-center rounded-full bg-brand text-white shadow-md">
               <svg
                 className="h-5 w-5"
@@ -119,7 +119,7 @@ export default function ContactPage() {
           </div>
 
           {/* Card 2: Email (Featured Dark Green Card) */}
-          <div className="relative rounded-2xl border border-dashed border-white/25 bg-brand px-6 pb-6 pt-10 text-white shadow-md">
+          <div className="motion-lift reveal-on-scroll relative rounded-2xl border border-dashed border-white/25 bg-brand px-6 pb-6 pt-10 text-white shadow-md">
             <div className="absolute -top-6 left-6 flex h-12 w-12 items-center justify-center rounded-full bg-accent text-white shadow-md">
               <svg
                 className="h-5 w-5"
@@ -151,7 +151,7 @@ export default function ContactPage() {
           </div>
 
           {/* Card 3: Location */}
-          <div className="relative rounded-2xl border border-dashed border-brand/35 bg-[#f4efe4] px-6 pb-6 pt-10 text-foreground">
+          <div className="motion-lift reveal-on-scroll relative rounded-2xl border border-dashed border-brand/35 bg-[#f4efe4] px-6 pb-6 pt-10 text-foreground">
             <div className="absolute -top-6 left-6 flex h-12 w-12 items-center justify-center rounded-full bg-brand text-white shadow-md">
               <svg
                 className="h-5 w-5"
@@ -189,7 +189,7 @@ export default function ContactPage() {
         className="mx-auto max-w-6xl px-4 pb-20 sm:px-6 sm:pb-24"
       >
         <div className="grid items-start gap-10 lg:grid-cols-2 lg:gap-12">
-          <div>
+          <div className="reveal-on-scroll" data-reveal-direction="left">
             <h2 className="text-2xl font-bold text-brand">Class Times</h2>
             <ul className="mt-5 space-y-3 text-sm text-foreground">
               {DAILY_SESSIONS.map((session) => (
@@ -212,7 +212,7 @@ export default function ContactPage() {
             />
           </div>
 
-          <div>
+          <div className="reveal-on-scroll" data-reveal-direction="right">
             <h2 className="text-3xl font-bold tracking-tight text-brand sm:text-4xl">
               Email the Kitchen
             </h2>

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { siteColors } from "@/data/colors";
+import { heroFeastDish } from "@/data/dishes";
 import { WHAT_YOULL_COOK } from "@/data/timetable";
 
 export function WhatYoullCook() {
@@ -9,7 +10,7 @@ export function WhatYoullCook() {
       className="scroll-mt-24"
       id="what-youll-cook"
     >
-      <div className="mb-8">
+      <div className="reveal-on-scroll mb-8">
         <p
           className="text-sm font-semibold uppercase tracking-[0.16em]"
           style={{ color: siteColors.accent }}
@@ -28,31 +29,33 @@ export function WhatYoullCook() {
         </p>
       </div>
 
-      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {WHAT_YOULL_COOK.map((dish) => (
-          <article
-            className="flex flex-col overflow-hidden rounded-3xl border border-brand/10 bg-white shadow-xs transition hover:-translate-y-0.5 hover:shadow-md"
-            key={dish.id}
-          >
-            <div className="relative aspect-[4/3] w-full overflow-hidden bg-brand/5">
-              <Image
-                alt={dish.alt}
-                className="object-cover transition duration-500 hover:scale-105"
-                fill
-                sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 90vw"
-                src={dish.image}
-              />
-            </div>
-            <div className="flex flex-1 flex-col p-6 text-left">
-              <h3 className="text-lg font-semibold text-brand">
-                {dish.name}
-              </h3>
+      <div className="grid items-center gap-8 lg:grid-cols-[2fr_3fr] lg:gap-12">
+        <figure className="reveal-on-scroll mx-auto w-full max-w-[480px]" data-reveal-direction="scale">
+          <div className="overflow-hidden rounded-full shadow-[0_12px_35px_rgba(36,49,39,0.22)]">
+            <Image
+              alt={heroFeastDish.alt}
+              className="h-auto w-full"
+              height={1000}
+              sizes="(min-width: 1280px) 480px, (min-width: 1024px) 40vw, (min-width: 640px) 480px, 90vw"
+              src={heroFeastDish.image}
+              width={1000}
+            />
+          </div>
+          <figcaption className="mt-5 text-center text-lg font-semibold text-brand">
+            {heroFeastDish.name}
+          </figcaption>
+        </figure>
+
+        <ul className="grid gap-x-6 sm:grid-cols-2">
+          {WHAT_YOULL_COOK.map((dish) => (
+            <li className="reveal-on-scroll border-b border-brand/15 py-4" key={dish.id}>
+              <h3 className="text-base font-semibold text-brand">{dish.name}</h3>
               <p className="mt-2 text-sm leading-6 text-muted">
                 {dish.description}
               </p>
-            </div>
-          </article>
-        ))}
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

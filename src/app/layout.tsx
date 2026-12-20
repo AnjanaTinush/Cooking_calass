@@ -8,6 +8,7 @@ import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { WhatsAppFloatingButton } from "@/components/home/WhatsAppFloatingButton";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { ScrollMotion } from "@/components/ui/ScrollMotion";
 import { siteDescription, siteName, siteUrl } from "@/data/site";
 import { localBusiness, socialMetadata } from "@/lib/seo";
 
@@ -52,6 +53,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       >
         <JsonLd data={localBusiness} />
         <Header />
+        <ScrollMotion />
 
         <main className="flex-1">{children}</main>
 

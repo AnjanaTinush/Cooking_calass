@@ -55,7 +55,7 @@ export default function AboutPage() {
           className="absolute inset-0 bg-gradient-to-b from-[#1a2a1e]/85 via-brand/85 to-brand/95"
         />
 
-        <div className="relative mx-auto max-w-3xl px-4 sm:px-6">
+        <div className="motion-hero relative mx-auto max-w-3xl px-4 sm:px-6">
           <h1
             id="about-hero-heading"
             className="text-4xl font-bold tracking-tight text-white sm:text-5xl md:text-6xl"
@@ -84,7 +84,7 @@ export default function AboutPage() {
       >
         <div className="grid items-center gap-10 lg:grid-cols-[1fr_1.1fr_1fr] lg:gap-8">
           {/* Left Column: Heading, Stats, CTA */}
-          <div>
+          <div className="reveal-on-scroll" data-reveal-direction="left">
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-accent">
               About Our Kitchen
             </p>
@@ -109,7 +109,7 @@ export default function AboutPage() {
               </div>
               <div>
                 <p className="text-2xl font-bold text-foreground sm:text-3xl">
-                  3–4 hrs
+                  4 hrs
                 </p>
                 <p className="mt-0.5 text-xs text-muted">Class Duration</p>
               </div>
@@ -123,7 +123,7 @@ export default function AboutPage() {
                 <p className="text-2xl font-bold text-foreground sm:text-3xl">
                   6
                 </p>
-                <p className="mt-0.5 text-xs text-muted">Vegetable Curries</p>
+                <p className="mt-0.5 text-xs text-muted">Vegetable Curries &amp; 1 Dessert</p>
               </div>
             </div>
 
@@ -139,26 +139,26 @@ export default function AboutPage() {
           </div>
 
           {/* Center Column: Stacked Photo Collage + Floating Badge */}
-          <div className="relative mx-auto flex w-full max-w-[380px] flex-col items-center gap-4 py-4">
+          <div className="reveal-on-scroll relative mx-auto flex w-full max-w-[380px] flex-col items-center gap-4 py-4" data-reveal-direction="scale">
             {/* Top image */}
-            <div className="relative h-32 w-56 self-start overflow-hidden rounded-2xl border-4 border-white shadow-md sm:h-36 sm:w-64">
+            <div className="relative aspect-square w-36 self-start overflow-hidden rounded-full border-4 border-white shadow-md sm:w-40">
               <Image
-                src="/images/home/traditional-sri-lankan-spices.webp"
-                alt="Fresh vegetables, lentils and turmeric prepared in traditional clay bowls"
+                src="/images/dishes/hero-dhal-curry.webp"
+                alt="Sri Lankan dhal curry with coconut milk and curry leaves in a clay dish"
                 fill
-                sizes="(min-width: 1024px) 40vw, 90vw"
+                sizes="(min-width: 640px) 160px, 144px"
                 className="object-cover"
               />
             </div>
 
             {/* Middle main image + floating green badge */}
-            <div className="relative h-48 w-64 self-center overflow-visible sm:h-52 sm:w-72">
-              <div className="relative h-full w-full overflow-hidden rounded-2xl border-4 border-white shadow-lg">
+            <div className="relative aspect-square w-64 max-w-full self-center overflow-visible sm:w-72">
+              <div className="relative h-full w-full overflow-hidden rounded-full border-4 border-white shadow-lg">
                 <Image
-                  src="/images/home/sri-lankan-rice-and-curry.webp"
-                  alt="Rice and a selection of Sri Lankan curries served in clay pots"
+                  src="/images/dishes/hero-rice-and-curry-optimized.webp"
+                  alt="Sri Lankan rice and curry with dhal, eggplant moju, sambols and papadam"
                   fill
-                  sizes="(min-width: 1024px) 40vw, 90vw"
+                  sizes="(min-width: 640px) 288px, 256px"
                   className="object-cover"
                 />
               </div>
@@ -185,19 +185,19 @@ export default function AboutPage() {
             </div>
 
             {/* Bottom image */}
-            <div className="relative h-32 w-56 self-start overflow-hidden rounded-2xl border-4 border-white shadow-md sm:h-36 sm:w-64">
+            <div className="relative aspect-square w-36 self-end overflow-hidden rounded-full border-4 border-white shadow-md sm:w-40">
               <Image
-                src="/images/home/sambola.webp"
-                alt="Bowl of orange coconut sambol with a serving spoon"
+                src="/images/dishes/hero-coconut-sambol.webp"
+                alt="Fresh Sri Lankan coconut sambol with lime in a clay dish"
                 fill
-                sizes="(min-width: 1024px) 40vw, 90vw"
+                sizes="(min-width: 640px) 160px, 144px"
                 className="object-cover"
               />
             </div>
           </div>
 
           {/* Right Column: Culture & Highlights */}
-          <div>
+          <div className="reveal-on-scroll" data-reveal-direction="right">
             <h3 className="text-2xl font-bold leading-snug text-brand sm:text-3xl">
               Authentic Culture and Flavors, Where Tradition Comes Alive
             </h3>
@@ -246,7 +246,7 @@ export default function AboutPage() {
           className="absolute inset-0 bg-brand/80"
         />
 
-        <div className="relative mx-auto max-w-3xl px-4 sm:px-6">
+        <div className="reveal-on-scroll relative mx-auto max-w-3xl px-4 sm:px-6" data-reveal-direction="scale">
           <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent-light">
             Discover Our Kitchen
           </p>
@@ -278,23 +278,23 @@ export default function AboutPage() {
       >
         <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-14">
           {/* Left Column: Overlapping Images + Floating White Card */}
-          <div className="relative mx-auto w-full max-w-[460px] pb-12">
-            <div className="relative h-44 w-56 overflow-hidden rounded-2xl border-4 border-white shadow-md sm:h-48 sm:w-64">
+          <div className="reveal-on-scroll relative mx-auto w-full max-w-[460px] pb-12" data-reveal-direction="left">
+            <div className="relative aspect-square w-48 overflow-hidden rounded-full border-4 border-white shadow-md sm:w-56">
               <Image
-                src="/images/home/chicken.webp"
-                alt="Bowl of red chicken curry with herbs and spices"
+                src="/images/dishes/hero-chicken-curry.webp"
+                alt="Traditional Sri Lankan chicken curry in a clay dish"
                 fill
-                sizes="(min-width: 1024px) 40vw, 90vw"
+                sizes="(min-width: 640px) 224px, 192px"
                 className="object-cover"
               />
             </div>
 
-            <div className="relative -mt-12 ml-auto h-64 w-72 overflow-hidden rounded-2xl border-4 border-white shadow-lg sm:h-72 sm:w-80">
+            <div className="relative -mt-12 ml-auto aspect-square w-64 max-w-full overflow-hidden rounded-full border-4 border-white shadow-lg sm:w-80">
               <Image
-                src="/images/home/batumoju.webp"
-                alt="Eggplant moju with sliced chilies and greens in a white bowl"
+                src="/images/dishes/hero-eggplant-moju.webp"
+                alt="Caramelized Sri Lankan eggplant moju in a clay dish"
                 fill
-                sizes="(min-width: 1024px) 40vw, 90vw"
+                sizes="(min-width: 640px) 320px, 256px"
                 className="object-cover"
               />
             </div>
@@ -319,7 +319,7 @@ export default function AboutPage() {
           </div>
 
           {/* Right Column: Why Choose Us + 3 Feature Rows */}
-          <div>
+          <div className="reveal-on-scroll" data-reveal-direction="right">
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-accent">
               Why Cook With Us
             </p>
@@ -418,7 +418,7 @@ export default function AboutPage() {
         className="bg-brand py-14 sm:py-16"
       >
         <div className="mx-auto grid max-w-6xl gap-6 px-4 sm:grid-cols-3 sm:px-6">
-          <div className="rounded-2xl bg-white p-7 text-center shadow-lg">
+          <div className="motion-lift reveal-on-scroll rounded-2xl bg-white p-7 text-center shadow-lg">
             <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-brand/10 text-brand">
               <svg
                 className="h-6 w-6"
@@ -441,7 +441,7 @@ export default function AboutPage() {
             </p>
           </div>
 
-          <div className="rounded-2xl bg-white p-7 text-center shadow-lg">
+          <div className="motion-lift reveal-on-scroll rounded-2xl bg-white p-7 text-center shadow-lg">
             <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-brand/10 text-brand">
               <svg
                 className="h-6 w-6"
@@ -465,7 +465,7 @@ export default function AboutPage() {
             </p>
           </div>
 
-          <div className="rounded-2xl bg-white p-7 text-center shadow-lg">
+          <div className="motion-lift reveal-on-scroll rounded-2xl bg-white p-7 text-center shadow-lg">
             <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-brand/10 text-brand">
               <svg
                 className="h-6 w-6"
@@ -498,10 +498,10 @@ export default function AboutPage() {
 
       <section aria-labelledby="chefs-heading" className="bg-[#f8faf8] py-16 sm:py-24">
         <div className="mx-auto max-w-5xl px-4 sm:px-6">
-          <h2 id="chefs-heading" className="text-center text-3xl font-bold tracking-tight text-brand sm:text-4xl">
+          <h2 id="chefs-heading" className="reveal-on-scroll text-center text-3xl font-bold tracking-tight text-brand sm:text-4xl">
             Meet Our Wonderful Hosts
           </h2>
-          <div className="mt-10 rounded-3xl border border-brand/10 bg-white p-6 sm:p-10">
+          <div className="reveal-on-scroll mt-10 rounded-3xl border border-brand/10 bg-white p-6 sm:p-10" data-reveal-direction="scale">
             {businessInfo.hostPortrait && (
               <div className="relative mb-6 aspect-[4/3] max-w-md overflow-hidden rounded-2xl">
                 <Image src={businessInfo.hostPortrait.src} alt={businessInfo.hostPortrait.alt} fill sizes="(max-width: 640px) 90vw, 448px" className="object-cover" />

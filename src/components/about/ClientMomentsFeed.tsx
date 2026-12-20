@@ -1,9 +1,179 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const guestPhotos = [
+  {
+    src: "/images/abuotUs/guest/IMG_4847.webp",
+    thumbnail: "/images/abuotUs/guest/IMG_4847-thumb.webp",
+    alt: "Guests preparing vegetables together at a kitchen table",
+  },
+  {
+    src: "/images/abuotUs/guest/IMG_7010.webp",
+    thumbnail: "/images/abuotUs/guest/IMG_7010-thumb.webp",
+    alt: "A dining table filled with traditional Sri Lankan curries and rice",
+  },
+  {
+    src: "/images/abuotUs/guest/IMG_7687.webp",
+    thumbnail: "/images/abuotUs/guest/IMG_7687-thumb.webp",
+    alt: "Two guests in aprons holding fresh ingredients",
+  },
+  {
+    src: "/images/abuotUs/guest/IMG_3842.webp",
+    thumbnail: "/images/abuotUs/guest/IMG_3842-thumb.webp",
+    alt: "Green beans cooking in a traditional clay pot",
+  },
+  {
+    src: "/images/abuotUs/guest/IMG_4865.webp",
+    thumbnail: "/images/abuotUs/guest/IMG_4865-thumb.webp",
+    alt: "Guests sharing a meal around a dining table",
+  },
+  {
+    src: "/images/abuotUs/guest/IMG_4272.webp",
+    thumbnail: "/images/abuotUs/guest/IMG_4272-thumb.webp",
+    alt: "Fresh produce on display at a local market",
+  },
+  {
+    src: "/images/abuotUs/guest/IMG_8316.webp",
+    thumbnail: "/images/abuotUs/guest/IMG_8316-thumb.webp",
+    alt: "Guests chopping vegetables together during a cooking lesson",
+  },
+  {
+    src: "/images/abuotUs/guest/IMG_8706.webp",
+    thumbnail: "/images/abuotUs/guest/IMG_8706-thumb.webp",
+    alt: "A table with clay pots of Sri Lankan curries and two people standing nearby",
+  },
+  {
+    src: "/images/abuotUs/guest/IMG_1276.webp",
+    thumbnail: "/images/abuotUs/guest/IMG_1276-thumb.webp",
+    alt: "Two guests wearing aprons in the kitchen",
+  },
+  {
+    src: "/images/abuotUs/guest/IMG_3843.webp",
+    thumbnail: "/images/abuotUs/guest/IMG_3843-thumb.webp",
+    alt: "Clay pots of Sri Lankan curries beside the cooking station",
+  },
+  {
+    src: "/images/abuotUs/guest/IMG_4849.webp",
+    thumbnail: "/images/abuotUs/guest/IMG_4849-thumb.webp",
+    alt: "Guests gathered together in the kitchen",
+  },
+  {
+    src: "/images/abuotUs/guest/IMG_7003.webp",
+    thumbnail: "/images/abuotUs/guest/IMG_7003-thumb.webp",
+    alt: "Clay bowls of fresh ingredients prepared for a cooking class",
+  },
+  {
+    src: "/images/abuotUs/guest/IMG_3836.webp",
+    thumbnail: "/images/abuotUs/guest/IMG_3836-thumb.webp",
+    alt: "Guests gathered around the cooking station",
+  },
+  {
+    src: "/images/abuotUs/guest/IMG_3837.webp",
+    thumbnail: "/images/abuotUs/guest/IMG_3837-thumb.webp",
+    alt: "A group preparing food in the kitchen",
+  },
+  {
+    src: "/images/abuotUs/guest/IMG_4843.webp",
+    thumbnail: "/images/abuotUs/guest/IMG_4843-thumb.webp",
+    alt: "A basket of fresh vegetables and fruit",
+  },
+  {
+    src: "/images/abuotUs/guest/IMG_4870.webp",
+    thumbnail: "/images/abuotUs/guest/IMG_4870-thumb.webp",
+    alt: "Guests watching a cooking demonstration",
+  },
+  {
+    src: "/images/abuotUs/guest/IMG_7012.webp",
+    thumbnail: "/images/abuotUs/guest/IMG_7012-thumb.webp",
+    alt: "Guests smiling around a table full of Sri Lankan dishes",
+  },
+  {
+    src: "/images/abuotUs/guest/IMG_7865.webp",
+    thumbnail: "/images/abuotUs/guest/IMG_7865-thumb.webp",
+    alt: "Two guests cooking at the stove",
+  },
+  {
+    src: "/images/abuotUs/guest/IMG_7867.webp",
+    thumbnail: "/images/abuotUs/guest/IMG_7867-thumb.webp",
+    alt: "Guests preparing ingredients on a kitchen counter",
+  },
+  {
+    src: "/images/abuotUs/guest/IMG_7871.webp",
+    thumbnail: "/images/abuotUs/guest/IMG_7871-thumb.webp",
+    alt: "A guest cooking at the stove in an apron",
+  },
+  {
+    src: "/images/abuotUs/guest/IMG_7876.webp",
+    thumbnail: "/images/abuotUs/guest/IMG_7876-thumb.webp",
+    alt: "Two guests seated at a table of traditional curries",
+  },
+  {
+    src: "/images/abuotUs/guest/IMG_7877.webp",
+    thumbnail: "/images/abuotUs/guest/IMG_7877-thumb.webp",
+    alt: "Guests enjoying a spread of rice and curries",
+  },
+  {
+    src: "/images/abuotUs/guest/IMG_8318.webp",
+    thumbnail: "/images/abuotUs/guest/IMG_8318-thumb.webp",
+    alt: "A group posing beside a table of cooked dishes",
+  },
+  {
+    src: "/images/abuotUs/guest/IMG_8707.webp",
+    thumbnail: "/images/abuotUs/guest/IMG_8707-thumb.webp",
+    alt: "A long table of traditional Sri Lankan dishes",
+  },
+  {
+    src: "/images/abuotUs/guest/IMG_9761.webp",
+    thumbnail: "/images/abuotUs/guest/IMG_9761-thumb.webp",
+    alt: "Guests sharing a meal around a dining table",
+  },
+  {
+    src: "/images/abuotUs/guest/IMG_0414.webp",
+    thumbnail: "/images/abuotUs/guest/IMG_0414-thumb.webp",
+    alt: "A selection of rice and curries in traditional clay bowls",
+  },
+  {
+    src: "/images/abuotUs/guest/IMG_0417.webp",
+    thumbnail: "/images/abuotUs/guest/IMG_0417-thumb.webp",
+    alt: "Two guests enjoying a meal together",
+  },
+  {
+    src: "/images/abuotUs/guest/IMG_1274.webp",
+    thumbnail: "/images/abuotUs/guest/IMG_1274-thumb.webp",
+    alt: "A cooking class group gathered in the kitchen",
+  },
+  {
+    src: "/images/abuotUs/guest/IMG_1278.webp",
+    thumbnail: "/images/abuotUs/guest/IMG_1278-thumb.webp",
+    alt: "A guest preparing a curry at the stove",
+  },
+  {
+    src: "/images/abuotUs/guest/IMG_1348.webp",
+    thumbnail: "/images/abuotUs/guest/IMG_1348-thumb.webp",
+    alt: "Guests chopping ingredients during a hands-on cooking class",
+  },
+  {
+    src: "/images/abuotUs/guest/IMG_1351.webp",
+    thumbnail: "/images/abuotUs/guest/IMG_1351-thumb.webp",
+    alt: "Clay bowls filled with freshly prepared cooking ingredients",
+  },
+  {
+    src: "/images/abuotUs/guest/IMG_1356.webp",
+    thumbnail: "/images/abuotUs/guest/IMG_1356-thumb.webp",
+    alt: "Marinated ingredients being added to a clay cooking pot",
+  },
+  {
+    src: "/images/abuotUs/guest/IMG_1360.webp",
+    thumbnail: "/images/abuotUs/guest/IMG_1360-thumb.webp",
+    alt: "A guest stirring a curry on the stove",
+  },
+  {
+    src: "/images/abuotUs/guest/IMG_1366.webp",
+    thumbnail: "/images/abuotUs/guest/IMG_1366-thumb.webp",
+    alt: "A group sharing their cooked Sri Lankan meal",
+  },
   {
     src: "/images/abuotUs/guest/IMG_0006.webp",
     thumbnail: "/images/abuotUs/guest/IMG_0006-thumb.webp",
@@ -181,6 +351,24 @@ const INITIAL_VISIBLE_COUNT = 12;
 export function ClientMomentsFeed({ townLabel }: { townLabel: string }) {
   const [selectedPhoto, setSelectedPhoto] = useState<(typeof guestPhotos)[number] | null>(null);
   const [showAllPhotos, setShowAllPhotos] = useState(false);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!selectedPhoto) return;
+    const previousFocus = document.activeElement;
+    closeButtonRef.current?.focus();
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") setSelectedPhoto(null);
+      if (event.key === "Tab") {
+        event.preventDefault();
+        closeButtonRef.current?.focus();
+      }
+    }
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      if (previousFocus instanceof HTMLElement) previousFocus.focus();
+    };
+  }, [selectedPhoto]);
   const visiblePhotos = showAllPhotos
     ? guestPhotos
     : guestPhotos.slice(0, INITIAL_VISIBLE_COUNT);
@@ -191,7 +379,7 @@ export function ClientMomentsFeed({ townLabel }: { townLabel: string }) {
       className="bg-[#f8faf8] py-16 sm:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <div className="mx-auto max-w-2xl text-center">
+        <div className="reveal-on-scroll mx-auto max-w-2xl text-center">
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-accent">
             Our Guest Gallery · {guestPhotos.length} Moments
           </p>
@@ -212,7 +400,8 @@ export function ClientMomentsFeed({ townLabel }: { townLabel: string }) {
               key={photo.src}
               type="button"
               onClick={() => setSelectedPhoto(photo)}
-              className="group relative aspect-square overflow-hidden rounded-lg bg-brand/5 focus:outline-none focus:ring-2 focus:ring-brand focus:ring-offset-2"
+              className="reveal-on-scroll motion-press group relative aspect-square overflow-hidden rounded-lg bg-brand/5 focus:outline-none focus:ring-2 focus:ring-brand focus:ring-offset-2"
+              data-reveal-direction="scale"
               aria-label={`View photo: ${photo.alt}`}
             >
               <Image
@@ -227,11 +416,11 @@ export function ClientMomentsFeed({ townLabel }: { townLabel: string }) {
         </div>
 
         {guestPhotos.length > INITIAL_VISIBLE_COUNT && (
-          <div className="mt-8 text-center">
+          <div className="reveal-on-scroll mt-8 text-center">
             <button
               type="button"
               onClick={() => setShowAllPhotos((current) => !current)}
-              className="rounded-full bg-brand px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#294231] focus:outline-none focus:ring-2 focus:ring-brand focus:ring-offset-2"
+              className="motion-press rounded-full bg-brand px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#294231] focus:outline-none focus:ring-2 focus:ring-brand focus:ring-offset-2"
             >
               {showAllPhotos ? "Show Less" : "Explore More"}
             </button>
@@ -248,11 +437,12 @@ export function ClientMomentsFeed({ townLabel }: { townLabel: string }) {
           onClick={() => setSelectedPhoto(null)}
         >
           <div
-            className="relative h-[min(82vh,760px)] w-full max-w-4xl overflow-hidden rounded-2xl bg-black shadow-2xl"
+            className="motion-dialog relative h-[min(82vh,760px)] w-full max-w-4xl overflow-hidden rounded-2xl bg-black shadow-2xl"
             onClick={(event) => event.stopPropagation()}
           >
             <button
               type="button"
+              ref={closeButtonRef}
               onClick={() => setSelectedPhoto(null)}
               aria-label="Close photo preview"
               className="absolute right-3 top-3 z-10 flex size-10 items-center justify-center rounded-full bg-black/65 text-xl text-white transition-colors hover:bg-black"

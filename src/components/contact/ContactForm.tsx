@@ -90,7 +90,7 @@ export function ContactForm() {
         </label>
         <input
           autoComplete="name"
-          className="w-full rounded-full border border-dashed border-brand/30 bg-[#f4efe4] px-5 py-3 text-sm text-foreground focus:border-brand focus:outline-none"
+          className="motion-field w-full rounded-full border border-dashed border-brand/30 bg-[#f4efe4] px-5 py-3 text-sm text-foreground focus:border-brand focus:outline-none"
           id="contact-name"
           name="name"
           placeholder="e.g. Anjana Tinush"
@@ -105,7 +105,7 @@ export function ContactForm() {
         </label>
         <input
           autoComplete="email"
-          className="w-full rounded-full border border-dashed border-brand/30 bg-[#f4efe4] px-5 py-3 text-sm text-foreground focus:border-brand focus:outline-none"
+          className="motion-field w-full rounded-full border border-dashed border-brand/30 bg-[#f4efe4] px-5 py-3 text-sm text-foreground focus:border-brand focus:outline-none"
           id="contact-email"
           name="email"
           placeholder="you@example.com"
@@ -119,7 +119,7 @@ export function ContactForm() {
         </label>
         <input
           autoComplete="tel"
-          className="w-full rounded-full border border-dashed border-brand/30 bg-[#f4efe4] px-5 py-3 text-sm text-foreground focus:border-brand focus:outline-none"
+          className="motion-field w-full rounded-full border border-dashed border-brand/30 bg-[#f4efe4] px-5 py-3 text-sm text-foreground focus:border-brand focus:outline-none"
           id="contact-whatsapp"
           name="whatsapp"
           placeholder="+94 77 123 4567"
@@ -132,7 +132,7 @@ export function ContactForm() {
           Message
         </label>
         <textarea
-          className="w-full rounded-2xl border border-dashed border-brand/30 bg-[#f4efe4] px-5 py-3.5 text-sm text-foreground focus:border-brand focus:outline-none"
+          className="motion-field w-full rounded-2xl border border-dashed border-brand/30 bg-[#f4efe4] px-5 py-3.5 text-sm text-foreground focus:border-brand focus:outline-none"
           id="contact-message"
           name="message"
           placeholder="Tell us how we can help..."
@@ -141,18 +141,19 @@ export function ContactForm() {
       </div>
 
       {statusMessage && (
-        <p aria-live="polite" className="text-sm font-medium text-brand" role="status">
+        <p aria-live="polite" className="motion-entrance text-sm font-medium text-brand" role="status">
           {statusMessage}
         </p>
       )}
       {errorMessage && (
-        <p aria-live="assertive" className="text-sm font-medium text-red-700" role="alert">
+        <p aria-live="assertive" className="motion-entrance text-sm font-medium text-red-700" role="alert">
           {errorMessage}
         </p>
       )}
 
       <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-        <Button className="w-full sm:w-auto" disabled={isSending} type="submit">
+        <Button className="w-full gap-2 sm:w-auto" disabled={isSending} type="submit">
+          {isSending && <span aria-hidden="true" className="size-4 rounded-full border-2 border-white/40 border-t-white motion-safe:animate-spin" />}
           {isSending ? "Sending message..." : "Send Message"}
         </Button>
         <Button

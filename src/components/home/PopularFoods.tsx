@@ -33,7 +33,7 @@ export function PopularFoods({ dishes }: { dishes: HomeDish[] }) {
       id="popular-foods"
     >
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16">
-        <div className="mx-auto max-w-2xl text-center">
+        <div className="reveal-on-scroll mx-auto max-w-2xl text-center">
           <p className="text-sm font-semibold uppercase tracking-[0.16em] text-accent">
             From Our Kitchen
           </p>
@@ -61,7 +61,8 @@ export function PopularFoods({ dishes }: { dishes: HomeDish[] }) {
             return (
               <article
                 key={dish.id}
-                className={`group relative min-h-0 overflow-hidden rounded-lg bg-brand sm:rounded-xl ${layout.card}`}
+                className={`reveal-on-scroll group relative min-h-0 overflow-hidden rounded-lg bg-brand sm:rounded-xl ${layout.card}`}
+                data-reveal-direction="scale"
               >
                 <Image
                   alt={dish.alt}
@@ -81,7 +82,7 @@ export function PopularFoods({ dishes }: { dishes: HomeDish[] }) {
           className={showMore ? "mx-auto mt-1.5 grid max-w-3xl grid-cols-2 gap-1.5 sm:mt-2.5 sm:grid-cols-3 sm:gap-2.5" : "hidden"}
         >
           {showMore && additionalDishes.map((dish) => (
-            <article key={dish.id} className="group relative aspect-square overflow-hidden rounded-lg bg-brand sm:rounded-xl">
+            <article key={dish.id} className="reveal-on-scroll group relative aspect-square overflow-hidden rounded-lg bg-brand sm:rounded-xl" data-reveal-direction="scale">
               <Image
                 alt={dish.alt}
                 className="object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105"

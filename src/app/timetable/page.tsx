@@ -62,7 +62,7 @@ export default function TimetablePage() {
           className="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(198,120,66,0.22),_transparent_55%),linear-gradient(180deg,_rgba(26,42,30,0.92)_0%,_rgba(53,83,61,0.96)_100%)]"
         />
 
-        <div className="relative mx-auto max-w-3xl px-4 sm:px-6">
+        <div className="motion-hero relative mx-auto max-w-3xl px-4 sm:px-6">
           <span className="inline-block rounded-full border border-white/40 px-4 py-1 text-xs font-medium tracking-wide text-white/90">
             Sri Lanka Time (IST)
           </span>
@@ -110,7 +110,7 @@ export default function TimetablePage() {
         aria-labelledby="daily-sessions-heading"
         className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20"
       >
-        <div className="text-center">
+        <div className="reveal-on-scroll text-center">
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-accent">
             Daily Schedule
           </p>
@@ -129,7 +129,7 @@ export default function TimetablePage() {
             return (
               <div
                 key={session.id}
-                className={`flex flex-col justify-between rounded-2xl border border-dashed p-6 ${
+                className={`motion-lift reveal-on-scroll flex flex-col justify-between rounded-2xl border border-dashed p-6 ${
                   featured
                     ? "border-white/30 bg-brand text-white shadow-lg"
                     : "border-brand/35 bg-[#f4efe4] text-foreground"
@@ -177,7 +177,7 @@ export default function TimetablePage() {
                 <div className="mt-7">
                   <Link prefetch={false}
                     href="/classes"
-                    className={`inline-flex w-full items-center justify-center rounded-full px-5 py-2.5 text-xs font-semibold transition-colors ${
+                    className={`motion-press inline-flex w-full items-center justify-center rounded-full px-5 py-2.5 text-xs font-semibold transition-colors ${
                       featured
                         ? "bg-white text-brand hover:bg-[#f4efe4]"
                         : "bg-brand text-white hover:bg-[#294231]"
@@ -197,7 +197,7 @@ export default function TimetablePage() {
         aria-labelledby="weekly-schedule-heading"
         className="mx-auto max-w-6xl px-4 pb-20 sm:px-6 sm:pb-24"
       >
-        <div className="min-w-0 rounded-3xl border border-brand/10 bg-white p-3 shadow-[0_12px_40px_rgba(36,49,39,0.06)] sm:p-8">
+        <div className="reveal-on-scroll min-w-0 rounded-3xl border border-brand/10 bg-white p-3 shadow-[0_12px_40px_rgba(36,49,39,0.06)] sm:p-8">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-accent">
@@ -232,7 +232,7 @@ export default function TimetablePage() {
               </thead>
               <tbody className="divide-y divide-brand/10">
                 {weekdays.map((day) => (
-                  <tr key={day} className="hover:bg-[#f4efe4]/50">
+                  <tr key={day} className="transition-colors hover:bg-[#f4efe4]/50">
                     <th className="py-3.5 pr-1 font-semibold break-words sm:pr-4 text-brand" scope="row">
                       {day}
                     </th>

@@ -4,7 +4,8 @@ import { buttonStyles } from "@/components/ui/Button";
 import { FaqAccordion, type FaqItem } from "@/components/ui/FaqAccordion";
 import { Reveal } from "@/components/ui/Reveal";
 import { siteColors } from "@/data/colors";
-import { businessInfo, guestReviews, whatsappHref } from "@/data/business";
+import { businessInfo, whatsappHref } from "@/data/business";
+import { ReviewsCarousel } from "@/components/home/ReviewsCarousel";
 import { DAILY_SESSIONS, PRICE_PER_GUEST, MIN_BOOKING_GUESTS, MAX_BOOKING_GUESTS } from "@/data/timetable";
 
 export function IntroductionSection() {
@@ -69,23 +70,23 @@ export function TimetableSection() {
   return (
     <section aria-labelledby="home-timetable-heading" id="timetable" className="scroll-mt-24 bg-background py-14 sm:py-20">
       <div className="mx-auto max-w-4xl px-4 text-center sm:px-6">
-        <h2 id="home-timetable-heading" className="text-3xl font-semibold tracking-tight text-brand sm:text-4xl">
+        <h2 id="home-timetable-heading" className="reveal-on-scroll text-3xl font-semibold tracking-tight text-brand sm:text-4xl">
           Cooking Class Timetable
         </h2>
-        <p className="mt-4 text-base leading-7 text-muted">
+        <p className="reveal-on-scroll mt-4 text-base leading-7 text-muted">
           Choose a lunch or dinner session for ${PRICE_PER_GUEST} USD per person.
           Classes welcome {MIN_BOOKING_GUESTS} to {MAX_BOOKING_GUESTS} guests, and Sunday sessions are by reservation.
         </p>
         <div className="mt-7 grid gap-4 sm:grid-cols-2">
           {DAILY_SESSIONS.map((session) => (
-            <div key={session.id} className="rounded-2xl border border-brand/10 bg-white p-6 text-brand shadow-xs">
+            <div key={session.id} className="motion-lift reveal-on-scroll rounded-2xl border border-brand/10 bg-white p-6 text-brand shadow-xs">
               <h3 className="text-lg font-semibold">{session.name}</h3>
               <p className="mt-2 font-medium">{session.timeLabel}</p>
               <p className="mt-1 text-sm text-muted">{session.windowLabel} · Sri Lanka time</p>
             </div>
           ))}
         </div>
-        <Link prefetch={false} href="/classes/#timetable" className={`${buttonStyles} mt-6 bg-brand text-white hover:bg-[#294231]`}>
+        <Link prefetch={false} href="/classes/#timetable" className={`${buttonStyles} reveal-on-scroll mt-6 bg-brand text-white hover:bg-[#294231]`}>
           Book Your Cooking Class
         </Link>
       </div>
@@ -159,11 +160,30 @@ export function WhyChooseUsSection() {
 }
 
 const galleryPhotos = [
-  ...businessInfo.kitchenGallery,
   {
-    src: "/images/abuotUs/guest/IMG_9708.webp",
-    alt: "Two guests serving themselves Sri Lankan rice and curries at the dining table",
-    caption: "Sharing the meal together",
+    src: "/images/abuotUs/guest/IMG_4865.webp",
+    alt: "Guests sharing a Sri Lankan meal around the dining table",
+    caption: "Good food, shared together",
+  },
+  {
+    src: "/images/abuotUs/guest/IMG_4847.webp",
+    alt: "Guests preparing fresh vegetables together at the kitchen table",
+    caption: "Cooking together",
+  },
+  {
+    src: "/images/abuotUs/guest/IMG_3842.webp",
+    alt: "Fresh green vegetables cooking in a traditional clay pot",
+    caption: "Traditional clay-pot cooking",
+  },
+  {
+    src: "/images/abuotUs/guest/IMG_7687.webp",
+    alt: "Two smiling guests in aprons holding a basket of fresh ingredients",
+    caption: "Memories from our kitchen",
+  },
+  {
+    src: "/images/abuotUs/guest/IMG_8707.webp",
+    alt: "A table of freshly prepared Sri Lankan curries in traditional clay bowls",
+    caption: "A Sri Lankan feast",
   },
 ];
 
@@ -175,8 +195,8 @@ export function PhotoGallerySection() {
       id="gallery"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <Reveal className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-          <div>
+        <Reveal className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+          <div className="max-w-2xl">
             <p
               className="text-sm font-semibold uppercase tracking-[0.16em]"
               style={{ color: siteColors.accent }}
@@ -189,23 +209,38 @@ export function PhotoGallerySection() {
             >
               A Taste of Our Cooking Experience
             </h2>
+            <p className="mt-3 text-base leading-7 text-muted">
+              Step inside our family kitchen through real moments of guests preparing
+              fresh ingredients, cooking traditional dishes and sharing a Sri Lankan feast.
+            </p>
           </div>
+          <Link
+            prefetch={false}
+            href="/about/#client-feed-heading"
+            className={`${buttonStyles} shrink-0 self-start border border-brand/25 bg-white text-brand hover:bg-brand/5 sm:self-end`}
+          >
+            Explore Guest Gallery <span className="ml-2" aria-hidden="true">→</span>
+          </Link>
         </Reveal>
 
-        <div className="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
+        <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
           {galleryPhotos.map((photo, idx) => (
-            <Reveal key={photo.src} delayMs={idx * 80} direction="scale">
-              <figure className="overflow-hidden rounded-2xl border border-brand/10 bg-white shadow-xs">
-                <div className="group relative aspect-[4/5] overflow-hidden">
-                  <Image
-                    alt={photo.alt}
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
-                    fill
-                    sizes="(max-width: 768px) 50vw, 25vw"
-                    src={photo.src}
-                  />
-                </div>
-                <figcaption className="p-3 text-sm font-medium text-brand">{photo.caption}</figcaption>
+            <Reveal
+              key={photo.src}
+              direction="scale"
+              className={idx === 0 ? "col-span-2 lg:row-span-2" : ""}
+            >
+              <figure className={`group relative h-full overflow-hidden rounded-2xl bg-brand/10 shadow-sm ${idx === 0 ? "aspect-[4/3] lg:aspect-auto" : "aspect-[5/4]"}`}>
+                <Image
+                  alt={photo.alt}
+                  className="object-cover transition-transform duration-500 motion-safe:group-hover:scale-105"
+                  fill
+                  sizes={idx === 0 ? "(min-width: 1024px) 48vw, 94vw" : "(min-width: 1024px) 24vw, 46vw"}
+                  src={photo.src}
+                />
+                <figcaption className={`absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent px-3 pb-3 pt-10 font-semibold text-white sm:px-5 sm:pb-5 ${idx === 0 ? "text-lg sm:text-2xl" : "text-xs sm:text-sm"}`}>
+                  {photo.caption}
+                </figcaption>
               </figure>
             </Reveal>
           ))}
@@ -238,24 +273,7 @@ export function ReviewsSection() {
           </h2>
         </Reveal>
 
-        <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
-          {guestReviews.map((review, idx) => (
-            <Reveal key={review.name} delayMs={idx * 100}>
-              <blockquote className="flex h-full flex-col justify-between rounded-3xl border border-brand/10 bg-white p-6 shadow-xs">
-                <p className="text-sm leading-6 text-foreground/85">
-                  &ldquo;{review.quote}&rdquo;
-                </p>
-                <footer className="mt-4 border-t border-brand/10 pt-3">
-                  <p className="text-sm font-semibold text-brand">
-                    {review.name}
-                  </p>
-                  <p className="text-xs text-muted">{review.country} · {review.date}</p>
-                  <a className="mt-1 inline-block text-xs font-semibold text-brand underline" href={review.href} target="_blank" rel="noopener noreferrer">Read on {review.source}</a>
-                </footer>
-              </blockquote>
-            </Reveal>
-          ))}
-        </div>
+        <ReviewsCarousel />
       </div>
     </section>
   );

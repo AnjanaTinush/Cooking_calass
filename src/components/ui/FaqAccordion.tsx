@@ -61,7 +61,7 @@ export function FaqAccordion({
                   <h3>
                     <button
                       aria-expanded={isOpen}
-                      className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left font-semibold text-brand"
+                      className="flex w-full items-center justify-between gap-4 rounded-2xl px-5 py-4 text-left font-semibold text-brand transition-colors hover:bg-brand/5 focus-visible:outline-2 focus-visible:outline-brand"
                       onClick={() => setOpenIndex(isOpen ? null : idx)}
                       type="button"
                     >
@@ -70,13 +70,14 @@ export function FaqAccordion({
                       </span>
                       <span
                         aria-hidden="true"
-                        className="shrink-0 text-xl leading-none text-muted"
+                        className="relative size-5 shrink-0 text-muted"
                       >
-                        {isOpen ? "−" : "+"}
+                        <span className="absolute left-0 top-1/2 h-0.5 w-full -translate-y-1/2 rounded-full bg-current" />
+                        <span className={`absolute left-1/2 top-0 h-full w-0.5 -translate-x-1/2 rounded-full bg-current motion-safe:transition-transform motion-safe:duration-200 ${isOpen ? "scale-y-0" : "scale-y-100"}`} />
                       </span>
                     </button>
                   </h3>
-                  <div hidden={!isOpen} className="px-5 pb-4 text-sm leading-6 text-muted">
+                  <div hidden={!isOpen} className={`${isOpen ? "motion-entrance" : ""} px-5 pb-4 text-sm leading-6 text-muted`}>
                     {item.a}
                   </div>
                 </div>
