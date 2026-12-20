@@ -59,7 +59,7 @@ export const heroFeastDish: HomeDish = {
   name: "Sri Lankan Rice & Curry",
   shortDescription:
     "Fragrant steamed rice paired with traditional Sri Lankan curries and side dishes.",
-  image: "/images/dishes/hero-rice-and-curry.webp",
+  image: "/images/dishes/hero-rice-and-curry-optimized.webp",
   alt: "Sri Lankan rice and curry feast with dhal, eggplant moju, chicken, fish, sambols and papadam",
 };
 

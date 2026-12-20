@@ -69,7 +69,7 @@ export function ContactSeoSections() {
               <ul className="mt-3 space-y-2 text-sm leading-6 text-muted">
                 <li>• Colombo International Airport (CMB): {businessInfo.airportDistance}</li>
                 <li>• 20 mins from Negombo Beach hotels</li>
-                <li>• 10 mins from Negombo city &amp; lagoon</li>
+                <li>• 20 mins from Negombo city &amp; lagoon</li>
               </ul>
             </div>
           </Reveal>

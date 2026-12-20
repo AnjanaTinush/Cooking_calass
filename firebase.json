@@ -5,7 +5,12 @@
     "ignore": [
       "firebase.json",
       "**/.*",
-      "**/node_modules/**"
+      "**/node_modules/**",
+      "images/dishes/*.png",
+      "images/dishes/mashroom.webp",
+      "images/dishes/polos.webp",
+      "images/dishes/wattakka.webp",
+      "images/dishes/hero-rice-and-curry.webp"
     ],
     "headers": [
       {

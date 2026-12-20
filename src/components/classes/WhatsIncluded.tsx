@@ -6,6 +6,7 @@ const icons: Record<string, string> = {
   "mineral-water": "💧",
   "cooking-demo": "🍳",
   "meal-included": "🍽️",
+  "local-dessert": "🍮",
   "recipes-emailed": "📧",
 };
 

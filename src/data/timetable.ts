@@ -54,6 +54,11 @@ export const INCLUDED_ITEMS = [
     detail: "Sit down and enjoy the full meal you cooked at the end of class.",
   },
   {
+    id: "local-dessert",
+    title: "Traditional Sri Lankan dessert",
+    detail: "Finish your lunch or dinner with a delicious local Sri Lankan dessert.",
+  },
+  {
     id: "recipes-emailed",
     title: "Recipes emailed after class",
     detail: "All the recipes you learn will be emailed to you upon completion.",

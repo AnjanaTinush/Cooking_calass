@@ -727,6 +727,18 @@
       192
     ]
   },
+  "/images/dishes/hero-rice-and-curry-optimized.webp": {
+    "width": 1000,
+    "hash": "8c0c7d9a3bda",
+    "variantWidths": [
+      96,
+      192,
+      320,
+      480,
+      640,
+      800
+    ]
+  },
   "/images/dishes/hero-rice-and-curry.webp": {
     "width": 1254,
     "hash": "f608c02a0a98",
